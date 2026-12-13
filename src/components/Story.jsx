@@ -1,6 +1,7 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { wedding } from '../data.js';
+import { usePopup } from '../useBackToClose.js';
 import { downloadIcs } from '../ics.js';
 import { Bell, GoldDust, Petals, SOFT_EASE, soft, SplitText } from './Motion.jsx';
 import { DateBlock, Divider, DrawnMandala, MandalaCorner, TempleLine } from './Decor.jsx';
@@ -36,7 +37,7 @@ export function SaveTheDate({ opened }) {
       <DrawnMandala side="right" top={200} size={130} opacity={0.6} start={opened} delay={0.7} />
       {opened && <Petals count={14} height={1100} seed={5} />}
       <motion.p className="kicker" initial={{ opacity: 0, letterSpacing: '0.6em', textIndent: '0.6em' }} animate={opened ? { opacity: 1, letterSpacing: '0.2em', textIndent: '0.2em' } : {}} transition={{ duration: 1.4, delay: 0.3, ease }}>
-        Save the date
+        Wedding ceremony
       </motion.p>
       <h1 className="names" style={{ fontSize: 76, marginTop: 26, transform: 'translateX(-0.045em)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, lineHeight: 1.15 }}>
         <SplitText text={wedding.first} show={opened} delay={0.6} stagger={0.09} />
@@ -177,7 +178,7 @@ const photos = yourPhotos.length ? yourPhotos : samplePhotos;
 
 export function Gallery() {
   const [i, setI] = useState(0);
-  const [lightbox, setLightbox] = useState(false);
+  const [lightbox, showLightbox, hideLightbox] = usePopup(); // the phone's back button closes the photo
   const [paused, setPaused] = useState(false);
   const dragged = useRef(false);
   const n = photos.length;
@@ -208,7 +209,8 @@ export function Gallery() {
           if (Math.abs(info.offset.x) > 30 || Math.abs(info.velocity.x) > 300) go(info.offset.x < 0 ? 1 : -1);
           setTimeout(() => { dragged.current = false; }, 80); // a swipe is not a tap
         }}
-        style={{ position: 'relative', height: 440, marginTop: 28, perspective: 1200, touchAction: 'pan-y', cursor: 'grab' }}
+        className="gallery-stage"
+        style={{ position: 'relative', height: 440, marginTop: 28, perspective: 1200, cursor: 'grab' }}
       >
         {photos.map((p, k) => {
           const d = offset(k);
@@ -220,7 +222,7 @@ export function Gallery() {
               type="button"
               aria-label={d === 0 ? `Open photo ${k + 1}: ${p.alt}` : `Show photo ${k + 1}`}
               tabIndex={a <= 1 ? 0 : -1}
-              onClick={() => { if (dragged.current) return; if (d === 0) setLightbox(true); else go(d); }}
+              onClick={() => { if (dragged.current) return; if (d === 0) showLightbox(); else go(d); }}
               initial={false}
               animate={{
                 x: `${d * 58}%`,
@@ -245,16 +247,6 @@ export function Gallery() {
                 transition={{ duration: d === 0 ? 4 : 0.6, ease: 'easeOut' }}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', pointerEvents: 'none' }}
               />
-              {d === 0 && (
-                <motion.span
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 }}
-                  style={{ position: 'absolute', left: 0, right: 0, bottom: 0, padding: '50px 16px 16px', background: 'linear-gradient(transparent, rgba(30,15,8,.7))', color: '#fff', textAlign: 'left', fontSize: 14 }}
-                >
-                  {p.alt}
-                </motion.span>
-              )}
             </motion.button>
           );
         })}
@@ -270,10 +262,10 @@ export function Gallery() {
 
       <AnimatePresence>
         {lightbox && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setLightbox(false)}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={hideLightbox}
             style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(20,10,5,.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
             <motion.img initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} src={photos[i].src} alt={photos[i].alt} style={{ maxHeight: '86vh', maxWidth: '100%', borderRadius: 12 }} />
-            <button type="button" aria-label="Close photo" onClick={() => setLightbox(false)} style={{ position: 'absolute', top: 16, right: 16, width: 44, height: 44, borderRadius: '50%', border: 0, background: 'rgba(255,255,255,.15)', color: '#fff', fontSize: 22 }}>×</button>
+            <button type="button" aria-label="Close photo" onClick={hideLightbox} style={{ position: 'absolute', top: 16, right: 16, width: 44, height: 44, borderRadius: '50%', border: 0, background: 'rgba(255,255,255,.15)', color: '#fff', fontSize: 22 }}>×</button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -313,7 +305,7 @@ export function WeddingVenue() {
         <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 26 }}>
           {wedding.schedule.map((it, k) => (
             <motion.div key={it.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.15, duration: 0.8 }}
-              style={{ flex: 1, minWidth: 0, padding: '14px 6px', border: '1px solid rgba(226,199,142,.35)', borderRadius: 14, background: 'rgba(61,33,22,.45)', backdropFilter: 'blur(4px)' }}>
+              style={{ flex: 1, minWidth: 0, padding: '14px 6px', border: '1px solid rgba(226,199,142,.35)', borderRadius: 14, background: 'rgba(61,33,22,.45)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }}>
               <p style={{ font: '400 11px var(--head)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--gold-soft)', opacity: 0.85 }}>
                 {new Date(`${it.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' })}
               </p>
@@ -382,9 +374,406 @@ const addBtn = (small) => (
   <button type="button" className="btn btn-ghost" onClick={downloadIcs} style={small ? { marginTop: 14, padding: '9px 18px', fontSize: 12 } : { marginTop: 18 }}>Add to calendar</button>
 );
 
+/* The seven days ending on the wedding day, with each day's functions. */
+function weekDays() {
+  const { y, m, d } = istParts(new Date(wedding.start));
+  const end = Date.UTC(y, m, d);
+  return Array.from({ length: 7 }, (_, k) => {
+    const t = new Date(end - (6 - k) * 86400000);
+    const iso = t.toISOString().slice(0, 10);
+    return {
+      iso, n: t.getUTCDate(),
+      wd: t.toLocaleDateString('en-IN', { timeZone: 'UTC', weekday: 'short' }),
+      mon: t.toLocaleDateString('en-IN', { timeZone: 'UTC', month: 'short' }),
+      events: wedding.schedule.filter((ev) => ev.date === iso),
+      isDay: k === 6,
+    };
+  });
+}
+const evLine = (evs) => evs.map((ev) => `${ev.title} ${ev.time} ${ev.ampm}`).join(' · ');
+
+function WeekTimeline({ variant }) {
+  const days = weekDays();
+  const [y0, m0, d0] = [days[0].iso.slice(0, 4), days[0].mon, days[0].n];
+  const range = `${d0} ${m0} – ${days[6].n} ${days[6].mon} ${days[6].iso.slice(0, 4)}`;
+  const title = (
+    <>
+      <p style={{ font: '400 12px var(--head)', letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>The wedding week</p>
+      <p style={{ font: '400 18px var(--serif)', color: 'var(--brown)', marginTop: 4 }}>{range}</p>
+    </>
+  );
+  const dot = (filled, big) => ({ width: big ? 16 : 10, height: big ? 16 : 10, borderRadius: '50%', background: filled ? (big ? 'var(--wine)' : 'var(--gold)') : 'var(--cream)', border: `1.5px solid ${big ? 'var(--wine)' : 'var(--gold)'}`, position: 'relative', zIndex: 1 });
+
+  // 6: vertical timeline, one row per day
+  if (variant === 6) {
+    return (
+      <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 18px 20px', textAlign: 'left' }}>
+        <div className="center">{title}</div>
+        <div style={{ position: 'relative', marginTop: 14 }}>
+          <motion.span initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: SOFT_EASE }}
+            style={{ position: 'absolute', left: 61, top: 10, bottom: 10, width: 1, background: 'rgba(185,137,63,.55)', originY: 0 }} />
+          {days.map((dd, k) => (
+            <motion.div key={dd.iso} initial={{ opacity: 0, x: -8 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 + k * 0.1, duration: 0.9, ease: SOFT_EASE }}
+              style={{ display: 'flex', alignItems: 'center', gap: 14, minHeight: dd.events.length ? 46 : 30, opacity: 1 }}>
+              <span style={{ width: 40, textAlign: 'right', font: '400 12px var(--head)', letterSpacing: '.1em', textTransform: 'uppercase', color: dd.events.length ? 'var(--brown)' : 'var(--ink-soft)', opacity: dd.events.length ? 1 : 0.6 }}>{dd.wd}<br /><span style={{ fontFamily: 'var(--serif)', fontSize: 15, letterSpacing: 0 }}>{dd.n}</span></span>
+              <span style={{ width: 16, display: 'flex', justifyContent: 'center' }}>
+                {dd.isDay ? <HeartDay n="" size={20} /> : <span style={dot(dd.events.length > 0, false)} />}
+              </span>
+              <span style={{ flex: 1, fontSize: 13.5, lineHeight: 1.4, color: dd.isDay ? 'var(--wine)' : 'var(--gold-text)' }}>
+                {dd.events.length ? dd.events.map((ev) => <span key={ev.title} style={{ display: 'block' }}><b style={{ fontWeight: 500 }}>{ev.title}</b> · {ev.time} {ev.ampm}</span>) : <span style={{ opacity: 0.45 }}>—</span>}
+              </span>
+            </motion.div>
+          ))}
+        </div>
+        <div className="center">{addBtn(true)}</div>
+      </motion.div>
+    );
+  }
+
+  // 7: seven pills; tap a day to see its functions
+  if (variant === 7) return <WeekPills days={days} title={title} />;
+
+  // 8: a progress track that fills as the wedding gets closer
+  if (variant === 8) {
+    const startT = new Date(`${days[0].iso}T00:00:00+05:30`).getTime();
+    const endT = new Date(wedding.start).getTime();
+    const prog = Math.min(1, Math.max(0, (Date.now() - startT) / (endT - startT)));
+    return (
+      <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 14px 20px' }}>
+        {title}
+        <div style={{ position: 'relative', margin: '22px 10px 0', height: 8, borderRadius: 99, background: 'rgba(185,137,63,.18)' }}>
+          <motion.div initial={{ width: 0 }} whileInView={{ width: `${Math.max(prog * 100, 2)}%` }} viewport={{ once: true }} transition={{ duration: 1.8, ease: SOFT_EASE }}
+            style={{ height: '100%', borderRadius: 99, background: 'linear-gradient(90deg, var(--gold-soft), var(--gold))' }} />
+          {days.map((dd, k) => (
+            <span key={dd.iso} style={{ position: 'absolute', top: '50%', left: `${(k / 6) * 100}%`, transform: 'translate(-50%,-50%)' }}>
+              {dd.isDay ? <HeartDay n="" size={24} /> : <span style={{ display: 'block', ...dot(dd.events.length > 0, false) }} />}
+            </span>
+          ))}
+        </div>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', marginTop: 14 }}>
+          {days.map((dd) => (
+            <div key={dd.iso} style={{ font: '400 11px var(--head)', color: dd.events.length ? 'var(--brown)' : 'var(--ink-soft)', opacity: dd.events.length ? 1 : 0.6 }}>
+              {dd.wd}<br /><span style={{ fontFamily: 'var(--serif)', fontSize: 15 }}>{dd.n}</span>
+            </div>
+          ))}
+        </div>
+        <div style={{ display: 'flex', gap: 10, marginTop: 14, textAlign: 'left' }}>
+          {days.filter((dd) => dd.events.length).map((dd) => (
+            <div key={dd.iso} style={{ flex: 1, borderLeft: `2px solid ${dd.isDay ? 'var(--wine)' : 'var(--gold)'}`, paddingLeft: 8 }}>
+              <p style={{ font: '400 11px var(--head)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{dd.wd} {dd.n} {dd.mon}</p>
+              {dd.events.map((ev) => <p key={ev.title} style={{ fontSize: 13, color: 'var(--brown)', marginTop: 2 }}>{ev.title} · {ev.time} {ev.ampm}</p>)}
+            </div>
+          ))}
+        </div>
+        {addBtn(true)}
+      </motion.div>
+    );
+  }
+
+  // 5: horizontal timeline, dots on a line, functions under their days
+  return (
+    <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 10px 20px' }}>
+      {title}
+      <div style={{ position: 'relative', display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', marginTop: 16 }}>
+        <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: SOFT_EASE }}
+          style={{ position: 'absolute', left: '7%', right: '7%', top: 37, height: 1, background: 'rgba(185,137,63,.6)', originX: 0 }} />
+        {days.map((dd, k) => (
+          <motion.div key={dd.iso} initial={{ opacity: 0, y: 8 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.2 + k * 0.12, duration: 0.9, ease: SOFT_EASE }}
+            style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+            <span style={{ font: '400 11px var(--head)', color: 'var(--gold)', height: 16 }}>{dd.wd}</span>
+            <span style={{ font: '400 14px var(--serif)', color: dd.events.length ? 'var(--brown)' : 'var(--ink-soft)', height: 18 }}>{dd.n}</span>
+            <span style={{ height: 26, display: 'flex', alignItems: 'center' }}>{dd.isDay ? <HeartDay n="" size={24} /> : <span style={dot(dd.events.length > 0, false)} />}</span>
+            <span style={{ fontSize: 10.5, lineHeight: 1.3, color: dd.isDay ? 'var(--wine)' : 'var(--gold-text)', marginTop: 4, minHeight: 28 }}>
+              {dd.events.map((ev) => <span key={ev.title} style={{ display: 'block' }}>{ev.title}<br />{ev.time} {ev.ampm}</span>)}
+            </span>
+          </motion.div>
+        ))}
+      </div>
+      {addBtn(true)}
+    </motion.div>
+  );
+}
+
+function WeekPills({ days, title }) {
+  const firstWithEvents = days.findIndex((dd) => dd.isDay);
+  const [sel, setSel] = useState(firstWithEvents);
+  const cur = days[sel];
+  return (
+    <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 10px 20px' }}>
+      {title}
+      <div style={{ display: 'flex', gap: 5, marginTop: 14, justifyContent: 'center' }}>
+        {days.map((dd, k) => {
+          const on = k === sel; const has = dd.events.length > 0;
+          return (
+            <motion.button key={dd.iso} type="button" onClick={() => setSel(k)} whileTap={{ scale: 0.95 }} aria-pressed={on} aria-label={`${dd.wd} ${dd.n} ${dd.mon}${has ? ': ' + evLine(dd.events) : ''}`}
+              style={{ flex: 1, minWidth: 0, padding: '8px 0 9px', borderRadius: 999, cursor: 'pointer', border: `1px solid ${has ? 'var(--gold)' : 'rgba(185,137,63,.3)'}`,
+                background: on ? (dd.isDay ? 'var(--wine)' : 'var(--brown)') : has ? 'rgba(226,199,142,.25)' : 'transparent', color: on ? 'var(--peach)' : has ? 'var(--brown)' : 'var(--ink-soft)', transition: 'background .5s, color .5s' }}>
+              <span style={{ display: 'block', font: '400 10px var(--head)', letterSpacing: '.06em', textTransform: 'uppercase' }}>{dd.wd.slice(0, 2)}</span>
+              <span style={{ display: 'block', font: '400 15px var(--serif)', marginTop: 2 }}>{dd.n}</span>
+              <span style={{ display: 'block', width: 4, height: 4, borderRadius: '50%', margin: '4px auto 0', background: has ? (on ? 'var(--peach)' : 'var(--gold)') : 'transparent' }} />
+            </motion.button>
+          );
+        })}
+      </div>
+      <AnimatePresence mode="wait">
+        <motion.div key={cur.iso} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.5, ease: SOFT_EASE }} style={{ marginTop: 14, minHeight: 44 }}>
+          <p style={{ font: '400 12px var(--head)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{cur.wd}, {cur.n} {cur.mon}</p>
+          {cur.events.length
+            ? cur.events.map((ev) => <p key={ev.title} style={{ font: '400 16px var(--serif)', color: cur.isDay ? 'var(--wine)' : 'var(--brown)', marginTop: 4 }}>{ev.title} · {ev.time} {ev.ampm}</p>)
+            : <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>Getting ready for the big day</p>}
+        </motion.div>
+      </AnimatePresence>
+      {addBtn(true)}
+    </motion.div>
+  );
+}
+
+/* ───────── The wedding week as illustrated art (calendarStyle 9–12) ───────── */
+const weekTitle = (days, light) => (
+  <>
+    <p style={{ font: '400 12px var(--head)', letterSpacing: '.22em', textTransform: 'uppercase', color: light ? 'var(--gold-soft)' : 'var(--gold-text)' }}>The wedding week</p>
+    <p style={{ font: '400 18px var(--serif)', color: light ? 'var(--peach)' : 'var(--brown)', marginTop: 4 }}>
+      {days[0].n} {days[0].mon} – {days[6].n} {days[6].mon} {days[6].iso.slice(0, 4)}
+    </p>
+  </>
+);
+function EventSummary({ days, light }) {
+  return (
+    <div style={{ display: 'flex', gap: 12, marginTop: 14, textAlign: 'left' }}>
+      {days.filter((dd) => dd.events.length).map((dd) => (
+        <div key={dd.iso} style={{ flex: 1, borderLeft: `2px solid ${dd.isDay ? (light ? '#e2c78e' : 'var(--wine)') : 'var(--gold)'}`, paddingLeft: 9 }}>
+          <p style={{ font: '400 11px var(--head)', letterSpacing: '.16em', textTransform: 'uppercase', color: light ? 'var(--gold-soft)' : 'var(--gold-text)' }}>{dd.wd} {dd.n} {dd.mon}</p>
+          {dd.events.map((ev) => <p key={ev.title} style={{ fontSize: 13.5, color: light ? 'var(--peach)' : 'var(--brown)', marginTop: 2 }}>{ev.title} · {ev.time} {ev.ampm}</p>)}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Diya({ size = 1, big, wedding: isWedding, delay }) {
+  return (
+    <svg viewBox="0 0 40 52" width={34 * size} height={44 * size} style={{ overflow: 'visible', display: 'block' }} aria-hidden="true">
+      <defs>
+        <linearGradient id="clay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c86a36" /><stop offset="1" stopColor="#7a3315" /></linearGradient>
+        <radialGradient id="flameG" cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#fff4c2" /><stop offset=".45" stopColor="#ffc247" /><stop offset="1" stopColor="#e8731c" /></radialGradient>
+        <radialGradient id="glowG"><stop offset="0" stopColor={isWedding ? 'rgba(255,170,120,.75)' : 'rgba(255,200,90,.6)'} /><stop offset="1" stopColor="rgba(255,190,80,0)" /></radialGradient>
+      </defs>
+      <motion.circle cx="20" cy="20" r={big ? 22 : 15} fill="url(#glowG)" initial={{ opacity: 0, scale: 0.3 }} whileInView={{ opacity: [0, 1, 0.75, 1], scale: 1 }} viewport={{ once: true }}
+        transition={{ delay, duration: 1.6 }} style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
+      <motion.path d="M20 6 C26 14 26 22 20 28 C14 22 14 14 20 6Z" fill="url(#flameG)"
+        initial={{ scaleY: 0, opacity: 0 }} whileInView={{ scaleY: [0, 1.1, 0.92, 1], opacity: 1 }} viewport={{ once: true }} transition={{ delay, duration: 1.2 }}
+        style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}>
+      </motion.path>
+      <motion.path d="M20 6 C26 14 26 22 20 28 C14 22 14 14 20 6Z" fill="url(#flameG)" opacity="0"
+        animate={{ opacity: [0, 0.35, 0], scaleY: [1, 1.12, 1] }} transition={{ delay: delay + 1.2, duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
+        style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }} />
+      <path d="M2 30 Q20 52 38 30 Q30 34 20 34 Q10 34 2 30Z" fill="url(#clay)" />
+      <path d="M2 30 Q20 36 38 30" fill="none" stroke="#e9a36a" strokeWidth="1" opacity=".7" />
+      <path d="M37 30 Q44 27 42 22" fill="none" stroke="#a24a1f" strokeWidth="2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function Marigold({ r = 8 }) {
+  return (
+    <g>
+      {Array.from({ length: 8 }, (_, k) => {
+        const a = (k / 8) * Math.PI * 2;
+        return <circle key={k} cx={Math.cos(a) * r * 0.62} cy={Math.sin(a) * r * 0.62} r={r * 0.5} fill={k % 2 ? '#f39a1e' : '#e8780f'} />;
+      })}
+      <circle r={r * 0.5} fill="#ffb53d" />
+      <circle r={r * 0.22} fill="#c45a0b" />
+    </g>
+  );
+}
+
+function LotusWeek({ days }) {
+  const [sel, setSel] = useState(6);
+  const cur = days[sel];
+  const cx = 160, cy = 172, L = 118;
+  return (
+    <>
+      <svg viewBox="0 0 320 196" width="100%" style={{ display: 'block', marginTop: 6, overflow: 'visible' }} role="group" aria-label="The wedding week as a lotus; tap a petal">
+        {days.map((dd, k) => {
+          const ang = -180 + (k + 0.5) * (180 / 7);
+          const has = dd.events.length > 0; const on = k === sel;
+          const fill = dd.isDay ? '#8a1c24' : has ? '#f1d9a4' : '#fffaf3';
+          const rad = (ang * Math.PI) / 180;
+          const tx = cx + Math.cos(rad) * (L + 4), ty = cy + Math.sin(rad) * (L + 4);
+          return (
+            <g key={dd.iso} style={{ cursor: 'pointer' }} onClick={() => setSel(k)} role="button" aria-label={`${dd.wd} ${dd.n} ${dd.mon}`}>
+              <motion.g initial={{ rotate: -90 - ang, opacity: 0 }} whileInView={{ rotate: 0, opacity: 1 }} viewport={{ once: true }}
+                transition={{ delay: 0.2 + k * 0.12, duration: 1.6, ease: SOFT_EASE }} style={{ originX: `${cx}px`, originY: `${cy}px` }}>
+                <g transform={`rotate(${ang + 90} ${cx} ${cy})`}>
+                  <path d={`M${cx} ${cy} C${cx - 26} ${cy - 40} ${cx - 20} ${cy - L + 18} ${cx} ${cy - L} C${cx + 20} ${cy - L + 18} ${cx + 26} ${cy - 40} ${cx} ${cy}Z`}
+                    fill={fill} stroke={on ? '#8a1c24' : '#b9893f'} strokeWidth={on ? 1.8 : 1} />
+                  <path d={`M${cx} ${cy - 10} C${cx - 6} ${cy - 48} ${cx - 4} ${cy - L + 30} ${cx} ${cy - L + 16}`} fill="none" stroke={dd.isDay ? '#e2c78e' : '#d8b878'} strokeWidth=".8" opacity=".8" />
+                </g>
+              </motion.g>
+              <motion.text initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 + k * 0.08 }}
+                x={tx} y={ty} textAnchor="middle" dominantBaseline="middle" fontFamily="Prata, serif" fontSize="13" fill={dd.isDay ? '#8a1c24' : has ? '#5b3423' : '#9a8470'}>{dd.n}</motion.text>
+            </g>
+          );
+        })}
+        <circle cx={cx} cy={cy} r="14" fill="#fffaf3" stroke="#b9893f" />
+        <circle cx={cx} cy={cy} r="5" fill="#b9893f" />
+      </svg>
+      <AnimatePresence mode="wait">
+        <motion.div key={cur.iso} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.5, ease: SOFT_EASE }} style={{ marginTop: 10, minHeight: 46 }}>
+          <p style={{ font: '400 12px var(--head)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{cur.wd}, {cur.n} {cur.mon}</p>
+          {cur.events.length
+            ? cur.events.map((ev) => <p key={ev.title} style={{ font: '400 16px var(--serif)', color: cur.isDay ? 'var(--wine)' : 'var(--brown)', marginTop: 3 }}>{ev.title} · {ev.time} {ev.ampm}</p>)
+            : <p className="muted" style={{ fontSize: 14, marginTop: 3 }}>Getting ready for the big day</p>}
+        </motion.div>
+      </AnimatePresence>
+      <p className="muted" style={{ fontSize: 12, marginTop: 2 }}>Tap a petal to see the day</p>
+    </>
+  );
+}
+
+function WeekArt({ variant }) {
+  const days = weekDays();
+
+  // 9: a row of diyas that light up one by one
+  if (variant === 9) {
+    return (
+      <motion.div {...calShell} style={{ marginTop: 30, padding: '20px 12px 22px', borderRadius: 22, background: 'radial-gradient(120% 90% at 50% 0%, #5b3423, #2e180f)', boxShadow: '0 22px 40px -24px rgba(0,0,0,.7)', color: 'var(--peach)' }}>
+        {weekTitle(days, true)}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', alignItems: 'end', marginTop: 18 }}>
+          {days.map((dd, k) => {
+            const has = dd.events.length > 0;
+            return (
+              <div key={dd.iso} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                <Diya size={dd.isDay ? 1.35 : has ? 1.15 : 0.9} big={has} wedding={dd.isDay} delay={0.3 + k * 0.28} />
+                <span style={{ font: '400 10.5px var(--head)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--gold-soft)', marginTop: 6 }}>{dd.wd}</span>
+                <span style={{ font: `400 ${has ? 17 : 14}px var(--serif)`, color: dd.isDay ? '#ffd9a8' : has ? 'var(--peach)' : 'rgba(251,238,224,.6)' }}>{dd.n}</span>
+              </div>
+            );
+          })}
+        </div>
+        <EventSummary days={days} light />
+        <button type="button" className="btn" onClick={downloadIcs} style={{ marginTop: 16, padding: '9px 18px', fontSize: 12, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>Add to calendar</button>
+      </motion.div>
+    );
+  }
+
+  // 10: a marigold toran (door garland); each day hangs from it
+  if (variant === 10) {
+    const W = 330; const step = (W - 30) / 6;
+    const xs = days.map((_, k) => 15 + k * step);
+    let rope = `M0 12 `;
+    xs.forEach((x, k) => { if (k) rope += `Q ${x - step / 2} 30 ${x} 12 `; });
+    rope += `Q ${W - 7} 22 ${W} 12`;
+    return (
+      <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 10px 20px', overflow: 'hidden' }}>
+        {weekTitle(days)}
+        <svg viewBox={`0 0 ${W} 200`} width="100%" style={{ display: 'block', marginTop: 8, overflow: 'visible' }} aria-hidden="true">
+          <motion.path d={`M0 12 Q ${15 - 8} 26 15 12 ` + rope.slice(6)} fill="none" stroke="#b9893f" strokeWidth="2.2" strokeLinecap="round"
+            initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ duration: 1.6, ease: SOFT_EASE }} />
+          {/* mango leaves along the rope */}
+          {xs.slice(0, 6).map((x, k) => (
+            <motion.g key={`l${k}`} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.6 + k * 0.1 }}>
+              {[-9, 0, 9].map((dx, j) => (
+                <path key={j} d={`M${x + step / 2 + dx} ${24 - Math.abs(dx) * 0.3} q-5 12 0 22 q5 -10 0 -22Z`} fill={j === 1 ? '#5f7d3a' : '#7a9a4a'} transform={`rotate(${dx * 1.6} ${x + step / 2 + dx} ${24 - Math.abs(dx) * 0.3})`} />
+              ))}
+            </motion.g>
+          ))}
+          {days.map((dd, k) => {
+            const has = dd.events.length > 0; const len = dd.isDay ? 92 : has ? 74 : 50; const x = xs[k];
+            return (
+              <motion.g key={dd.iso} initial={{ opacity: 0, y: -14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.5 + k * 0.14, duration: 1, ease: SOFT_EASE }}>
+                <motion.g animate={{ rotate: [-3, 3, -3] }} transition={{ duration: 3.4 + (k % 3) * 0.5, repeat: Infinity, ease: 'easeInOut', delay: k * 0.3 }} style={{ originX: `${x}px`, originY: '12px' }}>
+                  <line x1={x} y1="12" x2={x} y2={12 + len} stroke="#c9a24f" strokeWidth="1" strokeDasharray={has ? '0' : '2 3'} />
+                  {Array.from({ length: Math.floor(len / 22) }, (_, j) => <circle key={j} cx={x} cy={22 + j * 20} r="3.2" fill={j % 2 ? '#f39a1e' : '#fff3d6'} />)}
+                  <g transform={`translate(${x} ${12 + len})`}>
+                    {dd.isDay
+                      ? <g transform="translate(-14 -12) scale(1.17)"><path d={HEART} fill="#8a1c24" /></g>
+                      : <Marigold r={has ? 10 : 7} />}
+                  </g>
+                </motion.g>
+                <text x={x} y={12 + len + (dd.isDay ? 26 : 22)} textAnchor="middle" fontFamily="Marcellus, serif" fontSize="9" letterSpacing="1" fill="#9a7330">{dd.wd.toUpperCase()}</text>
+                <text x={x} y={12 + len + (dd.isDay ? 40 : 36)} textAnchor="middle" fontFamily="Prata, serif" fontSize={has ? 15 : 12} fill={dd.isDay ? '#8a1c24' : has ? '#5b3423' : '#9a8470'}>{dd.n}</text>
+              </motion.g>
+            );
+          })}
+        </svg>
+        <EventSummary days={days} />
+        {addBtn(true)}
+      </motion.div>
+    );
+  }
+
+  // 11: the seven hills of Tirumala, one per day, with the temple on the seventh
+  if (variant === 11) {
+    const W = 330, base = 158;
+    const hills = days.map((dd, k) => ({ x: 26 + k * 46.3, peak: 128 - k * 11 - (dd.events.length ? 4 : 0) }));
+    const trail = hills.map((h, k) => `${k ? 'L' : 'M'}${h.x} ${h.peak - 6}`).join(' ');
+    return (
+      <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 10px 20px' }}>
+        {weekTitle(days)}
+        <p style={{ fontStyle: 'italic', color: 'var(--gold-text)', fontSize: 13.5, marginTop: 4 }}>Seven days, like the seven hills of Tirumala</p>
+        <svg viewBox={`0 0 ${W} 200`} width="100%" style={{ display: 'block', marginTop: 6, overflow: 'visible' }} aria-hidden="true">
+          <defs>
+            <linearGradient id="hillG" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#ecd3a2" /><stop offset="1" stopColor="#f8ecd6" /></linearGradient>
+            <linearGradient id="hillW" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#e2b97a" /><stop offset="1" stopColor="#f6e2c2" /></linearGradient>
+          </defs>
+          {hills.map((h, k) => (
+            <motion.path key={k} d={`M${h.x - 40} ${base} C${h.x - 20} ${h.peak} ${h.x + 20} ${h.peak} ${h.x + 40} ${base}Z`}
+              fill={k === 6 ? 'url(#hillW)' : 'url(#hillG)'} stroke="#c9a24f" strokeWidth=".9" opacity={0.55 + k * 0.065}
+              initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 0.55 + k * 0.065, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.15 + k * 0.12, duration: 1.2, ease: SOFT_EASE }} />
+          ))}
+          <line x1="0" y1={base} x2={W} y2={base} stroke="#c9a24f" strokeWidth="1" />
+          <motion.path d={trail} fill="none" stroke="#8a1c24" strokeWidth="1.3" strokeDasharray="2 4" strokeLinecap="round"
+            initial={{ pathLength: 0 }} whileInView={{ pathLength: 1 }} viewport={{ once: true }} transition={{ delay: 1, duration: 2.4, ease: 'easeInOut' }} />
+          {hills.map((h, k) => {
+            const dd = days[k]; const has = dd.events.length > 0;
+            return (
+              <motion.g key={`m${k}`} initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 1.2 + k * 0.32 }}>
+                {k === 6 ? (
+                  <g transform={`translate(${h.x} ${h.peak - 8})`} stroke="#8a5a1c" strokeWidth=".9" fill="#f6e2b0">
+                    <path d="M-11 0 V-8 H11 V0Z" /><path d="M-9 -8 L-7 -15 H7 L9 -8Z" /><path d="M-7 -15 L-5 -21 H5 L7 -15Z" /><path d="M-5 -21 Q0 -29 5 -21Z" />
+                    <path d="M0 -29 V-33" /><path d="M-3 0 V-5 Q0 -8 3 -5 V0" fill="none" />
+                  </g>
+                ) : has ? (
+                  <g transform={`translate(${h.x} ${h.peak - 6})`}><line x1="0" y1="0" x2="0" y2="-20" stroke="#8a5a1c" strokeWidth="1" /><path d="M0 -20 h12 l-3 4 l3 4 h-12Z" fill="#e8780f" /></g>
+                ) : (
+                  <circle cx={h.x} cy={h.peak - 6} r="2.6" fill="#c9a24f" />
+                )}
+                <text x={h.x} y={base + 16} textAnchor="middle" fontFamily="Marcellus, serif" fontSize="9" letterSpacing="1" fill="#9a7330">{dd.wd.toUpperCase()}</text>
+                <text x={h.x} y={base + 32} textAnchor="middle" fontFamily="Prata, serif" fontSize={has ? 15 : 12} fill={dd.isDay ? '#8a1c24' : has ? '#5b3423' : '#9a8470'}>{dd.n}</text>
+              </motion.g>
+            );
+          })}
+          <motion.g initial={{ opacity: 0, scale: 0.4 }} whileInView={{ opacity: 1, scale: 1 }} viewport={{ once: true }} transition={{ delay: 3.4, type: 'spring', stiffness: 42, damping: 16 }}
+            style={{ originX: `${hills[6].x + 22}px`, originY: `${hills[6].peak - 34}px` }}>
+            <g transform={`translate(${hills[6].x + 10} ${hills[6].peak - 46})`}><path d={HEART} fill="#8a1c24" transform="scale(1)" /></g>
+          </motion.g>
+        </svg>
+        <EventSummary days={days} />
+        {addBtn(true)}
+      </motion.div>
+    );
+  }
+
+  // 12: a lotus whose seven petals bloom open, one per day
+  return (
+    <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 12px 20px' }}>
+      {weekTitle(days)}
+      <LotusWeek days={days} />
+      {addBtn(true)}
+    </motion.div>
+  );
+}
+
 function CalendarCard() {
   const style = wedding.calendarStyle || 1;
   const { y, m, d: day, wd } = istParts(new Date(wedding.start));
+
+  // 9–12: the final week, as illustrated art
+  if (style >= 9 && style <= 12) return <WeekArt variant={style} />;
+
+  // 5–8: the final week before the wedding, as a timeline
+  if (style >= 5 && style <= 8) return <WeekTimeline variant={style} />;
 
   // 2: just the wedding week, one row
   if (style === 2) {

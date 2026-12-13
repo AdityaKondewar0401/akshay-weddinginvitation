@@ -45,6 +45,7 @@ button { font: inherit; color: inherit; }
   background-color: var(--linen);
   background-image: url('./assets/damask.svg'), var(--weave);
   background-size: 260px 300px, auto;
+  overflow: hidden; /* older browsers */
   overflow: clip;
   box-shadow: 0 0 80px rgba(0, 0, 0, 0.5);
 }
@@ -131,3 +132,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   background-image: url('./assets/damask.svg'), var(--weave);
   background-size: 260px 300px, auto;
 }
+
+/* Swipe the gallery sideways, scroll the page up and down, and still allow
+   two-finger zoom over the photos (the animation library would otherwise block it). */
+.gallery-stage { touch-action: pan-y pinch-zoom !important; }

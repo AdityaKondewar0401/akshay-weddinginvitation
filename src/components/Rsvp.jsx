@@ -3,13 +3,14 @@ import { useState } from 'react';
 import { wedding } from '../data.js';
 import { Petals } from './Motion.jsx';
 import { Reveal } from './Reveal.jsx';
+import { usePopup } from '../useBackToClose.js';
 
 const KEY = 'wedding-rsvp';
 const load = () => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch { return null; } };
 
 export default function Rsvp({ guest }) {
   const saved = load();
-  const [open, setOpen] = useState(false);
+  const [open, showForm, hideForm] = usePopup(); // the phone's back button closes the form
   const [name, setName] = useState(saved?.name || guest || '');
   const [coming, setComing] = useState(saved?.coming ?? true);
   const [count, setCount] = useState(saved?.count || 1);
@@ -24,7 +25,7 @@ export default function Rsvp({ guest }) {
     try { localStorage.setItem(KEY, JSON.stringify(r)); } catch { /* private mode */ }
     // To collect replies, send `r` to a Google Form, Sheet or your own backend here.
     setReply(r);
-    setOpen(false);
+    hideForm();
   };
 
   // first name only, with a capital first letter even if the guest typed it in lower case
@@ -34,16 +35,17 @@ export default function Rsvp({ guest }) {
     <section id="rsvp" className="section center" style={{ background: 'var(--brown)', color: 'var(--peach)', overflow: 'hidden' }}>
       {reply?.coming && <Petals count={12} height={500} seed={41} />}
       <Reveal><h2 className="h-section" style={{ color: 'var(--gold-soft)' }}>Confirm attendance</h2></Reveal>
-      <Reveal><p style={{ marginTop: 10, opacity: 0.85 }}>Kindly reply by {wedding.rsvpBy}.</p></Reveal>
+      {/* only shown until the guest has replied */}
+      {!reply && <Reveal><p style={{ marginTop: 10, opacity: 0.85 }}>Kindly reply by {wedding.rsvpBy}.</p></Reveal>}
       <AnimatePresence mode="wait">
         {reply ? (
           <motion.div key="done" initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 42, damping: 16 }} style={{ marginTop: 22 }} role="status">
             <p className="names" style={{ fontSize: 46, color: 'var(--gold-soft)' }}>Thank you, {first}!</p>
             <p style={{ opacity: 0.85 }}>{reply.coming ? `See you there${reply.count > 1 ? `, all ${reply.count} of you` : ''}.` : 'We will miss you, and we are grateful for your blessings.'}</p>
-            <button type="button" className="btn btn-ghost" onClick={() => setOpen(true)} style={{ marginTop: 18, color: 'var(--peach)', borderColor: 'var(--gold-soft)' }}>Change reply</button>
+            <button type="button" className="btn btn-ghost" onClick={showForm} style={{ marginTop: 18, color: 'var(--peach)', borderColor: 'var(--gold-soft)' }}>Change reply</button>
           </motion.div>
         ) : (
-          <motion.button key="ask" type="button" className="btn" onClick={() => setOpen(true)} whileTap={{ scale: 0.95 }}
+          <motion.button key="ask" type="button" className="btn" onClick={showForm} whileTap={{ scale: 0.95 }}
             animate={{ boxShadow: ['0 0 0 0 rgba(226,199,142,.5)', '0 0 0 16px rgba(226,199,142,0)'] }} transition={{ duration: 2.8, repeat: Infinity, ease: 'easeOut' }}
             style={{ marginTop: 22, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>
             Confirm attendance
@@ -53,7 +55,7 @@ export default function Rsvp({ guest }) {
 
       <AnimatePresence>
         {open && (
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={hideForm}
             style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(30,15,8,.6)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
             <motion.form
               onSubmit={submit}

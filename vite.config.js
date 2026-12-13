@@ -7,5 +7,9 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 // with a double-click, handy for sharing the file directly.
 export default defineConfig(({ mode }) => ({
   plugins: mode === 'single' ? [react(), viteSingleFile()] : [react()],
-  build: mode === 'single' ? { assetsInlineLimit: 100000000 } : {},
+  build: {
+    // works on phones and browsers from about 2020 onwards (Chrome/Edge 80, Safari 13, Firefox 78)
+    target: ['es2019', 'chrome80', 'edge80', 'safari13', 'firefox78'],
+    ...(mode === 'single' ? { assetsInlineLimit: 100000000 } : {}),
+  },
 }));

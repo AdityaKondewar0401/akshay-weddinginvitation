@@ -17,7 +17,7 @@ export default function App() {
   useEffect(() => {
     document.body.classList.toggle('locked', !opened);
     // the invitation always begins at the Save the date screen
-    window.scrollTo({ top: 0, behavior: 'instant' });
+    try { window.scrollTo({ top: 0, behavior: 'instant' }); } catch { window.scrollTo(0, 0); }
   }, [opened]);
 
   return (

@@ -59,7 +59,7 @@ function TopOrnament({ style }) {
 /* The invitation line under the date (one per introStyle). Uses the guest's name when the link has ?to=. */
 function InviteLine({ style, guest }) {
   const who = guest ? <span style={{ fontFamily: 'var(--script)', fontSize: 26, color: 'var(--red)' }}>{guest}</span> : 'you';
-  if (style === 2) return guest ? <>Dear {who},<br />we look forward to celebrating with you</> : 'We look forward to celebrating with you';
+  if (style === 2) return guest ? <>Dear {who},<br />we look forward to celebrate with you</> : 'We look forward to celebrate with you';
   if (style === 3) return <>With love, the {wedding.host} family<br />invites {who}</>;
   if (style === 4) return <>The {wedding.host} family invites {who}<br />to bless the couple</>;
   if (style === 5) return <>With the blessings of our elders,<br />the {wedding.host} family invites {who}</>;
