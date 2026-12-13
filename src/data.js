@@ -13,6 +13,15 @@ export const wedding = {
   secondFull: 'Lahari',
   hashtag: '#AkshayWedsLahari',
 
+  // The family inviting guests, shown on the opening card ("The Ghantoji family invites you").
+  host: 'Ghantoji',
+  // Look of the top of the opening card: 1 blessing line, 2 family name,
+  // 3 monogram, 4 little temple, 5 wax seal.
+  introStyle: 2,
+  // Calendar under the countdown: 1 compact month, 2 wedding week,
+  // 3 single date line, 4 one tile per day of functions.
+  calendarStyle: 3,
+
   // Akshata muhurtham, India time (2:48 AM on Saturday 2 January 2027).
   // Used by the countdown, calendar and "Add to calendar".
   start: '2027-01-02T02:48:00+05:30',
@@ -20,8 +29,8 @@ export const wedding = {
 
   // Parents. Add an address line if you want one shown under the names.
   families: [
-    { role: "Bride's parents", title: 'Mr. & Mrs.', names: ['Pesala Govinda Kumar', 'Suhasini'], address: '' },
-    { role: "Groom's parents", title: 'Mr. & Mrs.', names: ['Aravinda Ghantoji', 'Vaishali'], address: '' },
+    { role: "Bride's parents", title: 'Mr. & Mrs.', names: ['Govind Kumar Pesala', 'Suhasini Pesala'], address: '' },
+    { role: "Groom's parents", title: 'Mr. & Mrs.', names: ['Arvind Ghantoji', 'Vaishali Ghantoji'], address: '' },
   ],
 
   // "The two of us" section. Put photos in src/assets (for example
@@ -49,12 +58,6 @@ export const wedding = {
     // Put a photo of the resort in src/assets (for example venue.jpg) and set
     // photo: 'venue.jpg' to show it above the map. null hides it.
     photo: null,
-  },
-
-  dressCode: {
-    title: 'Traditional',
-    text: 'Silk sarees, pavadai, veshti and kurta. Colours of the season: marigold, ivory and temple red.',
-    swatches: ['#e8901c', '#f4ead5', '#8a1c24', '#2f5a34'],
   },
 
   // The function cards, in order. date groups them under a day heading.
@@ -98,7 +101,4 @@ export const wedding = {
   // here. start and end are in seconds, so it can play just the chorus on a loop.
   // If the file is missing, a soft tanpura drone plays instead.
   music: { file: 'music/aaj-sajeya.mp3', start: 0, end: null },
-
-  // Who guests can call with questions (shown in the RSVP section). Sample number: replace it.
-  contact: { name: 'Karthik', phone: '+91 98765 43210' },
 };

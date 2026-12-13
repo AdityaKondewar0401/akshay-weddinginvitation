@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react';
 import Intro from './components/Intro.jsx';
 import Music from './components/Music.jsx';
 import Rsvp from './components/Rsvp.jsx';
-import { Ceremony, Countdown, DressCode, Footer, Gallery, GiftBox, SaveTheDate, Schedule, TwoOfUs, WeddingVenue } from './components/Story.jsx';
+import { Ceremony, Countdown, Footer, Gallery, GiftBox, SaveTheDate, Schedule, TwoOfUs, WeddingVenue } from './components/Story.jsx';
 
 export default function App() {
   const [opened, setOpened] = useState(false);
@@ -33,7 +33,6 @@ export default function App() {
         <WeddingVenue />
         <Countdown />
         <Rsvp guest={guest} />
-        <DressCode />
         <Schedule />
         <GiftBox />
         <Footer />

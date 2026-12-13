@@ -15,7 +15,6 @@ import petalsImg from '../assets/g-petals.jpg';
 import rangoli from '../assets/g-rangoli.jpg';
 import necklace from '../assets/g-necklace.jpg';
 import sari from '../assets/g-sari.jpg';
-import venueMap from '../assets/venue-map.jpg'; // Tirumala, centred on the venue (opposite the museum), OpenStreetMap
 import lake from '../assets/g-lake.jpg'; // venue background: draped lawn reception
 import sCeremony from '../assets/s-ceremony.jpg';
 import sLunch from '../assets/s-lunch.jpg';
@@ -73,13 +72,13 @@ export function Ceremony() {
   return (
     <section id="ceremony" className="grain section">
       <Reveal><h2 className="h-section center">Ceremony info</h2></Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 1px minmax(0, 1fr)', columnGap: 14, marginTop: 26 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 1px minmax(0, 1fr)', columnGap: 'clamp(8px, 3.5vw, 14px)', marginTop: 26 }}>
         {wedding.families.map((f, i) => (
           <motion.div key={f.role} initial={{ opacity: 0, x: i ? 20 : -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.9, ease }} style={{ gridColumn: i ? 3 : 1, gridRow: 1, textAlign: 'center' }}>
             <p style={{ font: '400 11px var(--head)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--gold)' }}>{f.role}</p>
             <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>{f.title}</p>
             {/* each full name stays on one line; the size eases down on narrow phones so it fits */}
-            {f.names.map((n) => <p key={n} style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(12.5px, 3.75vw, 16px)', lineHeight: 1.5, color: 'var(--brown)', whiteSpace: 'nowrap' }}>{n}</p>)}
+            {f.names.map((n) => <p key={n} style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(11px, 3.6vw, 16px)', lineHeight: 1.5, color: 'var(--brown)', whiteSpace: 'nowrap' }}>{n}</p>)}
             {f.address && <p className="muted" style={{ fontSize: 13, marginTop: 8, lineHeight: 1.5 }}>{f.address}</p>}
           </motion.div>
         ))}
@@ -283,17 +282,15 @@ export function Gallery() {
 }
 
 /* ───────── Wedding venue ───────── */
-// Tapping the map opens the exact place link if one is given; "Get directions"
-// opens Google Maps directions to the venue.
+// The Google Maps pill opens the exact place link if one is given, otherwise a search for the venue.
 const mapsLinkFull = wedding.venue.mapsLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(wedding.venue.mapsQuery)}`;
-const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(wedding.venue.mapsQuery)}`;
 
 // Finds the resort photo named in data.js, if one was added to src/assets.
 const venuePhoto = wedding.venue.photo ? assetFiles[`../assets/${wedding.venue.photo}`] : null;
 
 export function WeddingVenue() {
   return (
-    <section id="venue" className="section center" style={{ background: 'var(--brown-deep)', color: 'var(--peach)', overflow: 'hidden' }}>
+    <section id="venue" className="section center" style={{ background: 'var(--brown-deep)', color: 'var(--peach)', overflow: 'hidden', paddingTop: 30 }}>
       <motion.img src={lake} alt="" initial={{ scale: 1.2 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 4, ease: 'easeOut' }}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.4 }} />
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(61,33,22,.55), rgba(61,33,22,.25) 40%, rgba(61,33,22,.85))' }} />
@@ -325,30 +322,18 @@ export function WeddingVenue() {
             </motion.div>
           ))}
         </div>
+        {/* one small pill that opens the venue in Google Maps */}
         <motion.a href={mapsLinkFull} target="_blank" rel="noreferrer" aria-label={`Open ${wedding.venue.name} in Google Maps`}
-          initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.4 }} transition={{ duration: 0.9 }}
-          style={{ display: 'block', marginTop: 22, height: 230, borderRadius: 18, overflow: 'hidden', border: '1px solid rgba(226,199,142,.5)', position: 'relative', boxShadow: '0 14px 30px rgba(0,0,0,.35)' }}>
-          <motion.img src={venueMap} alt="" initial={{ scale: 1.25 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 2.4, ease: 'easeOut' }}
-            style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
-          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 48%, transparent 35%, rgba(61,33,22,.35))' }} />
-          {/* pin at the centre of the map */}
-          <div aria-hidden="true" style={{ position: 'absolute', left: '50%', top: '48%' }}>
-            {[0, 1].map((k) => (
-              <motion.span key={k} animate={{ scale: [0.3, 2.4], opacity: [0.7, 0] }} transition={{ duration: 2.2, repeat: Infinity, delay: 1.2 + k * 1.1, ease: 'easeOut' }}
-                style={{ position: 'absolute', left: -18, top: -9, width: 36, height: 18, borderRadius: '50%', border: '2px solid var(--wine)' }} />
-            ))}
-            <motion.svg width="34" height="44" viewBox="0 0 24 32" initial={{ y: -36, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}
-              transition={soft(0.9)} style={{ position: 'absolute', left: -17, top: -44, filter: 'drop-shadow(0 4px 4px rgba(0,0,0,.4))' }}>
-              <path d="M12 31C12 31 2 19 2 11a10 10 0 0 1 20 0c0 8-10 20-10 20z" fill="#8a1c24" stroke="#fbeee0" strokeWidth="1.4" />
-              <circle cx="12" cy="11" r="4" fill="#fbeee0" />
-            </motion.svg>
-          </div>
-          <span style={{ position: 'absolute', left: 12, bottom: 12, padding: '7px 12px', borderRadius: 999, background: 'rgba(251,238,224,.94)', color: 'var(--brown-deep)', font: '400 13px var(--head)', letterSpacing: '.04em' }}>
-            Open in Google Maps
+          initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.8 }} transition={{ duration: 1.2, ease: SOFT_EASE }}
+          whileTap={{ scale: 0.97 }}
+          style={{ display: 'inline-flex', alignItems: 'center', gap: 9, marginTop: 26, padding: '10px 20px 10px 12px', borderRadius: 999,
+            background: 'var(--peach)', color: 'var(--brown-deep)', border: '1px solid rgba(226,199,142,.8)', boxShadow: '0 10px 22px -10px rgba(0,0,0,.6)',
+            font: '400 14px var(--head)', letterSpacing: '.08em', textDecoration: 'none' }}>
+          <span aria-hidden="true" style={{ display: 'grid', placeItems: 'center', width: 28, height: 28, borderRadius: '50%', background: 'var(--wine)' }}>
+            <svg width="14" height="18" viewBox="0 0 24 32"><path d="M12 31C12 31 2 19 2 11a10 10 0 0 1 20 0c0 8-10 20-10 20z" fill="#fbeee0" /><circle cx="12" cy="11" r="4" fill="#8a1c24" /></svg>
           </span>
-          <span style={{ position: 'absolute', right: 8, top: 6, fontSize: 9, color: 'rgba(61,33,22,.75)' }}>© OpenStreetMap contributors</span>
+          Google Maps
         </motion.a>
-        <a className="btn" href={directionsLink} target="_blank" rel="noreferrer" style={{ marginTop: 16, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>Get directions ↗</a>
       </div>
     </section>
   );
@@ -373,6 +358,123 @@ function Flip({ value, label }) {
   );
 }
 
+/* ───────── Calendar card under the countdown (style set by calendarStyle in data.js) ───────── */
+const HEART = 'M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 5.4 3.1C14 6.1 15.4 5 17.4 5 20.8 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z';
+const istParts = (date) => {
+  const ist = new Date(date.getTime() + 5.5 * 3600 * 1000);
+  return { y: ist.getUTCFullYear(), m: ist.getUTCMonth(), d: ist.getUTCDate(), wd: (ist.getUTCDay() + 6) % 7 };
+};
+const fmt = (y, m, d, opts) => new Date(Date.UTC(y, m, d)).toLocaleDateString('en-IN', { timeZone: 'UTC', ...opts });
+
+function HeartDay({ n, size = 40, nudge = 1.5 }) {
+  return (
+    <span style={{ position: 'relative', width: size, height: size, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', color: '#fff' }}>
+      <motion.svg aria-hidden="true" viewBox="0 0 24 24" width={size} height={size} style={{ position: 'absolute', inset: 0 }} animate={{ scale: [1, 1.07, 1] }} transition={{ duration: 2.8, ease: 'easeInOut', repeat: Infinity }}>
+        <path d={HEART} fill="#8a1c24" />
+      </motion.svg>
+      <span style={{ position: 'relative', top: nudge, fontWeight: 500, fontSize: size * 0.36 }}>{n}</span>
+    </span>
+  );
+}
+
+const calShell = { initial: { opacity: 0, y: 24 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: 0.3 }, transition: { duration: 1.2, ease: SOFT_EASE } };
+const addBtn = (small) => (
+  <button type="button" className="btn btn-ghost" onClick={downloadIcs} style={small ? { marginTop: 14, padding: '9px 18px', fontSize: 12 } : { marginTop: 18 }}>Add to calendar</button>
+);
+
+function CalendarCard() {
+  const style = wedding.calendarStyle || 1;
+  const { y, m, d: day, wd } = istParts(new Date(wedding.start));
+
+  // 2: just the wedding week, one row
+  if (style === 2) {
+    const monday = new Date(Date.UTC(y, m, day - wd));
+    const week = Array.from({ length: 7 }, (_, k) => new Date(monday.getTime() + k * 86400000));
+    const eventDays = new Set(wedding.schedule.map((ev) => Number(ev.date.slice(8, 10))));
+    const label = `${fmt(week[0].getUTCFullYear(), week[0].getUTCMonth(), week[0].getUTCDate(), { day: 'numeric', month: 'short' })} – ${fmt(week[6].getUTCFullYear(), week[6].getUTCMonth(), week[6].getUTCDate(), { day: 'numeric', month: 'short', year: 'numeric' })}`;
+    return (
+      <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 12px 20px' }}>
+        <p style={{ font: '400 12px var(--head)', letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>The wedding week</p>
+        <p style={{ font: '400 18px var(--serif)', color: 'var(--brown)', marginTop: 4 }}>{label}</p>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', marginTop: 12 }}>
+          {week.map((dt, k) => {
+            const n = dt.getUTCDate(); const isDay = n === day && dt.getUTCMonth() === m;
+            const hasEvent = dt.getUTCMonth() === m && eventDays.has(n) && !isDay;
+            return (
+              <div key={k} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 4 }}>
+                <span style={{ font: '400 11px var(--head)', color: 'var(--gold)' }}>{['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'][k]}</span>
+                <span style={{ height: 38, display: 'flex', alignItems: 'center' }}>{isDay ? <HeartDay n={n} size={38} /> : <span style={{ fontWeight: 300, color: 'var(--ink)' }}>{n}</span>}</span>
+                <span style={{ width: 5, height: 5, borderRadius: '50%', background: hasEvent ? 'var(--gold)' : 'transparent' }} />
+              </div>
+            );
+          })}
+        </div>
+        {addBtn(true)}
+      </motion.div>
+    );
+  }
+
+  // 3: a single date line, no grid
+  if (style === 3) {
+    return (
+      <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '18px 16px 20px' }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 14 }}>
+          <span style={{ font: '400 13px var(--head)', letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--brown)' }}>{fmt(y, m, day, { weekday: 'long' })}</span>
+          <HeartDay n={day} size={54} />
+          <span style={{ font: '400 13px var(--head)', letterSpacing: '.2em', textTransform: 'uppercase', color: 'var(--brown)', textAlign: 'left', lineHeight: 1.5 }}>{fmt(y, m, day, { month: 'long' })}<br />{y}</span>
+        </div>
+        {addBtn(true)}
+      </motion.div>
+    );
+  }
+
+  // 4: one tile per day of functions
+  if (style === 4) {
+    const days = [...new Set(wedding.schedule.map((ev) => ev.date))];
+    return (
+      <motion.div {...calShell} style={{ marginTop: 30 }}>
+        <div style={{ display: 'flex', gap: 10 }}>
+          {days.map((iso) => {
+            const [yy, mm, dd] = iso.split('-').map(Number);
+            const isDay = dd === day && mm - 1 === m;
+            const evs = wedding.schedule.filter((ev) => ev.date === iso);
+            return (
+              <div key={iso} className="card" style={{ flex: 1, padding: '14px 8px', ...(isDay ? { borderColor: '#c9a24f', boxShadow: '0 16px 30px -20px rgba(138,28,36,.6)' } : {}) }}>
+                <p style={{ font: '400 11px var(--head)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{fmt(yy, mm - 1, dd, { weekday: 'short' })}</p>
+                <div style={{ height: 50, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  {isDay ? <HeartDay n={dd} size={48} /> : <span style={{ font: '400 34px var(--serif)', color: 'var(--brown)' }}>{dd}</span>}
+                </div>
+                <p style={{ font: '400 11px var(--head)', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--brown)' }}>{fmt(yy, mm - 1, dd, { month: 'short' })}</p>
+                <p style={{ fontSize: 12.5, color: 'var(--gold-text)', marginTop: 6, lineHeight: 1.45 }}>{evs.map((ev) => ev.title).join(' · ')}</p>
+              </div>
+            );
+          })}
+        </div>
+        {addBtn(true)}
+      </motion.div>
+    );
+  }
+
+  // 1: the full month, compact
+  const first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
+  const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  const cells = [...Array(first).fill(null), ...Array.from({ length: total }, (_, k) => k + 1)];
+  return (
+    <motion.div className="card" {...calShell} style={{ marginTop: 30, padding: '16px 14px 18px' }}>
+      <p style={{ font: '400 17px var(--serif)', color: 'var(--brown)' }}>{fmt(y, m, 1, { month: 'long', year: 'numeric' })}</p>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', rowGap: 0, marginTop: 8, fontSize: 12.5 }}>
+        {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((w, k) => <span key={k} style={{ font: '400 11px var(--head)', color: 'var(--gold)', padding: '2px 0 4px' }}>{w}</span>)}
+        {cells.map((c, k) => (
+          <span key={k} style={{ height: 26, display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--ink)', fontWeight: 300 }}>
+            {c === day ? <HeartDay n={c} size={28} nudge={1} /> : (c ?? '')}
+          </span>
+        ))}
+      </div>
+      {addBtn(true)}
+    </motion.div>
+  );
+}
+
 export function Countdown() {
   const target = new Date(wedding.start);
   const [now, setNow] = useState(Date.now());
@@ -382,14 +484,6 @@ export function Countdown() {
   const hours = Math.floor(s / 3600); s -= hours * 3600;
   const mins = Math.floor(s / 60); const secs = s - mins * 60;
   const p = (n) => String(n).padStart(2, '0');
-
-  // month grid for the wedding month, in India time
-  const ist = new Date(target.getTime() + 5.5 * 3600 * 1000);
-  const y = ist.getUTCFullYear(); const m = ist.getUTCMonth(); const day = ist.getUTCDate();
-  const first = (new Date(Date.UTC(y, m, 1)).getUTCDay() + 6) % 7;
-  const total = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
-  const cells = [...Array(first).fill(null), ...Array.from({ length: total }, (_, k) => k + 1)];
-  const monthName = ist.toLocaleDateString('en-IN', { month: 'long', year: 'numeric', timeZone: 'UTC' });
 
   return (
     <section id="countdown" className="grain section center">
@@ -401,41 +495,7 @@ export function Countdown() {
         <Flip value={p(secs)} label="Sec" />
       </div>
 
-      <motion.div className="card" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 0.9, ease }} style={{ marginTop: 34, padding: '22px 18px' }}>
-        <p style={{ font: '400 20px var(--serif)', color: 'var(--brown)' }}>{monthName}</p>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', gap: 4, marginTop: 14, fontSize: 14 }}>
-          {['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'].map((w) => <span key={w} style={{ font: '400 12px var(--head)', color: 'var(--gold)', padding: '4px 0' }}>{w}</span>)}
-          {cells.map((c, k) => (
-            <span key={k} style={{ position: 'relative', height: 36, display: 'flex', alignItems: 'center', justifyContent: 'center', color: c === day ? '#fff' : 'var(--ink)' }}>
-              {c === day && (
-                <motion.svg aria-hidden="true" viewBox="0 0 24 24" width="40" height="40" style={{ position: 'absolute' }} animate={{ scale: [1, 1.07, 1] }} transition={{ duration: 2.8, ease: 'easeInOut', repeat: Infinity }}>
-                  <path d="M12 21s-7.5-4.6-9.5-9.1C1 8.4 3.2 5 6.6 5c2 0 3.4 1.1 5.4 3.1C14 6.1 15.4 5 17.4 5 20.8 5 23 8.4 21.5 11.9 19.5 16.4 12 21 12 21z" fill="#8a1c24" />
-                </motion.svg>
-              )}
-              <span style={{ position: 'relative', fontWeight: c === day ? 500 : 300 }}>{c ?? ''}</span>
-            </span>
-          ))}
-        </div>
-        <button type="button" className="btn btn-ghost" onClick={downloadIcs} style={{ marginTop: 18 }}>Add to calendar</button>
-      </motion.div>
-    </section>
-  );
-}
-
-/* ───────── Dress code ───────── */
-export function DressCode() {
-  const dc = wedding.dressCode;
-  return (
-    <section className="grain section center">
-      <Reveal><h2 className="h-section">Dress code</h2></Reveal>
-      <Reveal><p className="names" style={{ fontSize: 46, marginTop: 14 }}>{dc.title}</p></Reveal>
-      <Reveal><p className="muted" style={{ marginTop: 8, maxWidth: 340, marginInline: 'auto' }}>{dc.text}</p></Reveal>
-      <div style={{ display: 'flex', justifyContent: 'center', gap: 14, marginTop: 22 }}>
-        {dc.swatches.map((c, k) => (
-          <motion.span key={c} initial={{ opacity: 0, scale: 0.7, y: 14 }} whileInView={{ opacity: 1, scale: 1, y: 0 }} viewport={{ once: true }} transition={soft(k * 0.12)}
-            style={{ width: 44, height: 44, borderRadius: '50%', background: c, border: '3px solid #fffaf3', boxShadow: '0 6px 14px -6px rgba(61,33,22,.6)' }} />
-        ))}
-      </div>
+      <CalendarCard />
     </section>
   );
 }
@@ -594,9 +654,6 @@ export function Footer() {
       <div style={{ position: 'relative' }}>
         <Reveal><p style={{ font: '400 20px/1.5 var(--serif)', maxWidth: 320, margin: '0 auto' }}>Your presence would be the greatest gift we could receive.</p></Reveal>
         <p className="kicker" style={{ color: 'var(--gold-soft)', marginTop: 22 }}>{wedding.hashtag}</p>
-        <p style={{ fontSize: 14, marginTop: 20, opacity: 0.8 }}>
-          Questions? Call {wedding.contact.name} on <a href={`tel:${wedding.contact.phone.replace(/\s/g, '')}`} style={{ color: 'var(--gold-soft)' }}>{wedding.contact.phone}</a>
-        </p>
       </div>
     </footer>
   );

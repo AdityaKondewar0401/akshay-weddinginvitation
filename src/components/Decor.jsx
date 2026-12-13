@@ -195,9 +195,9 @@ export function TempleLine({ color = '#e2c78e', width = 280, opacity = 0.9, styl
   return (
     <motion.svg
       aria-hidden="true"
-      viewBox="0 0 300 220"
+      viewBox="0 38 300 182"
       width={width}
-      height={width * 220 / 300}
+      height={width * 182 / 300}
       fill="none" stroke={color} strokeWidth="1.1" strokeLinecap="round" strokeLinejoin="round"
       initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.4 }}
       style={{ display: 'block', margin: '0 auto', opacity, overflow: 'visible', ...style }}
