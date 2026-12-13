@@ -4,5 +4,6 @@
   src: url('@fontsource/marcellus/files/marcellus-latin-400-normal.woff2') format('woff2'); }
 @font-face { font-family: 'Jost'; font-weight: 300 600; font-display: swap;
   src: url('@fontsource-variable/jost/files/jost-latin-wght-normal.woff2') format('woff2-variations'); }
-@font-face { font-family: 'Great Vibes'; font-weight: 400; font-display: swap;
-  src: url('@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2') format('woff2'); }
+/* Script font for the names: Alex Brush, chosen for its clearly capital "A". */
+@font-face { font-family: 'Alex Brush'; font-weight: 400; font-display: swap;
+  src: url('@fontsource/alex-brush/files/alex-brush-latin-400-normal.woff2') format('woff2'); }

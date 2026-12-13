@@ -42,7 +42,10 @@ export const wedding = {
   venue: {
     name: 'Karnataka Kalyana Mandapam',
     lines: ['Opp. Gubba Choultry, Tirumala', 'Tirupati, Andhra Pradesh'],
-    mapsQuery: 'Karnataka Kalyana Mandapam, Tirumala, Tirupati',
+    // Google lists the venue under Karnataka Pravasi Soudha (on Ring Road,
+    // opposite the Tirumala museum). mapsLink is the exact place link from the family.
+    mapsQuery: 'Karnataka Pravasi Soudha, Tirumala',
+    mapsLink: 'https://share.google/vjt0AONkSDvGyXcLU',
     // Put a photo of the resort in src/assets (for example venue.jpg) and set
     // photo: 'venue.jpg' to show it above the map. null hides it.
     photo: null,

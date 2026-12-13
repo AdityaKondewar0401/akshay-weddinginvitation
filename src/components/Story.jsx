@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { wedding } from '../data.js';
 import { downloadIcs } from '../ics.js';
 import { Bell, GoldDust, Petals, SOFT_EASE, soft, SplitText } from './Motion.jsx';
-import { DateBlock, Divider, DrawnMandala, MandalaCorner } from './Decor.jsx';
+import { DateBlock, Divider, DrawnMandala, MandalaCorner, TempleLine } from './Decor.jsx';
 import { Reveal } from './Reveal.jsx';
 import garland from '../assets/garland.jpg';
 import fire from '../assets/fire.jpg';
@@ -15,7 +15,7 @@ import petalsImg from '../assets/g-petals.jpg';
 import rangoli from '../assets/g-rangoli.jpg';
 import necklace from '../assets/g-necklace.jpg';
 import sari from '../assets/g-sari.jpg';
-import venueMap from '../assets/venue-map.jpg'; // Tirumala, around the venue, OpenStreetMap
+import venueMap from '../assets/venue-map.jpg'; // Tirumala, centred on the venue (opposite the museum), OpenStreetMap
 import lake from '../assets/g-lake.jpg'; // venue background: draped lawn reception
 import sCeremony from '../assets/s-ceremony.jpg';
 import sLunch from '../assets/s-lunch.jpg';
@@ -283,7 +283,10 @@ export function Gallery() {
 }
 
 /* ───────── Wedding venue ───────── */
-const mapsLinkFull = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(wedding.venue.mapsQuery)}`;
+// Tapping the map opens the exact place link if one is given; "Get directions"
+// opens Google Maps directions to the venue.
+const mapsLinkFull = wedding.venue.mapsLink || `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(wedding.venue.mapsQuery)}`;
+const directionsLink = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(wedding.venue.mapsQuery)}`;
 
 // Finds the resort photo named in data.js, if one was added to src/assets.
 const venuePhoto = wedding.venue.photo ? assetFiles[`../assets/${wedding.venue.photo}`] : null;
@@ -296,9 +299,11 @@ export function WeddingVenue() {
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(61,33,22,.55), rgba(61,33,22,.25) 40%, rgba(61,33,22,.85))' }} />
       <GoldDust count={20} seed={8} />
       <div style={{ position: 'relative' }}>
+        {/* the Tirumala temple, drawn in gold line above the venue */}
+        <TempleLine width={270} style={{ marginBottom: 18 }} />
         <Reveal><h2 className="h-section" style={{ color: 'var(--gold-soft)' }}>Wedding venue</h2></Reveal>
         <Reveal><p style={{ marginTop: 10, opacity: 0.85 }}>The wedding will take place at</p></Reveal>
-        <p className="names" style={{ fontSize: 46, color: 'var(--peach)', marginTop: 10 }}><SplitText text={wedding.venue.name} inView stagger={0.04} /></p>
+        <p className="names" style={{ fontSize: 'clamp(28px, 9.2vw, 42px)', lineHeight: 1.15, color: 'var(--peach)', marginTop: 10 }}><SplitText text={wedding.venue.name} inView stagger={0.04} /></p>
         <Reveal><p style={{ fontSize: 15, lineHeight: 1.6, marginTop: 8, opacity: 0.9 }}>{wedding.venue.lines.map((l) => <span key={l}>{l}<br /></span>)}</p></Reveal>
         {venuePhoto && (
           <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.3 }} style={{ marginTop: 22 }}>
@@ -343,7 +348,7 @@ export function WeddingVenue() {
           </span>
           <span style={{ position: 'absolute', right: 8, top: 6, fontSize: 9, color: 'rgba(61,33,22,.75)' }}>© OpenStreetMap contributors</span>
         </motion.a>
-        <a className="btn" href={mapsLinkFull} target="_blank" rel="noreferrer" style={{ marginTop: 16, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>Get directions ↗</a>
+        <a className="btn" href={directionsLink} target="_blank" rel="noreferrer" style={{ marginTop: 16, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>Get directions ↗</a>
       </div>
     </section>
   );
