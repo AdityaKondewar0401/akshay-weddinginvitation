@@ -15,7 +15,7 @@ import petalsImg from '../assets/g-petals.jpg';
 import rangoli from '../assets/g-rangoli.jpg';
 import necklace from '../assets/g-necklace.jpg';
 import sari from '../assets/g-sari.jpg';
-import venueMap from '../assets/venue-map.jpg'; // Alkuti area, OpenStreetMap
+import venueMap from '../assets/venue-map.jpg'; // Tirumala, around the venue, OpenStreetMap
 import lake from '../assets/g-lake.jpg'; // venue background: draped lawn reception
 import sCeremony from '../assets/s-ceremony.jpg';
 import sLunch from '../assets/s-lunch.jpg';
@@ -157,7 +157,14 @@ export function TwoOfUs() {
 }
 
 /* ───────── Photo gallery ───────── */
-const photos = [
+// Gallery photos: every image in src/assets/gallery, in file-name order
+// (name them 01.jpg, 02.jpg, ... to choose the order). If that folder has no
+// photos yet, the sample photos below are shown instead.
+const galleryFiles = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' });
+const yourPhotos = Object.keys(galleryFiles)
+  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+  .map((path, k) => ({ src: galleryFiles[path], alt: `Photo ${k + 1} of ${wedding.first} and ${wedding.second}` }));
+const samplePhotos = [
   { src: fire, alt: 'Hands joined before the sacred fire' },
   { src: g2, alt: 'Marigold and jasmine strings' },
   { src: thamboolam, alt: 'The ceremony plate' },
@@ -167,6 +174,7 @@ const photos = [
   { src: petalsImg, alt: 'Marigolds and rose petals' },
   { src: temple, alt: 'A Kerala temple' },
 ];
+const photos = yourPhotos.length ? yourPhotos : samplePhotos;
 
 export function Gallery() {
   const [i, setI] = useState(0);
@@ -300,12 +308,15 @@ export function WeddingVenue() {
           </motion.div>
         )}
         <div style={{ marginTop: 22 }}><DateBlock date={wedding.start} light /></div>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 12, marginTop: 26 }}>
+        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 26 }}>
           {wedding.schedule.map((it, k) => (
             <motion.div key={it.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.15, duration: 0.8 }}
-              style={{ flex: 1, padding: '16px 10px', border: '1px solid rgba(226,199,142,.35)', borderRadius: 14, background: 'rgba(61,33,22,.45)', backdropFilter: 'blur(4px)' }}>
-              <p style={{ font: '400 22px var(--serif)', color: 'var(--gold-soft)' }}>{it.time} <span style={{ fontSize: 13, fontFamily: 'var(--head)' }}>{it.ampm}</span></p>
-              <p style={{ fontSize: 14, marginTop: 4 }}>{it.title}</p>
+              style={{ flex: 1, minWidth: 0, padding: '14px 6px', border: '1px solid rgba(226,199,142,.35)', borderRadius: 14, background: 'rgba(61,33,22,.45)', backdropFilter: 'blur(4px)' }}>
+              <p style={{ font: '400 11px var(--head)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--gold-soft)', opacity: 0.85 }}>
+                {new Date(`${it.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' })}
+              </p>
+              <p style={{ font: '400 20px var(--serif)', color: 'var(--gold-soft)', marginTop: 4, whiteSpace: 'nowrap' }}>{it.time} <span style={{ fontSize: 12, fontFamily: 'var(--head)' }}>{it.ampm}</span></p>
+              <p style={{ fontSize: 13.5, marginTop: 4 }}>{it.title}</p>
             </motion.div>
           ))}
         </div>
@@ -328,7 +339,7 @@ export function WeddingVenue() {
             </motion.svg>
           </div>
           <span style={{ position: 'absolute', left: 12, bottom: 12, padding: '7px 12px', borderRadius: 999, background: 'rgba(251,238,224,.94)', color: 'var(--brown-deep)', font: '400 13px var(--head)', letterSpacing: '.04em' }}>
-            {wedding.venue.name} · Tap to open
+            Open in Google Maps
           </span>
           <span style={{ position: 'absolute', right: 8, top: 6, fontSize: 9, color: 'rgba(61,33,22,.75)' }}>© OpenStreetMap contributors</span>
         </motion.a>
@@ -425,12 +436,13 @@ export function DressCode() {
 }
 
 /* ───────── Wedding day schedule ───────── */
-function DayHeading() {
-  const day = new Date(wedding.start).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long' });
+const dayLabel = (iso) => new Date(`${iso}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', weekday: 'long', day: 'numeric', month: 'long' });
+
+function DayHeading({ date }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'center' }}>
       <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease }} style={{ flex: 1, maxWidth: 46, height: 1, background: 'var(--gold)', originX: 1 }} />
-      <Reveal><p style={{ font: '400 15px var(--head)', letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--wine)' }}>{day}</p></Reveal>
+      <Reveal><p style={{ font: '400 15px var(--head)', letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--wine)' }}>{dayLabel(date)}</p></Reveal>
       <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease }} style={{ flex: 1, maxWidth: 46, height: 1, background: 'var(--gold)', originX: 0 }} />
     </div>
   );
@@ -482,7 +494,7 @@ function CompactCard({ ev }) {
       <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
         <motion.div initial={{ opacity: 0, scale: 0.6, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true }} transition={soft(0.2)}
           style={{ flex: 'none', width: 90, height: 90, borderRadius: '50%', padding: 6, border: '1px solid rgba(201,162,79,.7)', background: 'radial-gradient(circle, #fffaf0, #f6e6c9)' }}>
-          <img src={sLunch} alt="Appetizers in glass cups at a wedding reception" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+          <img src={assetFiles[`../assets/${ev.image}`] || sLunch} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
         </motion.div>
         <div>
           <Reveal><p style={{ font: '400 14px var(--head)', letterSpacing: '.24em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{ev.label}</p></Reveal>
@@ -501,11 +513,15 @@ export function Schedule() {
   return (
     <section id="schedule" className="section grain" style={{ paddingBottom: 36 }}>
       <MandalaCorner corner="tr" size={140} opacity={0.2} />
-      <Reveal><h2 className="h-section center" style={{ marginBottom: 22 }}>Wedding day schedule</h2></Reveal>
-      <DayHeading />
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 24 }}>
-        {wedding.schedule.map((ev) => (ev.style === 'feature' ? <FeatureCard key={ev.title} ev={ev} /> : <CompactCard key={ev.title} ev={ev} />))}
-      </div>
+      <Reveal><h2 className="h-section center" style={{ marginBottom: 22 }}>Wedding schedule</h2></Reveal>
+      {[...new Set(wedding.schedule.map((ev) => ev.date))].map((date, d) => (
+        <div key={date} style={{ marginTop: d ? 34 : 0 }}>
+          <DayHeading date={date} />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 24 }}>
+            {wedding.schedule.filter((ev) => ev.date === date).map((ev) => (ev.style === 'feature' ? <FeatureCard key={ev.title} ev={ev} /> : <CompactCard key={ev.title} ev={ev} />))}
+          </div>
+        </div>
+      ))}
     </section>
   );
 }

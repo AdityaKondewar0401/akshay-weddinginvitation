@@ -6,42 +6,43 @@
 
 export const wedding = {
   // The two names, in the order they appear on the site.
-  first: 'Tejas',
-  second: 'Rutuja',
+  first: 'Akshay',
+  second: 'Lahari',
   // Names for "the wedding of our children" (first names only, as requested).
-  firstFull: 'Tejas',
-  secondFull: 'Rutuja',
-  hashtag: '#TejasWedsRutuja',
+  firstFull: 'Akshay',
+  secondFull: 'Lahari',
+  hashtag: '#AkshayWedsLahari',
 
-  // Muhurtham, India time. Used by the countdown, calendar and "Add to calendar".
-  start: '2027-01-27T12:30:00+05:30',
-  end: '2027-01-27T13:30:00+05:30',
+  // Akshata muhurtham, India time (2:48 AM on Saturday 2 January 2027).
+  // Used by the countdown, calendar and "Add to calendar".
+  start: '2027-01-02T02:48:00+05:30',
+  end: '2027-01-02T03:48:00+05:30',
 
   // Parents. Add an address line if you want one shown under the names.
   families: [
-    { role: "Bride's parents", title: 'Mr. & Mrs.', names: ['Shivkumar Reure', 'Bharati Reure'], address: '' },
-    { role: "Groom's parents", title: 'Mr. & Mrs.', names: ['Shyam Chikhlikar', 'Deepali Chikhlikar'], address: '' },
+    { role: "Bride's parents", title: 'Mr. & Mrs.', names: ['Pesala Govinda Kumar', 'Suhasini'], address: '' },
+    { role: "Groom's parents", title: 'Mr. & Mrs.', names: ['Aravinda Ghantoji', 'Vaishali'], address: '' },
   ],
 
   // "The two of us" section. Put photos in src/assets (for example
-  // rutuja.jpg and tejas.jpg) and write their names in photo. null shows a
+  // lahari.jpg and akshay.jpg) and write their names in photo. null shows a
   // placeholder with the initial. The lines are samples: rewrite them.
   couple: {
     intro: 'Two families, one celebration. We are so happy to begin this new chapter with the people we love around us.',
-    bride: { name: 'Rutuja', line: 'Warm, thoughtful and always the first to laugh.', photo: null },
-    groom: { name: 'Tejas', line: 'Calm, curious and happiest with family around.', photo: null },
+    bride: { name: 'Lahari', line: 'Warm, thoughtful and always the first to laugh.', photo: 'lahari.jpg' },
+    groom: { name: 'Akshay', line: 'Calm, curious and happiest with family around.', photo: 'akshay.jpg' },
   },
 
   ceremony: {
-    title: 'Mangalashtaka',
-    venue: 'Orson Lakeview Resort, Alkuti',
-    time: '12:30 PM',
+    title: 'Akshata',
+    venue: 'Karnataka Kalyana Mandapam, Tirumala',
+    time: '2:48 AM',
   },
 
   venue: {
-    name: 'Orson Lakeview Resort',
-    lines: ['Pabal Road, Alkuti', 'Ahilyanagar (Ahmednagar), Maharashtra 414305'],
-    mapsQuery: 'Orson Lakeview Resort, Alkuti, Ahmednagar, Maharashtra',
+    name: 'Karnataka Kalyana Mandapam',
+    lines: ['Opp. Gubba Choultry, Tirumala', 'Tirupati, Andhra Pradesh'],
+    mapsQuery: 'Karnataka Kalyana Mandapam, Tirumala, Tirupati',
     // Put a photo of the resort in src/assets (for example venue.jpg) and set
     // photo: 'venue.jpg' to show it above the map. null hides it.
     photo: null,
@@ -53,27 +54,42 @@ export const wedding = {
     swatches: ['#e8901c', '#f4ead5', '#8a1c24', '#2f5a34'],
   },
 
-  // The wedding day cards. "feature" shows a photo across the top.
+  // The function cards, in order. date groups them under a day heading.
+  // "feature" shows a photo across the top; "compact" shows a round photo
+  // (image is a file in src/assets).
   schedule: [
     {
-      label: 'The wedding ceremony',
-      title: 'Mangalashtaka',
-      time: '12:30',
+      date: '2027-01-01',
+      label: 'Welcoming the groom',
+      title: 'Varapooja',
+      time: '5:30',
       ampm: 'PM',
-      text: 'The sacred muhurt: antarpat, the mangalashtak verses and the tying of the knot.',
-      style: 'feature',
+      text: 'The groom is welcomed with prayers and blessings from both families.',
+      style: 'compact',
+      image: 'thamboolam.jpg',
     },
     {
-      label: 'Wedding lunch',
-      title: 'Sneh Bhojan',
-      time: '1:30',
+      date: '2027-01-01',
+      label: 'Evening celebration',
+      title: 'Reception',
+      time: '7:00',
       ampm: 'PM',
-      text: 'A traditional Maharashtrian feast to celebrate the newlyweds.',
+      text: 'An evening with family and friends, followed by dinner.',
       style: 'compact',
+      image: 's-lunch.jpg',
+    },
+    {
+      date: '2027-01-02',
+      label: 'The muhurtham',
+      title: 'Akshata',
+      time: '2:48',
+      ampm: 'AM',
+      text: 'Swathi Nakshatrayukta Tula Lagnam. Bless the couple with akshata as they begin their life together.',
+      style: 'feature',
     },
   ],
 
-  rsvpBy: '15 January 2027',
+  rsvpBy: '25 December 2026',
 
   // Background music. Put your song file in public/music/ and write its name
   // here. start and end are in seconds, so it can play just the chorus on a loop.

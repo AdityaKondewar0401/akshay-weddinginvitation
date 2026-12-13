@@ -40,8 +40,8 @@ export default function Intro({ guest, onOpen }) {
             <MandalaCorner corner="tl" size={170} opacity={0.3} />
             <MandalaCorner corner="br" size={170} opacity={0.3} />
             <div style={{ position: 'absolute', inset: 8, border: '1px solid rgba(185,137,63,.45)', borderRadius: 3, pointerEvents: 'none' }} />
-            <Bell side="left" top={0} delay={0.9} size={0.7} />
-            <Bell side="right" top={0} delay={1.0} size={0.7} />
+            <Bell side="left" top={0} delay={0.9} size={0.7} chain={2.5} />
+            <Bell side="right" top={0} delay={1.0} size={0.7} chain={2.5} />
 
             <motion.div
               initial={{ scale: 0 }}

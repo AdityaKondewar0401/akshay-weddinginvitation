@@ -129,12 +129,15 @@ export function GoldDust({ count = 26, seed = 3 }) {
 }
 
 /* Brass temple bell on a chain, swinging. */
-export function Bell({ side = 'left', top = 0, delay = 0, size = 1 }) {
+// chain: how long the chain is, as a multiple of the original length (1 = original).
+export function Bell({ side = 'left', top = 0, delay = 0, size = 1, chain = 1 }) {
+  const links = Math.round(9 * chain);
+  const extra = (links - 9) * 8; // the bell hangs this much lower
   return (
     <motion.svg
       width={44 * size}
-      height={150 * size}
-      viewBox="0 0 44 150"
+      height={(150 + extra) * size}
+      viewBox={`0 0 44 ${150 + extra}`}
       aria-hidden="true"
       style={{ position: 'absolute', top, [side]: 10, originX: 0.5, originY: 0, zIndex: 4, filter: 'drop-shadow(0 6px 6px rgba(60,20,0,.35))' }}
       initial={{ y: -180 }}
@@ -146,14 +149,16 @@ export function Bell({ side = 'left', top = 0, delay = 0, size = 1 }) {
           <stop offset="0" stopColor="#7a5414" /><stop offset=".35" stopColor="#f2d58a" /><stop offset=".55" stopColor="#c99a3a" /><stop offset="1" stopColor="#6b470f" />
         </linearGradient>
       </defs>
-      {Array.from({ length: 9 }, (_, i) => (
+      {Array.from({ length: links }, (_, i) => (
         <ellipse key={i} cx="22" cy={4 + i * 8} rx="2.6" ry="4.2" fill="none" stroke={`url(#brass-${side})`} strokeWidth="1.6" />
       ))}
+      <g transform={`translate(0 ${extra})`}>
       <path d="M22 74 C20 74 19 78 19 80 H25 C25 78 24 74 22 74Z" fill={`url(#brass-${side})`} />
       <path d="M8 118 C8 92 13 82 22 82 C31 82 36 92 36 118 L41 126 H3 Z" fill={`url(#brass-${side})`} />
       <path d="M6 124 H38" stroke="#5a3a0c" strokeWidth="1" opacity=".5" />
       <path d="M12 104 Q22 100 32 104" stroke="#fff3c8" strokeWidth="1" fill="none" opacity=".6" />
       <circle cx="22" cy="134" r="6" fill={`url(#brass-${side})`} />
+      </g>
     </motion.svg>
   );
 }

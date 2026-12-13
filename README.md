@@ -1,7 +1,7 @@
-# Akshay wedding invitation
+# Akshay weds Lahari
 
 A mobile-first wedding invitation website, built with React, Vite and Framer Motion.
-It started as a copy of the Tejas & Rutuja site, so the details in `src/data.js` are theirs until updated.
+It started as a copy of the Tejas & Rutuja site and now carries Akshay and Lahari's details.
 
 ## Run it on your computer
 
@@ -64,5 +64,5 @@ The animations respect the phone's "reduce motion" setting.
 
 - Photos from Unsplash (Unsplash License): marigold and jasmine garlands by Sangram Rakate, hands at the sacred fire and the ceremony plate by One Horizon Productions, diya by Rishabh dev, Kerala temple and lit temple by Dipu Chandran and Adarsh PG, rangoli by Jyoti Singh, marigolds and rose petals by Kruti Mehta, jewellery and silk by Vetrivel Viswanathar, the draped lawn reception by Vidit Goswami.
 - Reception appetizers photo from Pexels (Pexels License).
-- Venue map: map data © OpenStreetMap contributors (openstreetmap.org/copyright), tinted to match the site.
+- Venue map (Tirumala): map data © OpenStreetMap contributors (openstreetmap.org/copyright), tinted to match the site.
 - The floral linen background, mandalas, bells and other ornaments were drawn for this site.
