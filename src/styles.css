@@ -24,6 +24,9 @@
 }
 
 * { box-sizing: border-box; }
+/* The site has one look for both light and dark phone settings. Declaring both stops
+   Samsung Internet's "force dark" from inverting the colours. */
+:root { color-scheme: light dark; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
 body {
   margin: 0;
@@ -136,3 +139,11 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 /* Swipe the gallery sideways, scroll the page up and down, and still allow
    two-finger zoom over the photos (the animation library would otherwise block it). */
 .gallery-stage { touch-action: pan-y pinch-zoom !important; }
+
+/* Dark phone setting: keep exactly the same design (this block is what tells
+   browsers the site supports dark mode, so they leave its colours alone). */
+@media (prefers-color-scheme: dark) {
+  body { color: var(--ink); }
+  .page { background-color: var(--linen); }
+  .field input, .field textarea { background: #fffdf9; color: var(--ink); caret-color: var(--brown); }
+}
