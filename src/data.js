@@ -13,7 +13,7 @@ export const wedding = {
   secondFull: 'Laahari',
   hashtag: '#AkshayaWedsLaahari',
 
-  // The family inviting guests, shown on the opening card ("The Ghantoji family invites you").
+  // The family inviting guests, shown on the opening card ("Ghantoji family invites you").
   host: 'Ghantoji',
   // Look of the top of the opening card: 1 blessing line, 2 family name,
   // 3 monogram, 4 little temple, 5 wax seal.
