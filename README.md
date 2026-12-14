@@ -1,7 +1,7 @@
-# Akshaya weds Laahari
+# Akshay weds Lahari
 
 A mobile-first wedding invitation website, built with React, Vite and Framer Motion.
-It started as a copy of the Tejas & Rutuja site and now carries Akshaya and Laahari's details.
+It started as a copy of the Tejas & Rutuja site and now carries Akshay and Lahari's details.
 
 ## Run it on your computer
 
