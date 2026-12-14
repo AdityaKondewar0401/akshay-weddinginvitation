@@ -6,12 +6,12 @@
 
 export const wedding = {
   // The two names, in the order they appear on the site.
-  first: 'Akshay',
-  second: 'Lahari',
+  first: 'Akshaya',
+  second: 'Laahari',
   // Names for "the wedding of our children" (first names only, as requested).
-  firstFull: 'Akshay',
-  secondFull: 'Lahari',
-  hashtag: '#AkshayWedsLahari',
+  firstFull: 'Akshaya',
+  secondFull: 'Laahari',
+  hashtag: '#AkshayaWedsLaahari',
 
   // The family inviting guests, shown on the opening card ("The Ghantoji family invites you").
   host: 'Ghantoji',
@@ -35,12 +35,12 @@ export const wedding = {
   ],
 
   // "The two of us" section. Put photos in src/assets (for example
-  // lahari.jpg and akshay.jpg) and write their names in photo. null shows a
+  // Laahari.jpg and Akshaya.jpg) and write their names in photo. null shows a
   // placeholder with the initial. The lines are samples: rewrite them.
   couple: {
     intro: 'Two families, one celebration. We are so happy to begin this new chapter with the people we love around us.',
-    bride: { name: 'Lahari', line: 'Warm, thoughtful and always the first to laugh.', photo: 'lahari.jpg' },
-    groom: { name: 'Akshay', line: 'Calm, curious and happiest with family around.', photo: 'akshay.jpg' },
+    bride: { name: 'Laahari', line: 'Warm, thoughtful and always the first to laugh.', photo: 'Laahari.jpg' },
+    groom: { name: 'Akshaya', line: 'Calm, curious and happiest with family around.', photo: 'Akshaya.jpg' },
   },
 
   ceremony: {
