@@ -980,59 +980,6 @@ export function Schedule() {
   );
 }
 
-/* ───────── Gift box ───────── */
-export function GiftBox() {
-  const [open, setOpen] = useState(false);
-  return (
-    <section className="section center" style={{ overflow: 'hidden', paddingTop: 16 }}>
-      <Reveal><h2 className="h-section">Gift box</h2></Reveal>
-      <div style={{ position: 'relative', height: 260, marginTop: 18 }}>
-        {open && <Petals count={18} height={300} seed={31} />}
-        {open && Array.from({ length: 10 }, (_, k) => (
-          <motion.span key={k} aria-hidden="true" initial={{ x: 0, y: 0, opacity: 1, scale: 0 }} animate={{ x: Math.cos(k * 0.63) * 120, y: -60 - Math.sin(k * 0.63) * 80, opacity: 0, scale: 1.4 }} transition={{ duration: 1.4, ease: 'easeOut' }}
-            style={{ position: 'absolute', left: '50%', bottom: 120, color: '#e2c78e', fontSize: 18 }}>✦</motion.span>
-        ))}
-        <motion.button
-          type="button"
-          aria-label={open ? 'Gift box opened' : 'Open gift box'}
-          aria-expanded={open}
-          onClick={() => setOpen(true)}
-          animate={open ? { y: 30, rotate: 0 } : { rotate: [0, -2.5, 2.5, 0] }}
-          transition={open ? { duration: 1.4, ease: SOFT_EASE } : { duration: 3.2, repeat: Infinity, repeatDelay: 1.2, ease: 'easeInOut' }}
-          style={{ position: 'absolute', left: '50%', bottom: 10, marginLeft: -80, width: 160, height: 170, border: 0, padding: 0, background: 'none', cursor: open ? 'default' : 'pointer' }}
-        >
-          <svg viewBox="0 0 160 170" width="160" height="170" style={{ position: 'absolute', inset: 0, overflow: 'visible' }}>
-            <defs>
-              <linearGradient id="boxg" x1="0" x2="1"><stop offset="0" stopColor="#7a1a22" /><stop offset=".5" stopColor="#a52a33" /><stop offset="1" stopColor="#6d141b" /></linearGradient>
-              <linearGradient id="ribbon" x1="0" x2="1"><stop offset="0" stopColor="#b9893f" /><stop offset=".5" stopColor="#f2d58a" /><stop offset="1" stopColor="#a8772d" /></linearGradient>
-            </defs>
-            <rect x="20" y="70" width="120" height="98" rx="6" fill="url(#boxg)" />
-            <rect x="72" y="70" width="16" height="98" fill="url(#ribbon)" />
-            {open && <ellipse cx="80" cy="72" rx="56" ry="8" fill="#3d0a10" />}
-          </svg>
-          <motion.svg viewBox="0 0 160 170" width="160" height="170"
-            animate={open ? { y: -100, x: -26, rotate: -20 } : { y: 0, x: 0, rotate: 0 }}
-            transition={{ type: 'spring', stiffness: 30, damping: 12 }}
-            style={{ position: 'absolute', inset: 0, overflow: 'visible', originX: 0.1, originY: 0.4 }}>
-            <rect x="12" y="50" width="136" height="26" rx="5" fill="url(#boxg)" />
-            <rect x="72" y="50" width="16" height="26" fill="url(#ribbon)" />
-            <path d="M80 50 C60 20 40 30 52 46 Z M80 50 C100 20 120 30 108 46 Z" fill="url(#ribbon)" />
-          </motion.svg>
-        </motion.button>
-        {!open && <motion.p className="muted" aria-hidden="true" animate={{ opacity: [0.5, 1, 0.5] }} transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }} style={{ position: 'absolute', left: 0, right: 0, top: 10, fontSize: 14, pointerEvents: 'none' }}>Tap to open ✦</motion.p>}
-        <AnimatePresence>
-          {open && (
-            <motion.div initial={{ opacity: 0, y: 24, scale: 0.94 }} animate={{ opacity: 1, y: 0, scale: 1 }} transition={soft(0.5)}
-              className="card" style={{ position: 'absolute', left: 20, right: 20, top: 0, padding: '18px 16px' }} role="status">
-              <p className="names" style={{ fontSize: 36 }}>Blessings only</p>
-              <p className="muted" style={{ fontSize: 14, marginTop: 4 }}>Your presence is the best gift we could ask for.</p>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
-    </section>
-  );
-}
 
 /* ───────── Footer ───────── */
 export function Footer() {
