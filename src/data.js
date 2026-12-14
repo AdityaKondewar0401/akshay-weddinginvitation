@@ -39,8 +39,8 @@ export const wedding = {
   // placeholder with the initial. The lines are samples: rewrite them.
   couple: {
     intro: 'Two families, one celebration. We are so happy to begin this new chapter with the people we love around us.',
-    bride: { name: 'Lahari', line: 'Warm, thoughtful and always the first to laugh.', photo: 'Lahari.jpg' },
-    groom: { name: 'Akshay', line: 'Calm, curious and happiest with family around.', photo: 'Akshay.jpg' },
+    bride: { name: 'Lahari', line: 'Warm, thoughtful and always the first to laugh.', photo: 'Lahari.jpeg' },
+    groom: { name: 'Akshay', line: 'Calm, curious and happiest with family around.', photo: 'Akshay.jpeg' },
   },
 
   ceremony: {
