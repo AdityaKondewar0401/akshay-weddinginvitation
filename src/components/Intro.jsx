@@ -14,7 +14,7 @@ function TopOrnament({ style }) {
   if (style === 2) {
     return (
       <motion.div {...softIn(0.5)} style={{ position: 'absolute', top: 44, left: 0, right: 0 }}>
-        <p style={{ ...smallCaps, fontSize: 13, letterSpacing: '.3em', color: 'var(--brown)' }}>The {wedding.host} family</p>
+        <p style={{ ...smallCaps, fontSize: 13, letterSpacing: '.3em', color: 'var(--brown)' }}>{wedding.host} family</p>
         <p style={{ fontStyle: 'italic', color: 'var(--gold-text)', marginTop: 8, fontSize: 15 }}>invites you to the wedding of</p>
       </motion.div>
     );
