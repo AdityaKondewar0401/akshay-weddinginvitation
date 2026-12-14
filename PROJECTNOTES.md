@@ -7,12 +7,12 @@ Read this first when continuing work on this project.
 - A mobile-only wedding invitation website, built with React 18, Vite 5 and Framer Motion 11.
 - There are two copies, one for each brother:
   - **Tejas & Rutuja**: live on Vercel from GitHub `AdityaKondewar0401/weddinginvitation`. **On hold. Do not change it.**
-  - **Akshay** (this folder, `Akshay-wedding-invitation`): GitHub `AdityaKondewar0401/Akshay-weddinginvitation`, with its own Vercel project. **All new work happens here.**
-- This folder started as an exact copy of Tejas's site on 13 Dec 2026. On the same day it was filled with Akshay & Lahari's details from their printed card:
+  - **Akshaya** (this folder, `Akshaya-wedding-invitation`): GitHub `AdityaKondewar0401/Akshaya-weddinginvitation`, with its own Vercel project. **All new work happens here.**
+- This folder started as an exact copy of Tejas's site on 13 Dec 2026. On the same day it was filled with Akshaya & Laahari's details from their printed card:
   - parents: Govind Kumar Pesala & Suhasini Pesala (bride's) and Arvind Ghantoji & Vaishali Ghantoji (groom's), as the user spelled them;
   - venue: Karnataka Kalyana Mandapam, Opp. Gubba Choultry, Tirumala;
   - functions: Varapooja 1 Jan 2027 at 5:30 PM, Reception 1 Jan 2027 at 7:00 PM, Akshata 2 Jan 2027 at 2:48 AM (the countdown target).
-- The user chose: groom first (Akshay & Lahari), no degrees (MBA, CA), no "with best compliments" names, no separate 8 PM dinner card.
+- The user chose: groom first (Akshaya & Laahari), no degrees (MBA, CA), no "with best compliments" names, no separate 8 PM dinner card.
 - Commit as `Aditya Kondewar <apkondewar@gmail.com>`. Never use the work email.
 
 ## Where things are
@@ -72,7 +72,7 @@ Read this first when continuing work on this project.
 - The site always opens at the top (`history.scrollRestoration = 'manual'`).
 - Music pauses when the tab is hidden, resumes when the guest returns, and stops when the page closes.
 
-## Still to do / waiting on the user (for Akshay's site)
+## Still to do / waiting on the user (for Akshaya's site)
 
 - Photos: the couple's portraits, gallery photos, and optionally a venue photo.
 - The song file, plus the chorus start and end seconds if only part should loop.
