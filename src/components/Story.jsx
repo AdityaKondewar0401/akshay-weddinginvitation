@@ -4,7 +4,10 @@ import { wedding } from '../data.js';
 import { usePopup } from '../useBackToClose.js';
 import { downloadIcs } from '../ics.js';
 import { Bell, GoldDust, Petals, SOFT_EASE, soft, SplitText } from './Motion.jsx';
-import { DateBlock, Divider, DrawnMandala, MandalaCorner, TempleLine } from './Decor.jsx';
+import { DateBlock, Divider, DrawnMandala, MandalaCorner } from './Decor.jsx';
+import VenueTemple from './VenueTemple.jsx';
+import FooterTemple from './FooterTemple.jsx';
+import { TempleSkyline, VaishnavaSymbols, Venkateswara } from './Tirumala.jsx';
 import { Reveal } from './Reveal.jsx';
 import garland from '../assets/garland.jpg';
 import fire from '../assets/fire.jpg';
@@ -26,42 +29,59 @@ const ease = [0.22, 1, 0.36, 1];
 const assetFiles = import.meta.glob('../assets/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' });
 
 /* ───────── Save the date ───────── */
-export function SaveTheDate({ opened }) {
+// Set to false to restore the original wooden frame and six equal moving strips.
+const FEATHER_GARLAND = true;
+
+// Crossfade between blooms in the actual photo, keeping each string intact as it swings.
+const strandMasks = [
+  'linear-gradient(90deg, black 11%, transparent 19%)',
+  'linear-gradient(90deg, transparent 11%, black 19% 34%, transparent 45%)',
+  'linear-gradient(90deg, transparent 34%, black 45% 62%, transparent 72%)',
+  'linear-gradient(90deg, transparent 62%, black 72%)',
+];
+
+export function SaveTheDate({ opened, reduced }) {
   const ref = useRef(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const imgY = useTransform(scrollYProgress, [0, 1], [0, 80]);
-  const STRIPS = 6;
+  const strips = FEATHER_GARLAND ? strandMasks.length : 6;
   return (
-    <header id="home" ref={ref} className="grain section center" style={{ paddingTop: 64, paddingBottom: 40, overflow: 'hidden' }}>
-      <DrawnMandala side="left" top={200} size={130} opacity={0.6} start={opened} delay={0.4} />
-      <DrawnMandala side="right" top={200} size={130} opacity={0.6} start={opened} delay={0.7} />
-      {opened && <Petals count={14} height={1100} seed={5} />}
-      <motion.p className="kicker" initial={{ opacity: 0, letterSpacing: '0.6em', textIndent: '0.6em' }} animate={opened ? { opacity: 1, letterSpacing: '0.2em', textIndent: '0.2em' } : {}} transition={{ duration: 1.4, delay: 0.3, ease }}>
+    <header id="home" ref={ref} className="grain section center">
+      {opened && !reduced && <Petals count={14} height={1100} seed={5} />}
+      <motion.p className="kicker" initial={reduced ? false : { opacity: 0, letterSpacing: '0.6em', textIndent: '0.6em' }} animate={opened ? { opacity: 1, letterSpacing: '0.2em', textIndent: '0.2em' } : {}} transition={{ duration: 1.15, delay: 0.5, ease }}>
+        <Venkateswara />
         Wedding ceremony
       </motion.p>
-      <h1 className="names" style={{ fontSize: 76, marginTop: 26, transform: 'translateX(-0.045em)', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 18, lineHeight: 1.15 }}>
-        <SplitText text={wedding.first} show={opened} delay={0.6} stagger={0.09} />
-        <motion.span style={{ fontSize: 46, color: 'var(--gold)', display: 'inline-block', margin: '2px 0' }} initial={{ opacity: 0, scale: 0.6, rotate: -12 }} animate={opened ? { opacity: 1, scale: 1, rotate: 0 } : {}} transition={soft(1.2)}>&amp;</motion.span>
-        <SplitText text={wedding.second} show={opened} delay={1.4} stagger={0.09} />
-      </h1>
+      <div style={{ position: 'relative', marginTop: 22 }}>
+        <DrawnMandala side="left" top="calc(50% - 65px)" size={130} opacity={0.6} start={opened} delay={0.4} />
+        <DrawnMandala side="right" top="calc(50% - 65px)" size={130} opacity={0.6} start={opened} delay={0.7} />
+        <h1 className="names hero-names">
+          {reduced ? <span>{wedding.first}</span> : <SplitText text={wedding.first} show={opened} delay={0.62} blur={3} />}
+          <motion.span style={{ fontSize: '0.6em', color: 'var(--gold)', display: 'inline-block' }} initial={reduced ? false : { opacity: 0, scale: 0.6, rotate: -12 }} animate={opened ? { opacity: 1, scale: 1, rotate: 0 } : {}} transition={soft(0.95)}>&amp;</motion.span>
+          {reduced ? <span>{wedding.second}</span> : <SplitText text={wedding.second} show={opened} delay={0.95} blur={3} />}
+        </h1>
+      </div>
 
-      {/* swaying garland strings framed by a wooden-toned arch, with bells */}
-      <motion.div style={{ y: imgY, position: 'relative', margin: '36px auto 0', width: '100%', maxWidth: 330 }}>
-        {opened && <Bell side="left" top={-6} delay={1.8} size={0.8} />}
-        {opened && <Bell side="right" top={-6} delay={1.95} size={0.8} />}
+      {/* Only the photograph is masked. The bells hang in front of the arch. */}
+      <motion.div className="garland" style={{ y: reduced ? 0 : imgY }}>
+        {opened && <Bell side="left" top={-6} delay={1.24} size={0.8} />}
+        {opened && <Bell side="right" top={-6} delay={1.36} size={0.8} />}
         <motion.div
-          initial={{ clipPath: 'inset(100% 0 0 0 round 165px 165px 12px 12px)' }}
-          animate={opened ? { clipPath: 'inset(0% 0 0 0 round 165px 165px 12px 12px)' } : {}}
-          transition={{ duration: 1.8, delay: 1.6, ease: [0.65, 0, 0.35, 1] }}
-          style={{ position: 'relative', height: 400, display: 'flex', background: '#3d2116', border: '6px solid #8a5a3c', boxShadow: 'inset 0 0 0 2px #b9893f, 0 30px 50px -26px rgba(61,33,22,.8)' }}
+          initial={reduced ? false : { opacity: 0, y: 14 }}
+          animate={opened || reduced ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 1.05, delay: 1.15, ease: 'easeInOut' }}
+          style={{ clipPath: 'inset(0 0 0 0 round 165px 165px 12px 12px)' }}
+          className={FEATHER_GARLAND ? 'garland-art garland-linen' : 'garland-art garland-framed'}
         >
-          {Array.from({ length: STRIPS }, (_, i) => (
-            <motion.div key={i} style={{ position: 'relative', flex: 1, overflow: 'hidden', originX: 0.5, originY: 0 }}
+          {/* The same crop fills the seams when two strings swing apart. */}
+          <img className="garland-photo" src={garland} alt="" />
+          {!reduced && Array.from({ length: strips }, (_, i) => (
+            <motion.div key={i} className="garland-strand"
+              style={{ originX: 0.5, originY: 0, '--strand-mask': FEATHER_GARLAND ? strandMasks[i] : undefined }}
               animate={{ rotate: [0.9, -0.9, 0.9] }} transition={{ duration: 4 + (i % 3) * 0.7, repeat: Infinity, ease: 'easeInOut', delay: i * 0.4 }}>
-              <img src={garland} alt="" style={{ position: 'absolute', top: 0, left: `${-i * 100}%`, width: `${STRIPS * 100}%`, maxWidth: 'none', height: 420, objectFit: 'cover', objectPosition: 'center top' }} />
+              <img className="garland-photo" src={garland} alt="" style={FEATHER_GARLAND ? undefined : { left: `${-i * 100}%`, width: `${strips * 100}%` }} />
             </motion.div>
           ))}
-          <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(transparent 60%, rgba(61,33,22,.55))' }} />
         </motion.div>
       </motion.div>
     </header>
@@ -73,10 +93,10 @@ export function Ceremony() {
   return (
     <section id="ceremony" className="grain section">
       <Reveal><h2 className="h-section center">Ceremony info</h2></Reveal>
-      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 1px minmax(0, 1fr)', columnGap: 'clamp(8px, 3.5vw, 14px)', marginTop: 26 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) 1px minmax(0, 1fr)', columnGap: 'clamp(8px, 5vw - 8px, 14px)', marginTop: 24 }}>
         {wedding.families.map((f, i) => (
           <motion.div key={f.role} initial={{ opacity: 0, x: i ? 20 : -20 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.5 }} transition={{ duration: 0.9, ease }} style={{ gridColumn: i ? 3 : 1, gridRow: 1, textAlign: 'center' }}>
-            <p style={{ font: '400 11px var(--head)', letterSpacing: '.18em', textTransform: 'uppercase', color: 'var(--gold)' }}>{f.role}</p>
+            <p className="family-role">{f.role}</p>
             <p className="muted" style={{ fontSize: 13, marginTop: 6 }}>{f.title}</p>
             {/* each full name stays on one line; the size eases down on narrow phones so it fits */}
             {f.names.map((n) => <p key={n} style={{ fontFamily: 'var(--serif)', fontSize: 'clamp(11px, 3.6vw, 16px)', lineHeight: 1.5, color: 'var(--brown)', whiteSpace: 'nowrap' }}>{n}</p>)}
@@ -86,13 +106,13 @@ export function Ceremony() {
         <motion.span initial={{ scaleY: 0 }} whileInView={{ scaleY: 1 }} viewport={{ once: true }} transition={{ duration: 1 }} style={{ gridColumn: 2, gridRow: 1, background: 'rgba(91,52,35,.35)', originY: 0 }} />
       </div>
 
-      <div className="card center" style={{ marginTop: 40, padding: '36px 22px', position: 'relative', overflow: 'hidden' }}>
+      <div className="card center ceremony-card">
         <MandalaCorner corner="br" size={120} opacity={0.25} />
         <Reveal><p className="kicker" style={{ lineHeight: 1.7 }}>We joyfully announce<br />the wedding of our children</p></Reveal>
-        <p className="names" style={{ fontSize: 52, marginTop: 22 }}><SplitText text={wedding.firstFull} inView stagger={0.04} /></p>
-        <p className="names" style={{ fontSize: 34, color: 'var(--gold)', margin: '14px 0' }}>&amp;</p>
+        <p className="names" style={{ fontSize: 52, marginTop: 18 }}><SplitText text={wedding.firstFull} inView stagger={0.04} /></p>
+        <p className="names" style={{ fontSize: 34, color: 'var(--gold)', margin: '8px 0' }}>&amp;</p>
         <p className="names" style={{ fontSize: 52 }}><SplitText text={wedding.secondFull} inView stagger={0.04} delay={0.4} /></p>
-        <div style={{ margin: '22px 0' }}><Divider /></div>
+        <div style={{ margin: '18px 0' }}><Divider><VaishnavaSymbols /></Divider></div>
         <Reveal><p style={{ font: '400 22px var(--serif)', color: 'var(--brown)' }}>{wedding.ceremony.title}</p></Reveal>
         <Reveal><p className="muted" style={{ marginTop: 4 }}>{wedding.ceremony.venue}</p></Reveal>
         <Reveal><p className="kicker" style={{ marginTop: 18, color: 'var(--brown)' }}>At {wedding.ceremony.time}</p></Reveal>
@@ -103,22 +123,29 @@ export function Ceremony() {
 }
 
 /* ───────── The two of us ───────── */
+// Switch off to restore the original centered photos and gold-edged frames.
+const REFINE_PORTRAITS = true;
+const portraitCrops = {
+  'Laahari.jpeg': 'portrait-bride',
+  'Akshaya.jpeg': 'portrait-groom',
+};
+
 // Uses the photo named in data.js if it is in src/assets, otherwise a placeholder.
 const personPhoto = (file) => (file ? assetFiles[`../assets/${file}`] : null);
 
 function Portrait({ person, role, delay = 0 }) {
   const photo = personPhoto(person.photo);
-  const arch = '140px 140px 6px 6px';
+  const crop = REFINE_PORTRAITS && photo && portraitCrops[person.photo];
   return (
     <div className="center">
-      <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }} style={{ width: 'min(250px, 72%)', margin: '0 auto' }}>
+      <motion.div initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.35 }}
+        className={crop ? 'portrait-paper' : undefined} style={{ width: crop ? 'min(250px, 78%)' : 'min(250px, 72%)', margin: '0 auto' }}>
         <motion.div
           variants={{ hidden: { clipPath: 'inset(100% 0 0 0 round 140px 140px 6px 6px)' }, show: { clipPath: 'inset(0% 0 0 0 round 140px 140px 6px 6px)', transition: { duration: 1.3, delay, ease: [0.65, 0, 0.35, 1] } } }}
-          style={{ aspectRatio: '4 / 5', borderRadius: arch, overflow: 'hidden', border: '1px solid rgba(185,137,63,.55)', boxShadow: '0 24px 40px -24px rgba(61,33,22,.55)', background: 'linear-gradient(#f8efe1, #efdfc6)', position: 'relative' }}
+          className={crop ? `portrait portrait-refined ${crop}` : 'portrait'}
         >
           {photo ? (
-            <motion.img src={photo} alt={`${person.name}, the ${role}`} variants={{ hidden: { scale: 1.15 }, show: { scale: 1, transition: { duration: 1.8, delay, ease: 'easeOut' } } }}
-              style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+            <motion.img src={photo} alt={`${person.name}, the ${role}`} variants={{ hidden: { scale: 1.15 }, show: { scale: 1, transition: { duration: 1.8, delay, ease: 'easeOut' } } }} />
           ) : (
             <div aria-label={`Photo of ${person.name} coming soon`} role="img" style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
               <MandalaCorner corner="br" size={150} opacity={0.18} />
@@ -131,7 +158,7 @@ function Portrait({ person, role, delay = 0 }) {
       </motion.div>
       <Reveal delay={0.2}><p className="kicker" style={{ marginTop: 20 }}>The {role}</p></Reveal>
       <Reveal delay={0.3}><p style={{ font: '400 30px var(--serif)', color: 'var(--wine)', marginTop: 6 }}>{person.name}</p></Reveal>
-      <Reveal delay={0.4}><p style={{ fontStyle: 'italic', color: 'var(--gold-text)', marginTop: 6, maxWidth: 300, marginLeft: 'auto', marginRight: 'auto' }}>{person.line}</p></Reveal>
+      <Reveal delay={0.4}><p style={{ fontStyle: 'italic', color: 'var(--gold-text)', margin: '6px auto 0', lineHeight: 1.5, maxWidth: 300 }}>{person.line}</p></Reveal>
     </div>
   );
 }
@@ -139,13 +166,13 @@ function Portrait({ person, role, delay = 0 }) {
 export function TwoOfUs() {
   const { couple } = wedding;
   return (
-    <section id="couple" className="grain section center" style={{ paddingBottom: 28 }}>
+    <section id="couple" className="grain section center">
       <Reveal><p className="kicker">The two of us</p></Reveal>
-      <Reveal delay={0.1}><h2 style={{ font: '400 34px/1.2 var(--serif)', color: 'var(--wine)', marginTop: 10 }}>{wedding.first} &amp; {wedding.second}</h2></Reveal>
-      <Reveal delay={0.2}><p className="muted" style={{ marginTop: 14, lineHeight: 1.75, maxWidth: 340, marginLeft: 'auto', marginRight: 'auto' }}>{couple.intro}</p></Reveal>
-      <div style={{ margin: '26px 0 30px' }}><Divider width={120} /></div>
+      <Reveal delay={0.1}><h2 style={{ font: '400 clamp(26px, 8.8vw, 34px)/1.25 var(--serif)', color: 'var(--wine)', marginTop: 10 }}>{wedding.first} &amp; {wedding.second}</h2></Reveal>
+      <Reveal delay={0.2}><p className="muted" style={{ margin: '12px auto 0', lineHeight: 1.65, maxWidth: 340 }}>{couple.intro}</p></Reveal>
+      <div style={{ margin: '18px 0 24px' }}><Divider width={120} /></div>
       <Portrait person={couple.bride} role="bride" />
-      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 14, margin: '28px 0' }}>
+      <div aria-hidden="true" style={{ display: 'flex', alignItems: 'center', gap: 14, margin: '24px 0' }}>
         <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1 }} style={{ flex: 1, height: 1, background: 'rgba(185,137,63,.45)', originX: 1 }} />
         <motion.span initial={{ opacity: 0, scale: 0.6, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true }} transition={soft(0.3)}
           className="names" style={{ width: 38, height: 38, borderRadius: '50%', border: '1px solid rgba(185,137,63,.6)', display: 'grid', placeItems: 'center', fontSize: 22, color: 'var(--gold)', background: 'var(--cream)' }}>&amp;</motion.span>
@@ -157,12 +184,23 @@ export function TwoOfUs() {
 }
 
 /* ───────── Photo gallery ───────── */
-// Gallery photos: every image in src/assets/gallery, in file-name order
-// (name them 01.jpg, 02.jpg, ... to choose the order). If that folder has no
-// photos yet, the sample photos below are shown instead.
+// Only active photos live directly in gallery/. The archive stays out of the build.
 const galleryFiles = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' });
-const yourPhotos = Object.keys(galleryFiles)
-  .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
+const galleryPaths = Object.keys(galleryFiles).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+const western = [
+  'kamero-2k-RVP09490.webp',
+  'kamero-2k-RVP09568.webp',
+  'kamero-2k-DSC06903.webp',
+].map(name => `../assets/gallery/${name}`).filter(path => galleryFiles[path]);
+const traditional = galleryPaths.filter(path => !western.includes(path));
+
+// Cycle the shorter set so the last slide also alternates with the first.
+const galleryOrder = western.length && traditional.length
+  ? Array.from({ length: Math.max(western.length, traditional.length) }, (_, i) => [
+      western[i % western.length], traditional[i % traditional.length],
+    ]).flat()
+  : galleryPaths;
+const yourPhotos = galleryOrder
   .map((path, k) => ({ src: galleryFiles[path], alt: `Photo ${k + 1} of ${wedding.first} and ${wedding.second}` }));
 const samplePhotos = [
   { src: fire, alt: 'Hands joined before the sacred fire' },
@@ -197,7 +235,7 @@ export function Gallery() {
   };
 
   return (
-    <section id="gallery" className="section center" style={{ overflow: 'hidden', paddingLeft: 0, paddingRight: 0, paddingTop: 28 }}>
+    <section id="gallery" className="section center">
       <Reveal><h2 className="h-section">Photo gallery</h2></Reveal>
 
       <motion.div
@@ -210,7 +248,6 @@ export function Gallery() {
           setTimeout(() => { dragged.current = false; }, 80); // a swipe is not a tap
         }}
         className="gallery-stage"
-        style={{ position: 'relative', height: 440, marginTop: 28, perspective: 1200, cursor: 'grab' }}
       >
         {photos.map((p, k) => {
           const d = offset(k);
@@ -233,10 +270,9 @@ export function Gallery() {
               }}
               transition={{ type: 'spring', stiffness: 70, damping: 20 }}
               style={{
-                position: 'absolute', top: 10, left: '50%', marginLeft: -130, width: 260, height: 400,
                 padding: 0, border: 0, borderRadius: 22, overflow: 'hidden', background: '#3d2116',
                 zIndex: 10 - a, pointerEvents: visible ? 'auto' : 'none', cursor: d === 0 ? 'zoom-in' : 'pointer',
-                boxShadow: d === 0 ? '0 30px 50px -20px rgba(61,33,22,.7)' : '0 16px 30px -18px rgba(61,33,22,.5)',
+                boxShadow: d === 0 ? '0 22px 36px -22px rgba(61,33,22,.7)' : '0 16px 30px -18px rgba(61,33,22,.5)',
               }}
             >
               <motion.img
@@ -252,13 +288,15 @@ export function Gallery() {
         })}
       </motion.div>
 
-      <p style={{ font: '400 13px var(--head)', letterSpacing: '.14em', color: 'var(--ink-soft)', marginTop: 14 }}>{i + 1} / {n}</p>
-      {!paused && (
-        <motion.p aria-hidden="true" animate={{ x: [0, -6, 0], opacity: [0.5, 1, 0.5] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
-          style={{ fontSize: 13, color: 'var(--ink-soft)', marginTop: 4 }}>
-          ‹ Swipe the photos ›
-        </motion.p>
-      )}
+      <div className="gallery-caption muted">
+        <p style={{ font: '400 13px var(--head)', letterSpacing: '.14em' }}>{i + 1} / {n}</p>
+        {!paused && (
+          <motion.p aria-hidden="true" animate={{ x: [0, -6, 0], opacity: [0.5, 1, 0.5] }} transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ fontSize: 13, marginTop: 4 }}>
+            ‹ Swipe the photos ›
+          </motion.p>
+        )}
+      </div>
 
       <AnimatePresence>
         {lightbox && (
@@ -282,14 +320,13 @@ const venuePhoto = wedding.venue.photo ? assetFiles[`../assets/${wedding.venue.p
 
 export function WeddingVenue() {
   return (
-    <section id="venue" className="section center" style={{ background: 'var(--brown-deep)', color: 'var(--peach)', overflow: 'hidden', paddingTop: 30 }}>
+    <section id="venue" className="section center" style={{ background: 'var(--brown-deep)', color: 'var(--peach)', overflow: 'hidden' }}>
       <motion.img src={lake} alt="" initial={{ scale: 1.2 }} whileInView={{ scale: 1 }} viewport={{ once: true }} transition={{ duration: 4, ease: 'easeOut' }}
         style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.4 }} />
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0, background: 'linear-gradient(rgba(61,33,22,.55), rgba(61,33,22,.25) 40%, rgba(61,33,22,.85))' }} />
       <GoldDust count={20} seed={8} />
       <div style={{ position: 'relative' }}>
-        {/* the Tirumala temple, drawn in gold line above the venue */}
-        <TempleLine width={270} style={{ marginBottom: 18 }} />
+        <VenueTemple />
         <Reveal><h2 className="h-section" style={{ color: 'var(--gold-soft)' }}>Wedding venue</h2></Reveal>
         <Reveal><p style={{ marginTop: 10, opacity: 0.85 }}>The wedding will take place at</p></Reveal>
         <p className="names" style={{ fontSize: 'clamp(28px, 9.2vw, 42px)', lineHeight: 1.15, color: 'var(--peach)', marginTop: 10 }}><SplitText text={wedding.venue.name} inView stagger={0.04} /></p>
@@ -309,7 +346,7 @@ export function WeddingVenue() {
               <p style={{ font: '400 11px var(--head)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--gold-soft)', opacity: 0.85 }}>
                 {new Date(`${it.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' })}
               </p>
-              <p style={{ font: '400 20px var(--serif)', color: 'var(--gold-soft)', marginTop: 4, whiteSpace: 'nowrap' }}>{it.time} <span style={{ fontSize: 12, fontFamily: 'var(--head)' }}>{it.ampm}</span></p>
+              <p style={{ font: '400 clamp(16px, 5vw, 20px) var(--serif)', color: 'var(--gold-soft)', marginTop: 5, whiteSpace: 'nowrap' }}>{it.time} <span style={{ fontSize: 12, fontFamily: 'var(--head)' }}>{it.ampm}</span></p>
               <p style={{ fontSize: 13.5, marginTop: 4 }}>{it.title}</p>
             </motion.div>
           ))}
@@ -335,7 +372,7 @@ export function WeddingVenue() {
 function Flip({ value, label }) {
   return (
     <div style={{ flex: 1, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-      <div style={{ position: 'relative', width: '100%', height: 70, perspective: 400 }}>
+      <div style={{ position: 'relative', width: '100%', height: 'clamp(60px, 18vw, 70px)', perspective: 400 }}>
         <div style={{ position: 'absolute', inset: 0, borderRadius: 12, background: 'linear-gradient(#fffaf3 50%, #f3e4d0 50%)', border: '1px solid rgba(185,137,63,.4)', boxShadow: '0 10px 20px -12px rgba(61,33,22,.6)' }} />
         <AnimatePresence initial={false} mode="popLayout">
           <motion.span key={value} initial={{ rotateX: 90, opacity: 0 }} animate={{ rotateX: 0, opacity: 1 }} exit={{ rotateX: -90, opacity: 0 }} transition={{ duration: 0.45, ease }}
@@ -539,11 +576,11 @@ const weekTitle = (days, light) => (
 );
 function EventSummary({ days, light }) {
   return (
-    <div style={{ display: 'flex', gap: 12, marginTop: 14, textAlign: 'left' }}>
+    <div style={{ display: 'flex', gap: 'clamp(8px, 3vw, 12px)', marginTop: 18, textAlign: 'left' }}>
       {days.filter((dd) => dd.events.length).map((dd) => (
-        <div key={dd.iso} style={{ flex: 1, borderLeft: `2px solid ${dd.isDay ? (light ? '#e2c78e' : 'var(--wine)') : 'var(--gold)'}`, paddingLeft: 9 }}>
+        <div key={dd.iso} style={{ flex: 1, borderLeft: `2px solid ${dd.isDay ? (light ? '#e2c78e' : 'var(--wine)') : 'var(--gold)'}`, paddingLeft: 'clamp(6px, 2vw, 9px)' }}>
           <p style={{ font: '400 11px var(--head)', letterSpacing: '.16em', textTransform: 'uppercase', color: light ? 'var(--gold-soft)' : 'var(--gold-text)' }}>{dd.wd} {dd.n} {dd.mon}</p>
-          {dd.events.map((ev) => <p key={ev.title} style={{ fontSize: 13.5, color: light ? 'var(--peach)' : 'var(--brown)', marginTop: 2 }}>{ev.title} · {ev.time} {ev.ampm}</p>)}
+          {dd.events.map((ev) => <p key={ev.title} style={{ fontSize: 'clamp(12px, 3.65vw, 13.5px)', color: light ? 'var(--peach)' : 'var(--brown)', marginTop: 3 }}>{ev.title} <span style={{ whiteSpace: 'nowrap' }}>· {ev.time} {ev.ampm}</span></p>)}
         </div>
       ))}
     </div>
@@ -552,7 +589,7 @@ function EventSummary({ days, light }) {
 
 function Diya({ size = 1, big, wedding: isWedding, delay }) {
   return (
-    <svg viewBox="0 0 40 52" width={34 * size} height={44 * size} style={{ overflow: 'visible', display: 'block' }} aria-hidden="true">
+    <svg viewBox="0 0 40 52" width={34 * size} height={44 * size} style={{ overflow: 'visible', display: 'block', maxWidth: big ? '90%' : '76%', height: 'auto' }} aria-hidden="true">
       <defs>
         <linearGradient id="clay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c86a36" /><stop offset="1" stopColor="#7a3315" /></linearGradient>
         <radialGradient id="flameG" cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#fff4c2" /><stop offset=".45" stopColor="#ffc247" /><stop offset="1" stopColor="#e8731c" /></radialGradient>
@@ -637,22 +674,22 @@ function WeekArt({ variant }) {
   // 9: a row of diyas that light up one by one
   if (variant === 9) {
     return (
-      <motion.div {...calShell} style={{ marginTop: 30, padding: '20px 12px 22px', borderRadius: 22, background: 'radial-gradient(120% 90% at 50% 0%, #5b3423, #2e180f)', boxShadow: '0 22px 40px -24px rgba(0,0,0,.7)', color: 'var(--peach)' }}>
+      <motion.div {...calShell} style={{ marginTop: 26, padding: '24px clamp(10px, 4vw - 3px, 16px)', borderRadius: 22, background: 'radial-gradient(120% 90% at 50% 0%, #5b3423, #2e180f)', boxShadow: '0 22px 40px -24px rgba(0,0,0,.7)', color: 'var(--peach)' }}>
         {weekTitle(days, true)}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', alignItems: 'end', marginTop: 18 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0,1fr))', alignItems: 'end', marginTop: 14 }}>
           {days.map((dd, k) => {
             const has = dd.events.length > 0;
             return (
               <div key={dd.iso} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                 <Diya size={dd.isDay ? 1.35 : has ? 1.15 : 0.9} big={has} wedding={dd.isDay} delay={0.3 + k * 0.28} />
                 <span style={{ font: '400 10.5px var(--head)', letterSpacing: '.08em', textTransform: 'uppercase', color: 'var(--gold-soft)', marginTop: 6 }}>{dd.wd}</span>
-                <span style={{ font: `400 ${has ? 17 : 14}px var(--serif)`, color: dd.isDay ? '#ffd9a8' : has ? 'var(--peach)' : 'rgba(251,238,224,.6)' }}>{dd.n}</span>
+                <span style={{ font: `400 ${has ? 17 : 14}px/22px var(--serif)`, color: dd.isDay ? '#ffd9a8' : has ? 'var(--peach)' : 'rgba(251,238,224,.6)' }}>{dd.n}</span>
               </div>
             );
           })}
         </div>
         <EventSummary days={days} light />
-        <button type="button" className="btn" onClick={downloadIcs} style={{ marginTop: 16, padding: '9px 18px', fontSize: 12, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>Add to calendar</button>
+        <button type="button" className="btn" onClick={downloadIcs} style={{ marginTop: 20, padding: '9px 18px', fontSize: 12, background: 'var(--gold-soft)', color: 'var(--brown-deep)' }}>Add to calendar</button>
       </motion.div>
     );
   }
@@ -894,9 +931,9 @@ const dayLabel = (iso) => new Date(`${iso}T12:00:00+05:30`).toLocaleDateString('
 
 function DayHeading({ date }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 16, justifyContent: 'center' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 12, justifyContent: 'center' }}>
       <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease }} style={{ flex: 1, maxWidth: 46, height: 1, background: 'var(--gold)', originX: 1 }} />
-      <Reveal><p style={{ font: '400 15px var(--head)', letterSpacing: '.22em', textTransform: 'uppercase', color: 'var(--wine)' }}>{dayLabel(date)}</p></Reveal>
+      <Reveal><p style={{ font: '400 clamp(12px, 3.7vw, 15px)/1.4 var(--head)', letterSpacing: '.16em', textTransform: 'uppercase', color: 'var(--wine)' }}>{dayLabel(date)}</p></Reveal>
       <motion.span initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, ease }} style={{ flex: 1, maxWidth: 46, height: 1, background: 'var(--gold)', originX: 0 }} />
     </div>
   );
@@ -928,14 +965,14 @@ function FeatureCard({ ev }) {
           style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 30%' }} />
       </div>
       <Petals count={6} height={260} seed={77} />
-      <div style={{ position: 'relative', padding: '0 24px 26px', marginTop: -26, zIndex: 4 }}>
+      <div style={{ position: 'relative', padding: '0 var(--card-inset) 24px', marginTop: -14, zIndex: 4 }}>
         <motion.p initial={{ opacity: 0, x: -14 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.8, delay: 0.2 }}
           style={{ display: 'flex', alignItems: 'center', gap: 10, font: '400 14px var(--head)', letterSpacing: '.24em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>
           <span style={{ width: 18, height: 1, background: 'currentColor' }} />{ev.label}
         </motion.p>
         <h3 style={{ font: '400 36px/1.1 var(--serif)', color: 'var(--wine)', marginTop: 12 }}><SplitText text={ev.title} inView stagger={0.04} /></h3>
-        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }} style={{ marginTop: 18, paddingLeft: 20 }}><Time time={ev.time} ampm={ev.ampm} /></motion.div>
-        <Reveal><p style={{ marginTop: 18, fontSize: 14.5, lineHeight: 1.7, color: 'var(--gold-text)' }}>{ev.text}</p></Reveal>
+        <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.5 }} style={{ marginTop: 12 }}><Time time={ev.time} ampm={ev.ampm} /></motion.div>
+        <Reveal><p style={{ marginTop: 12, fontSize: 14.5, lineHeight: 1.6, textWrap: 'balance', color: 'var(--gold-text)' }}>{ev.text}</p></Reveal>
       </div>
       <span style={innerRule} />
     </motion.article>
@@ -944,16 +981,16 @@ function FeatureCard({ ev }) {
 
 function CompactCard({ ev }) {
   return (
-    <motion.article initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1, ease }} style={{ ...cardShell, padding: '26px 22px 0', overflow: 'hidden' }}>
-      <div style={{ display: 'flex', gap: 18, alignItems: 'center' }}>
+    <motion.article initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.3 }} transition={{ duration: 1, ease }} style={{ ...cardShell, padding: '24px var(--card-inset) 0', overflow: 'hidden' }}>
+      <div style={{ display: 'flex', gap: 'clamp(12px, 4vw, 18px)', alignItems: 'center' }}>
         <motion.div initial={{ opacity: 0, scale: 0.6, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true }} transition={soft(0.2)}
-          style={{ flex: 'none', width: 90, height: 90, borderRadius: '50%', padding: 6, border: '1px solid rgba(201,162,79,.7)', background: 'radial-gradient(circle, #fffaf0, #f6e6c9)' }}>
+          style={{ flex: 'none', width: 'clamp(60px, 20vw, 90px)', aspectRatio: '1', borderRadius: '50%', padding: 'clamp(4px, 1.3vw, 6px)', border: '1px solid rgba(201,162,79,.7)', background: 'radial-gradient(circle, #fffaf0, #f6e6c9)' }}>
           <img src={assetFiles[`../assets/${ev.image}`] || sLunch} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
         </motion.div>
-        <div>
-          <Reveal><p style={{ font: '400 14px var(--head)', letterSpacing: '.24em', textTransform: 'uppercase', color: 'var(--gold-text)' }}>{ev.label}</p></Reveal>
-          <h3 style={{ font: '400 27px/1.15 var(--serif)', color: 'var(--wine)', marginTop: 6 }}><SplitText text={ev.title} inView stagger={0.04} /></h3>
-          <Reveal><p style={{ marginTop: 10, fontSize: 14, lineHeight: 1.65, color: 'var(--gold-text)' }}>{ev.text}</p></Reveal>
+        <div className="event-details">
+          <Reveal><p className="event-label">{ev.label}</p></Reveal>
+          <h3 style={{ font: '400 clamp(22px, 7vw, 27px)/1.2 var(--serif)', color: 'var(--wine)', marginTop: 6 }}><SplitText text={ev.title} inView stagger={0.04} /></h3>
+          <Reveal><p style={{ marginTop: 8, fontSize: 14, lineHeight: 1.55, textWrap: 'balance', color: 'var(--gold-text)' }}>{ev.text}</p></Reveal>
         </div>
       </div>
       <motion.div initial={{ scaleX: 0 }} whileInView={{ scaleX: 1 }} viewport={{ once: true }} transition={{ duration: 1, delay: 0.3 }} style={{ height: 1, background: 'rgba(201,162,79,.5)', marginTop: 20 }} />
@@ -965,13 +1002,13 @@ function CompactCard({ ev }) {
 
 export function Schedule() {
   return (
-    <section id="schedule" className="section grain" style={{ paddingBottom: 36 }}>
+    <section id="schedule" className="section grain">
       <MandalaCorner corner="tr" size={140} opacity={0.2} />
       <Reveal><h2 className="h-section center" style={{ marginBottom: 22 }}>Wedding schedule</h2></Reveal>
       {[...new Set(wedding.schedule.map((ev) => ev.date))].map((date, d) => (
         <div key={date} style={{ marginTop: d ? 34 : 0 }}>
           <DayHeading date={date} />
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 24 }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 20, marginTop: 20 }}>
             {wedding.schedule.filter((ev) => ev.date === date).map((ev) => (ev.style === 'feature' ? <FeatureCard key={ev.title} ev={ev} /> : <CompactCard key={ev.title} ev={ev} />))}
           </div>
         </div>
@@ -1035,15 +1072,24 @@ export function GiftBox() {
 }
 
 /* ───────── Footer ───────── */
+// Turn either option off to restore its earlier version independently.
+const footerDesign = { devanagari: true, ornateTemple: true };
+
 export function Footer() {
   return (
-    <footer style={{ position: 'relative', background: 'var(--brown-deep)', color: 'var(--peach)', textAlign: 'center', padding: '60px 26px 96px', overflow: 'hidden' }}>
-      <img src={diya} alt="" style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', opacity: 0.35 }} />
+    <footer className="invitation-footer">
       <GoldDust count={22} seed={12} />
-      <div style={{ position: 'relative' }}>
-        <Reveal><p style={{ font: '400 20px/1.5 var(--serif)', maxWidth: 320, margin: '0 auto' }}>Your presence would be the greatest gift we could receive.</p></Reveal>
-        <p className="kicker" style={{ color: 'var(--gold-soft)', marginTop: 22 }}>{wedding.hashtag}</p>
+      <Reveal><p className="footer-thanks">Your presence would be the greatest gift we could receive.</p></Reveal>
+      <p className="kicker">{wedding.hashtag}</p>
+      <div className="footer-temple">
+        <img src={diya} alt="" />
+        {footerDesign.ornateTemple ? <FooterTemple /> : <TempleSkyline />}
       </div>
+      <Reveal delay={0.2} y={5}>
+        <p className="footer-blessing" lang={footerDesign.devanagari ? 'sa-Deva' : 'sa-Latn'}>
+          {footerDesign.devanagari ? 'ॐ श्री वेंकटेशाय नमः' : 'Om Sri Venkateshaya Namah'}
+        </p>
+      </Reveal>
     </footer>
   );
 }

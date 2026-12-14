@@ -12,8 +12,10 @@
   "dependencies": {
     "@fontsource-variable/jost": "^5.3.1",
     "@fontsource/alex-brush": "^5.3.1",
+    "@fontsource/amita": "^5.3.1",
     "@fontsource/marcellus": "^5.3.1",
     "@fontsource/prata": "^5.3.1",
+    "@fontsource/tiro-devanagari-sanskrit": "^5.3.1",
     "framer-motion": "^11.11.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1"

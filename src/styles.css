@@ -42,6 +42,9 @@ img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; }
 
 .page {
+  --gutter: clamp(16px, 10vw - 16px, 26px);
+  --section-space: clamp(44px, 12vw, 56px);
+  --card-inset: clamp(16px, 10vw - 16px, 24px);
   position: relative;
   max-width: 480px;
   margin: 0 auto;
@@ -66,17 +69,347 @@ button { font: inherit; color: inherit; }
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .32 0 0 0 0 .22 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.section { position: relative; padding: 72px 26px; }
+.section { position: relative; padding: var(--section-space) var(--gutter); }
+/* Sections on continuous linen share a gap. The dark panels have their own insets. */
+#home { padding: 18px 0 80px; overflow: hidden; } /* allow the full garland scroll travel */
+#ceremony { padding-block: 22px 32px; }
+#couple { padding-block: 36px 28px; }
+#gallery { padding: 32px 0 40px; overflow: hidden; }
+#venue { padding-block: 32px 44px; }
+#countdown { padding-bottom: 32px; }
+#schedule { padding-top: 40px; }
 .center { text-align: center; }
 .h-section {
-  font: 400 26px/1.2 var(--head);
+  font: 400 clamp(21px, 6.6vw, 26px)/1.25 var(--head);
   letter-spacing: 0.06em;
+  text-indent: 0.06em;
+  text-wrap: balance;
   text-transform: uppercase;
   color: var(--brown);
 }
-.kicker { font: 400 13px var(--head); letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.kicker { font: 400 13px/1.35 var(--head); letter-spacing: 0.2em; text-indent: 0.2em; text-transform: uppercase; color: var(--gold); }
 .names { font-family: var(--script); color: var(--brown); line-height: 1; }
 .muted { color: var(--ink-soft); }
+.center p, .page footer p, .intro-card p { text-wrap: balance; }
+
+/* Reserve the same space for the desktop scrollbar before and after opening. */
+#root:has(.intro-scene) { overflow: hidden; scrollbar-gutter: stable; }
+.intro-scene { position: fixed; inset: 0; z-index: 60; overflow: hidden; }
+.intro-veil, .intro-overlay, .cover-panels { position: absolute; inset: 0; }
+.intro-veil {
+  background: radial-gradient(120% 80% at 50% 30%, #7a4a33 0%, #4a2a1c 55%, #2e180f 100%);
+}
+.intro-overlay {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 16px clamp(12px, 10vw - 20px, 20px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  overscroll-behavior: contain;
+}
+.intro-card {
+  --name-size: clamp(44px, 14.2vw, 52px);
+  --amp-size: 34px;
+  --amp-gap: 8px;
+  --divider-gap: 18px 0 10px;
+  --open-gap: 20px;
+  position: relative;
+  margin-block: auto;
+  width: min(100%, 350px);
+  text-align: center;
+  animation: paper-arrive .85s var(--ease) backwards;
+}
+.cover-ink {
+  position: relative;
+  padding: 120px clamp(20px, 15vw - 26px, 34px) 36px;
+  overflow-wrap: anywhere;
+}
+.family-cover { padding-top: 22px; }
+.cover-family { margin-bottom: 24px; }
+.cover-blessing {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 8px;
+}
+.cover-blessing::before {
+  content: '';
+  position: absolute;
+  width: 148px;
+  height: 68px;
+  background: radial-gradient(ellipse, #fffef5 10%, #ffe5a69e 42%, transparent 70%);
+  opacity: 0;
+}
+.cover-blessing svg { position: relative; }
+.cover-invite { font-style: italic; color: var(--gold-text); margin-top: 6px; font-size: 15px; }
+.intro-card .names { font-size: var(--name-size); }
+.intro-card .intro-amp { font-size: var(--amp-size); margin-block: var(--amp-gap); color: var(--gold); }
+.cover-date { font: 400 17px var(--serif); color: var(--brown); }
+.cover-greeting { margin-top: 8px; font-size: 15px; line-height: 1.6; }
+.intro-card .btn { position: relative; margin-top: var(--open-gap); }
+.intro-card .btn::after {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border: 1px solid var(--brown);
+  border-radius: inherit;
+  opacity: 0;
+  animation: open-ring 2.8s ease-out infinite;
+}
+
+.cover-panels { perspective: 1200px; pointer-events: none; }
+.cover-panels::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 6px;
+  box-shadow: 0 40px 80px rgba(0,0,0,.5);
+}
+.intro-scene[data-opening="true"] .intro-card::before {
+  content: '';
+  position: absolute;
+  inset: -18% -16%;
+  background: radial-gradient(ellipse, #fff8dd 6%, #ffe4a7b5 34%, #f6bd522b 59%, transparent 71%);
+  opacity: 0;
+  pointer-events: none;
+  animation: fold-light 1.12s .48s ease-in-out both;
+}
+.cover-leaf {
+  position: absolute;
+  inset-block: 0;
+  /* Subpixel overlap prevents a dark hairline on fractional device scales. */
+  width: calc(50% + 1px);
+  overflow: hidden;
+  backface-visibility: hidden;
+}
+.cover-leaf.left {
+  --turn: -81deg;
+  --light: to right;
+  left: 0;
+  transform-origin: left center;
+  border-radius: 6px 0 0 6px;
+}
+.cover-leaf.right {
+  --turn: 81deg;
+  --light: to left;
+  right: 0;
+  transform-origin: right center;
+  border-radius: 0 6px 6px 0;
+}
+.cover-paper { position: absolute; inset-block: 0; width: calc(200% - 2px); }
+.left .cover-paper { left: 0; }
+.right .cover-paper { right: 0; }
+.cover-paper::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border: 1px solid rgba(185,137,63,.45);
+  border-radius: 3px;
+}
+.cover-fold {
+  position: absolute;
+  inset: 8px 0;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(var(--gold-soft), var(--gold), var(--gold-soft)) center / 1px 100% no-repeat;
+  opacity: 0;
+}
+.cover-leaf::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--light), #49200e61, #8a501425 28%, #fff3c44d 90%, #fff4ca 99%, #bc8b45);
+  opacity: 0;
+}
+
+/* Lift the ink before the fold parts. The hero is already entering behind it. */
+.intro-scene[data-opening="true"] .intro-overlay { overflow: hidden; touch-action: none; }
+.intro-scene[data-opening="true"] .btn::after { border-color: var(--gold); animation: press-ring .44s ease-out both; }
+.intro-scene[data-opening="true"] .cover-blessing::before { animation: blessing-light .48s ease-in-out both; }
+.intro-scene[data-opening="true"] .cover-ink { animation: lift-ink .4s .13s ease-in-out both; }
+.intro-scene[data-opening="true"] .cover-fold { animation: fold-appear .32s .34s ease-in-out both; }
+.intro-scene[data-opening="true"] .cover-panels::before { animation: cover-fade .6s .45s ease-in-out both; }
+.intro-scene[data-opening="true"] .cover-leaf {
+  animation: turn-page 1.35s .48s cubic-bezier(.37,.18,.19,1) forwards, cover-fade .45s 1.27s ease-in-out forwards;
+}
+.intro-scene[data-opening="true"] .cover-leaf::after { animation: fold-appear .77s .52s ease-in-out both; }
+.intro-scene[data-opening="true"] .intro-veil { animation: cover-fade .97s .56s ease-in-out both; }
+@keyframes paper-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+@keyframes open-ring { from { opacity: .42; } to { opacity: 0; transform: scale(1.22, 1.4); } }
+@keyframes press-ring { from { opacity: 1; } to { opacity: 0; transform: scale(1.32, 1.58); } }
+@keyframes blessing-light { 45%, 65% { opacity: 1; } }
+@keyframes fold-light { 35% { opacity: .94; } }
+@keyframes lift-ink { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes fold-appear { to { opacity: 1; } }
+@keyframes turn-page { from { transform: rotateY(0); } to { transform: rotateY(var(--turn)); } }
+@keyframes cover-fade { to { opacity: 0; } }
+
+/* Keep the opening action in reach in landscape. Longer greetings can still scroll. */
+@media (max-height: 550px) {
+  .intro-overlay { padding-block: 6px; }
+  .intro-card {
+    --name-size: clamp(36px, 10vh, 50px);
+    --amp-size: 26px;
+    --amp-gap: 4px;
+    --divider-gap: 8px 0 2px;
+    --open-gap: 12px;
+  }
+  .cover-ink { padding-block: 86px 20px; }
+  .family-cover { padding-top: clamp(12px, 6vh - 10px, 20px); }
+  .cover-family { margin-bottom: clamp(6px, 8vh - 24px, 18px); }
+  .cover-blessing { margin-bottom: 2px; }
+  .cover-blessing svg { height: clamp(20px, 5.2vh, 26px); }
+  .cover-invite, .cover-greeting { margin-top: 3px; }
+  .intro-card .btn { min-height: 44px; }
+}
+
+.hero-names {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  font-size: clamp(62px, 21vw, 76px);
+  line-height: 1.15;
+  transform: translateX(-0.045em);
+}
+.garland {
+  position: relative;
+  margin: 26px auto 0;
+  width: min(330px, 100% - 2 * var(--gutter));
+}
+.garland-art {
+  position: relative;
+  aspect-ratio: 33 / 40;
+  overflow: hidden;
+}
+.garland-linen {
+  --paper-mask: url('./assets/garland-fade.svg?inline') center / 100% 100% no-repeat;
+  -webkit-mask: var(--paper-mask);
+  mask: var(--paper-mask);
+}
+.garland-linen .garland-strand {
+  position: absolute;
+  inset: 0;
+  -webkit-mask-image: var(--strand-mask);
+  mask-image: var(--strand-mask);
+}
+.garland-framed {
+  display: flex;
+  background: #3d2116;
+  border: 6px solid #8a5a3c;
+  box-shadow: inset 0 0 0 2px #b9893f, 0 30px 50px -26px rgba(61,33,22,.8);
+}
+.garland-framed .garland-strand { position: relative; flex: 1; overflow: hidden; }
+.garland-framed::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 60%, rgba(61,33,22,.55));
+}
+.garland-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100% + 32px);
+  object-fit: cover;
+  object-position: center top;
+}
+.family-role {
+  font: 400 clamp(10px, 3vw, 11px)/1.4 var(--head);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.ceremony-card {
+  position: relative;
+  overflow: hidden;
+  margin-top: 30px;
+  padding: 30px var(--card-inset);
+}
+.ceremony-card .kicker { font-size: clamp(11px, 3.3vw, 13px); letter-spacing: .13em; text-indent: .13em; }
+
+/* Portraits retain the same arch and reveal for either crop. */
+.portrait {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 140px 140px 6px 6px;
+  border: 1px solid rgba(185,137,63,.55);
+  box-shadow: 0 24px 40px -24px rgba(61,33,22,.55);
+  background: linear-gradient(#f8efe1, #efdfc6);
+}
+.portrait > img { width: 100%; height: 100%; object-fit: cover; }
+.portrait-refined { border: 0; box-shadow: none; }
+/* Keep the paper fade independent of the animated clip inside it. */
+.portrait-paper {
+  /* Exclude the last fractional pixel where the mask meets the paper. */
+  clip-path: inset(0 0 2px);
+  --portrait-fade:
+    linear-gradient(black 78%, rgba(0,0,0,.94) 83%, rgba(0,0,0,.42) 93%, transparent 99%),
+    linear-gradient(90deg, transparent, black 5% 95%, transparent);
+  -webkit-mask-image: var(--portrait-fade);
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-composite: source-in;
+  mask-image: var(--portrait-fade);
+  mask-repeat: no-repeat;
+  mask-composite: intersect;
+}
+/* Anchor the two different source proportions to a common eye line.
+   Leave the image transform free for the existing slow zoom. */
+.portrait-refined > img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  transform-origin: 50% 32%;
+}
+.portrait-bride > img {
+  width: 133%;
+  left: -9%;
+  top: -18%;
+  filter: contrast(1.065) saturate(1.08);
+}
+.portrait-groom > img {
+  width: 114%;
+  left: -14%;
+  top: -36%;
+  filter: contrast(1.08) saturate(1.12);
+}
+
+/* The same date sits inside a card and on the full-width venue panel. */
+.date-block {
+  container-type: inline-size;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  column-gap: 3%;
+  align-items: center;
+  text-align: center;
+}
+.date-label {
+  font: 400 11px/1.3 var(--head);
+  font-size: clamp(10px, 4cqi, 13px);
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  padding-block: 8px;
+  border-block: 1px solid var(--date-rule);
+}
+.date-number {
+  font: 400 44px/1 var(--serif);
+  font-size: clamp(38px, 16cqi, 54px);
+}
+
+.event-details { flex: 1; min-width: 0; container-type: inline-size; }
+.event-label {
+  font: 400 12px/1.4 var(--head);
+  font-size: clamp(10.75px, 6.5cqi, 14px);
+  letter-spacing: .115em;
+  text-transform: uppercase;
+  text-wrap: balance;
+  color: var(--gold-text);
+}
 
 .btn {
   display: inline-flex;
@@ -138,7 +471,141 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 
 /* Swipe the gallery sideways, scroll the page up and down, and still allow
    two-finger zoom over the photos (the animation library would otherwise block it). */
-.gallery-stage { touch-action: pan-y pinch-zoom !important; }
+.gallery-stage {
+  --photo-width: clamp(210px, 69vw, 260px);
+  --photo-height: calc(var(--photo-width) * 20 / 13);
+  height: var(--photo-height);
+  margin-top: 26px;
+  position: relative;
+  perspective: 1200px;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom !important;
+}
+.gallery-stage button {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  margin-left: calc(var(--photo-width) / -2);
+  width: var(--photo-width);
+  height: var(--photo-height);
+}
+.gallery-caption { position: relative; margin-top: 24px; min-height: 42px; }
+
+.invitation-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(38px, 10vw, 48px) calc(30px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  color: var(--peach);
+  /* Same dark ground as the original full-bleed diya photograph. */
+  background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.35)), var(--brown-deep);
+}
+.footer-thanks {
+  max-width: min(320px, 100% - 120px);
+  margin-inline: auto;
+  font: 400 clamp(18px, 4.85vw, 20px)/1.45 var(--serif);
+}
+.invitation-footer .kicker {
+  position: relative;
+  margin-top: 16px;
+  color: var(--gold-soft);
+  font-size: clamp(12px, 3.2vw, 13px);
+  letter-spacing: .17em;
+  text-indent: .17em;
+}
+.footer-temple {
+  position: relative;
+  margin-top: clamp(24px, 6.5vw, 30px);
+  pointer-events: none;
+}
+.footer-temple::before {
+  content: '';
+  position: absolute;
+  inset: -45% 18%;
+  background: radial-gradient(ellipse closest-side, rgba(185,137,63,.14), transparent);
+}
+/* Align the lamp bowl with the top of the skyline, independent of the text height. */
+.footer-temple img {
+  position: absolute;
+  width: 92%;
+  right: -7%;
+  top: 0;
+  transform: translateY(-66%);
+  mix-blend-mode: screen;
+  opacity: .4;
+}
+.footer-temple svg {
+  position: relative;
+  display: block;
+  width: min(220px, 100% - 124px);
+  margin-inline: auto;
+  opacity: .86;
+}
+.footer-temple .footer-gopuram {
+  width: min(232px, 100% - 124px);
+  opacity: .92;
+}
+.footer-blessing {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .65em;
+  margin-top: 16px;
+  color: var(--gold-soft);
+  font: 400 clamp(13px, 3.65vw, 14.5px)/1.5 var(--head);
+  letter-spacing: .035em;
+}
+/* The Sanskrit font supplies its own double danda at the text baseline. */
+.footer-blessing[lang="sa-Latn"]::before, .footer-blessing[lang="sa-Latn"]::after {
+  content: '';
+  width: 5px;
+  height: .76em;
+  border-inline: 1px solid;
+  opacity: .72;
+}
+.footer-blessing[lang="sa-Deva"] {
+  font: 400 clamp(18px, 5.2vw, 22px)/1.43 'Amita', 'Tiro Devanagari Sanskrit', 'Nirmala UI', serif;
+  letter-spacing: normal;
+  margin-top: 14px;
+  align-items: baseline;
+  gap: .34em;
+}
+.footer-blessing[lang="sa-Deva"]::before, .footer-blessing[lang="sa-Deva"]::after {
+  content: '॥';
+  font-size: .78em;
+  opacity: .78;
+}
+/* On narrow screens the music button travels over the right edge of the paper. */
+@media (max-width: 639px) {
+  .footer-temple img {
+    left: -7%;
+    right: auto;
+    transform: translateY(-66%) scaleX(-1);
+  }
+}
+@media (max-width: 359px) {
+  .invitation-footer .kicker { letter-spacing: .14em; text-indent: .14em; }
+  .footer-blessing { letter-spacing: .015em; }
+  .footer-blessing[lang="sa-Latn"]::before, .footer-blessing[lang="sa-Latn"]::after { content: none; }
+}
+
+.music-toggle {
+  position: fixed;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  right: max(6px, 50% - 240px, env(safe-area-inset-right, 0px));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+/* Keep the control clear of the text once there is room beside the paper. */
+@media (min-width: 640px) {
+  .music-toggle { right: calc(50% - 304px); width: 48px; height: 48px; }
+}
 
 /* Dark phone setting: keep exactly the same design (this block is what tells
    browsers the site supports dark mode, so they leave its colours alone). */

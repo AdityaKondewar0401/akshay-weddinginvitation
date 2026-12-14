@@ -1,10 +1,9 @@
-import { AnimatePresence, motion } from 'framer-motion';
-import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { wedding } from '../data.js';
-import { Bell, GoldDust, Petals } from './Motion.jsx';
+import { Bell, GoldDust } from './Motion.jsx';
 import { Divider, MandalaCorner, TempleLine } from './Decor.jsx';
+import { VaishnavaSymbols } from './Tirumala.jsx';
 
-const ease = [0.65, 0, 0.35, 1];
 const softIn = (delay) => ({ initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 1.2, ease: [0.16, 1, 0.3, 1] } });
 const smallCaps = { font: '400 11.5px var(--head)', letterSpacing: '.26em', textTransform: 'uppercase', color: 'var(--gold-text)' };
 
@@ -13,10 +12,15 @@ function TopOrnament({ style }) {
   const initials = `${wedding.first[0]}${wedding.second[0]}`;
   if (style === 2) {
     return (
-      <motion.div {...softIn(0.5)} style={{ position: 'absolute', top: 44, left: 0, right: 0 }}>
-        <p style={{ ...smallCaps, fontSize: 13, letterSpacing: '.3em', color: 'var(--brown)' }}>{wedding.host} family</p>
-        <p style={{ fontStyle: 'italic', color: 'var(--gold-text)', marginTop: 8, fontSize: 15 }}>invites you to the wedding of</p>
-      </motion.div>
+      <div className="cover-family">
+        <div className="cover-blessing" aria-hidden="true">
+          <svg viewBox="46 -3 88 28" width="88" height="28" fill="none" strokeLinejoin="round">
+            <VaishnavaSymbols />
+          </svg>
+        </div>
+        <p style={{ ...smallCaps, fontSize: 13, letterSpacing: '.3em', textIndent: '.3em', color: 'var(--brown)' }}>{wedding.host} family</p>
+        <p className="cover-invite">invites you to the wedding of</p>
+      </div>
     );
   }
   if (style === 3) {
@@ -66,68 +70,78 @@ function InviteLine({ style, guest }) {
   return <>The {wedding.host} family invites {who}</>;
 }
 
-export default function Intro({ guest, onOpen }) {
-  const [opening, setOpening] = useState(false);
-  const [gone, setGone] = useState(false);
-  const d = new Date(wedding.start).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
+// Each leaf clips the same full sheet, keeping the weave and the gold rules
+// continuous when shut. Only the ornament at the fold separates.
+function CoverLeaf({ side, opening }) {
+  const left = side === 'left';
+  return (
+    <div className={'cover-leaf ' + side}>
+      <div className="cover-paper grain damask">
+        <MandalaCorner corner={left ? 'tl' : 'br'} size={170} opacity={0.3} />
+        <Bell cover side={side} delay={left ? 0.35 : 0.45} size={0.7} chain={2.5} opening={opening} />
+        <div className="cover-fold">
+          <svg width="84" height="84" viewBox="-42 -42 84 84" fill="none" stroke="var(--gold)" strokeWidth=".85">
+            <circle r="40" fill="var(--linen)" />
+            <circle r="37" strokeDasharray="1 3" />
+            {Array.from({ length: 12 }, (_, i) => (
+              <g key={i} transform={`rotate(${i * 30 + 15})`}>
+                <path d="M0-8 Q-11-18 0-33 Q11-18 0-8Z" />
+                <path d="M0-8 Q-5-15 0-23 Q5-15 0-8" fill="var(--gold-soft)" />
+              </g>
+            ))}
+            <circle r="7" />
+            <circle r="3" fill="var(--gold-soft)" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  );
+}
 
-  const open = () => {
-    if (opening) return;
-    setOpening(true);
-    onOpen();
-    setTimeout(() => setGone(true), 1500);
-  };
+export default function Intro({ guest, opening, reduced, onOpen, onComplete }) {
+  const date = new Date(wedding.start).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'long', year: 'numeric' });
 
   return (
-    <AnimatePresence>
-      {!gone && (
-        <motion.div
-          key="intro"
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.7 }}
-          style={{ position: 'fixed', inset: 0, zIndex: 60, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 20, background: 'radial-gradient(120% 80% at 50% 30%, #7a4a33 0%, #4a2a1c 55%, #2e180f 100%)', overflow: 'hidden' }}
-        >
-          <GoldDust count={34} />
-          {opening && <Petals count={26} height={1000} seed={13} zIndex={70} />}
-
-          <motion.div
-            className="grain damask"
-            initial={{ opacity: 0, y: 40, scale: 0.94 }}
-            animate={opening ? { opacity: 0, scale: 1.35, y: -20 } : { opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: opening ? 1.5 : 1.4, ease }}
-            style={{ position: 'relative', width: '100%', maxWidth: 350, padding: '120px 34px 40px', textAlign: 'center', borderRadius: 6, boxShadow: '0 40px 80px rgba(0,0,0,.5)', overflow: 'hidden' }}
-          >
-            <MandalaCorner corner="tl" size={170} opacity={0.3} />
-            <MandalaCorner corner="br" size={170} opacity={0.3} />
-            <div style={{ position: 'absolute', inset: 8, border: '1px solid rgba(185,137,63,.45)', borderRadius: 3, pointerEvents: 'none' }} />
-            <Bell side="left" top={0} delay={0.9} size={0.7} chain={2.5} />
-            <Bell side="right" top={0} delay={1.0} size={0.7} chain={2.5} />
-
+    <motion.div
+      className="intro-scene"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Wedding invitation"
+      data-opening={opening}
+      initial={false}
+      animate={{ opacity: opening ? 0 : 1 }}
+      transition={reduced ? { duration: 0.18 } : { delay: 1.65, duration: 0.28 }}
+      onAnimationComplete={({ opacity }) => { if (opacity === 0) onComplete(); }}
+    >
+      <div className="intro-veil">{!reduced && <GoldDust count={34} />}</div>
+      <div className="intro-overlay">
+        <div className="intro-card">
+          <div className="cover-panels" aria-hidden="true">
+            <CoverLeaf side="left" opening={opening} />
+            <CoverLeaf side="right" opening={opening} />
+          </div>
+          <div className={wedding.introStyle === 2 ? 'cover-ink family-cover' : 'cover-ink'}>
             <TopOrnament style={wedding.introStyle} />
-
-            <motion.p className="names" style={{ fontSize: 52 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.9, duration: 1 }}>{wedding.first}</motion.p>
-            <motion.p className="names" style={{ fontSize: 34, color: 'var(--gold)', margin: '12px 0' }} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.1 }}>&amp;</motion.p>
-            <motion.p className="names" style={{ fontSize: 52 }} initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.25, duration: 1 }}>{wedding.second}</motion.p>
-            <div style={{ margin: '18px 0 10px' }}><Divider width={150} /></div>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.5 }} style={{ font: '400 17px var(--serif)', color: 'var(--brown)' }}>{d}</motion.p>
-            <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1.65 }} className="muted" style={{ marginTop: 8, fontSize: 15, lineHeight: 1.6 }}>
+            <p className="names">{wedding.first}</p>
+            <p className="names intro-amp">&amp;</p>
+            <p className="names">{wedding.second}</p>
+            <div style={{ margin: 'var(--divider-gap)' }}><Divider width={150} /></div>
+            <p className="cover-date">{date}</p>
+            <p className="cover-greeting muted">
               <InviteLine style={wedding.introStyle} guest={guest} />
-            </motion.p>
+            </p>
             <motion.button
               type="button"
               className="btn"
-              onClick={open}
-              style={{ marginTop: 24 }}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0, boxShadow: ['0 0 0 0 rgba(91,52,35,.45)', '0 0 0 14px rgba(91,52,35,0)'] }}
-              transition={{ opacity: { delay: 1.9 }, y: { delay: 1.9 }, boxShadow: { duration: 2.8, repeat: Infinity, delay: 2.2, ease: 'easeOut' } }}
-              whileTap={{ scale: 0.94 }}
+              onClick={opening ? undefined : onOpen}
+              aria-disabled={opening}
+              whileTap={reduced ? undefined : { scale: 0.95 }}
             >
               Open
             </motion.button>
-          </motion.div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+          </div>
+        </div>
+      </div>
+    </motion.div>
   );
 }

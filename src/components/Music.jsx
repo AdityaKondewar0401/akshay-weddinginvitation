@@ -86,7 +86,7 @@ function startMusic() {
   return startSong().catch(() => startDrone());
 }
 
-export default function Music({ autoStart }) {
+export default function Music({ autoStart, reduced }) {
   const [on, setOn] = useState(false);
   const drone = useRef(null);
 
@@ -134,13 +134,14 @@ export default function Music({ autoStart }) {
           onClick={toggle}
           aria-label={on ? 'Turn music off' : 'Turn music on'}
           aria-pressed={on}
-          initial={{ scale: 0, opacity: 0 }}
+          initial={reduced ? false : { scale: 0, opacity: 0 }}
           animate={{ scale: 1, opacity: 1 }}
           transition={{ delay: 1.6, type: 'spring', stiffness: 42, damping: 16 }}
-          style={{ position: 'fixed', right: 'max(16px, calc(50vw - 224px))', bottom: 20, zIndex: 50, width: 52, height: 52, borderRadius: '50%', border: '1px solid rgba(226,199,142,.6)', background: 'var(--brown)', boxShadow: '0 10px 20px -8px rgba(0,0,0,.5)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: 3, padding: '0 0 17px', cursor: 'pointer' }}
+          className="music-toggle"
+          style={{ zIndex: 50, borderRadius: '50%', border: '1px solid rgba(226,199,142,.6)', background: 'var(--brown)', boxShadow: '0 10px 20px -8px rgba(0,0,0,.5)', cursor: 'pointer' }}
         >
           {[0.5, 0.9, 0.65, 1].map((h, k) => (
-            <motion.span key={k} style={{ width: 3, borderRadius: 2, background: 'var(--gold-soft)', height: 18, originY: 1 }}
+            <motion.span key={k} style={{ width: 3, borderRadius: 2, background: 'var(--gold-soft)', height: 18, originY: on ? 1 : 0.5 }}
               animate={on ? { scaleY: [h * 0.4, h, h * 0.3, h * 0.8] } : { scaleY: 0.25 }}
               transition={on ? { duration: 0.9 + k * 0.15, repeat: Infinity, repeatType: 'mirror' } : { duration: 0.3 }} />
           ))}

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 400" preserveAspectRatio="none">
+  <defs>
+    <!-- Feather the silhouette, leaving the photographic detail untouched. -->
+    <filter id="rim" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="1.15"/>
+    </filter>
+    <!-- This long ellipse narrows below the bells, avoiding straight side edges. -->
+    <radialGradient id="sides" cx=".5" cy="0" r=".5" gradientTransform="translate(0 .26) scale(1 2.3)">
+      <stop offset=".73" stop-color="white"/>
+      <stop offset=".82" stop-color="white" stop-opacity=".93"/>
+      <stop offset=".90" stop-color="white" stop-opacity=".57"/>
+      <stop offset=".97" stop-color="white" stop-opacity=".08"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="paper">
+      <rect width="330" height="400" fill="url(#sides)"/>
+    </mask>
+    <linearGradient id="wash" x2="0" y2="1">
+      <stop offset=".45" stop-color="white"/>
+      <stop offset=".57" stop-color="white" stop-opacity=".95"/>
+      <stop offset=".70" stop-color="white" stop-opacity=".61"/>
+      <stop offset=".80" stop-color="white" stop-opacity=".18"/>
+      <stop offset=".89" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="bloom">
+      <stop offset=".35" stop-color="white"/>
+      <stop offset=".67" stop-color="white" stop-opacity=".78"/>
+      <stop offset=".86" stop-color="white" stop-opacity=".28"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <g mask="url(#paper)">
+    <path fill="url(#wash)" filter="url(#rim)" d="M2 165a163 163 0 0 1 326 0v235H2Z"/>
+    <!-- Let the three foreground garlands linger a little longer than the background. -->
+    <g fill="url(#bloom)">
+      <ellipse cx="88" cy="277" rx="39" ry="106"/>
+      <ellipse cx="174" cy="262" rx="39" ry="130"/>
+      <ellipse cx="264" cy="274" rx="42" ry="98"/>
+    </g>
+  </g>
+</svg>

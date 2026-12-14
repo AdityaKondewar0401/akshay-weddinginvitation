@@ -7,3 +7,7 @@
 /* Script font for the names: Alex Brush, chosen for its clearly capital "A". */
 @font-face { font-family: 'Alex Brush'; font-weight: 400; font-display: swap;
   src: url('@fontsource/alex-brush/files/alex-brush-latin-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Tiro Devanagari Sanskrit'; font-weight: 400; font-display: swap;
+  src: url('@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2') format('woff2'); }
+@font-face { font-family: 'Amita'; font-weight: 400; font-display: swap;
+  src: url('@fontsource/amita/files/amita-devanagari-400-normal.woff2') format('woff2'); }

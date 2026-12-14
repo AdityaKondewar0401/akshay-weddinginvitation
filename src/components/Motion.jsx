@@ -1,5 +1,5 @@
-import { motion } from 'framer-motion';
-import { Fragment, useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import { Fragment, useId, useMemo } from 'react';
 
 const ease = [0.22, 1, 0.36, 1];
 
@@ -11,7 +11,7 @@ export const SOFT_EASE = [0.16, 1, 0.3, 1];
 export const soft = (delay = 0) => ({ type: 'spring', stiffness: 42, damping: 16, mass: 1, delay });
 
 /* Letters rise into place one by one, out of a soft blur. */
-export function SplitText({ text, delay = 0, stagger = 0.06, style, className, inView = false, show = true, shimmer = false }) {
+export function SplitText({ text, delay = 0, stagger = 0.06, style, className, inView = false, show = true, shimmer = false, blur = 8 }) {
   const words = [];
   let pos = 0;
   text.split(' ').forEach((t) => { words.push({ text: t, start: pos }); pos += [...t].length + 1; });
@@ -20,7 +20,7 @@ export function SplitText({ text, delay = 0, stagger = 0.06, style, className, i
     show: { transition: { staggerChildren: stagger, delayChildren: delay } },
   };
   const child = {
-    hidden: { opacity: 0, y: '0.45em', rotateX: -40, filter: 'blur(8px)' },
+    hidden: { opacity: 0, y: '0.45em', rotateX: -40, filter: `blur(${blur}px)` },
     show: { opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)', transition: { duration: 1.5, ease: SOFT_EASE } },
   };
   const trigger = inView
@@ -130,7 +130,12 @@ export function GoldDust({ count = 26, seed = 3 }) {
 
 /* Brass temple bell on a chain, swinging. */
 // chain: how long the chain is, as a multiple of the original length (1 = original).
-export function Bell({ side = 'left', top = 0, delay = 0, size = 1, chain = 1 }) {
+export function Bell({ side = 'left', top = 0, delay = 0, size = 1, chain = 1, opening = false, cover = false }) {
+  const reduced = useReducedMotion();
+  const brassId = useId();
+  const brass = `url(#${brassId})`;
+  const direction = side === 'left' ? 1 : -1;
+  const swing = cover ? 4 : 6;
   const links = Math.round(9 * chain);
   const extra = (links - 9) * 8; // the bell hangs this much lower
   return (
@@ -139,25 +144,31 @@ export function Bell({ side = 'left', top = 0, delay = 0, size = 1, chain = 1 })
       height={(150 + extra) * size}
       viewBox={`0 0 44 ${150 + extra}`}
       aria-hidden="true"
-      style={{ position: 'absolute', top, [side]: 10, originX: 0.5, originY: 0, zIndex: 4, filter: 'drop-shadow(0 6px 6px rgba(60,20,0,.35))' }}
-      initial={{ y: -180 }}
-      animate={{ y: 0, rotate: [-6, 6, -6] }}
-      transition={{ y: { type: 'spring', stiffness: 28, damping: 11, delay }, rotate: { duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: side === 'left' ? 0 : -1.7 } }}
+      style={{ position: 'absolute', top, [side]: cover ? 14 : 10, originX: 0.5, originY: 0, zIndex: 4, filter: 'drop-shadow(0 6px 6px rgba(60,20,0,.35))' }}
+      initial={reduced ? false : { y: cover ? -180 : -14, opacity: cover ? 1 : 0 }}
+      animate={reduced ? {} : { y: 0, opacity: 1, rotate: opening ? [null, -6 * direction, 4 * direction, 0] : [-swing, swing, -swing] }}
+      transition={{
+        opacity: { duration: 0.58, delay },
+        y: { type: 'spring', stiffness: 28, damping: 11, delay },
+        rotate: opening
+          ? { duration: 1.45, ease: 'easeInOut' }
+          : { duration: 4.6, repeat: Infinity, ease: 'easeInOut', delay: side === 'left' ? 0 : -1.7 },
+      }}
     >
       <defs>
-        <linearGradient id={`brass-${side}`} x1="0" x2="1">
+        <linearGradient id={brassId} x1="0" x2="1">
           <stop offset="0" stopColor="#7a5414" /><stop offset=".35" stopColor="#f2d58a" /><stop offset=".55" stopColor="#c99a3a" /><stop offset="1" stopColor="#6b470f" />
         </linearGradient>
       </defs>
       {Array.from({ length: links }, (_, i) => (
-        <ellipse key={i} cx="22" cy={4 + i * 8} rx="2.6" ry="4.2" fill="none" stroke={`url(#brass-${side})`} strokeWidth="1.6" />
+        <ellipse key={i} cx="22" cy={4 + i * 8} rx="2.6" ry="4.2" fill="none" stroke={brass} strokeWidth="1.6" />
       ))}
       <g transform={`translate(0 ${extra})`}>
-      <path d="M22 74 C20 74 19 78 19 80 H25 C25 78 24 74 22 74Z" fill={`url(#brass-${side})`} />
-      <path d="M8 118 C8 92 13 82 22 82 C31 82 36 92 36 118 L41 126 H3 Z" fill={`url(#brass-${side})`} />
+      <path d="M22 74 C20 74 19 78 19 80 H25 C25 78 24 74 22 74Z" fill={brass} />
+      <path d="M8 118 C8 92 13 82 22 82 C31 82 36 92 36 118 L41 126 H3 Z" fill={brass} />
       <path d="M6 124 H38" stroke="#5a3a0c" strokeWidth="1" opacity=".5" />
       <path d="M12 104 Q22 100 32 104" stroke="#fff3c8" strokeWidth="1" fill="none" opacity=".6" />
-      <circle cx="22" cy="134" r="6" fill={`url(#brass-${side})`} />
+      <circle cx="22" cy="134" r="6" fill={brass} />
       </g>
     </motion.svg>
   );
