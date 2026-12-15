@@ -18,10 +18,10 @@ export const wedding = {
   // Look of the top of the opening card: 1 blessing line, 2 family name,
   // 3 monogram, 4 little temple, 5 wax seal.
   introStyle: 2,
-  // Calendar under the countdown: 1 compact month, 2 wedding week, 3 single date line,
+  // Calendar under the countdown: 0 hidden, 1 compact month, 2 wedding week, 3 single date line,
   // 4 one tile per day, 5–8 week timelines, 9 diya row, 10 marigold toran,
   // 11 seven hills of Tirumala, 12 blooming lotus.
-  calendarStyle: 9,
+  calendarStyle: 0,
 
   // Akshata muhurtham, India time (2:48 AM on Saturday 2 January 2027).
   // Used by the countdown, calendar and "Add to calendar".

@@ -1,4 +1,5 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
+import coverGarland from '../assets/cover-garland.svg';
 import { wedding } from '../data.js';
 import { Bell, GoldDust } from './Motion.jsx';
 import { Divider, MandalaCorner, TempleLine } from './Decor.jsx';
@@ -70,6 +71,36 @@ function InviteLine({ style, guest }) {
   return <>The {wedding.host} family invites {who}</>;
 }
 
+// Switch this off to restore the original cover bells.
+const COVER_GARLANDS = true;
+
+function CoverHanging({ side, opening }) {
+  const reduced = useReducedMotion();
+  const left = side === 'left';
+  const direction = left ? 1 : -1;
+  if (!COVER_GARLANDS) {
+    return <Bell cover side={side} delay={left ? 0.35 : 0.45} size={0.7} chain={2.5} opening={opening} />;
+  }
+  return (
+    <motion.img
+      className="cover-garland" src={coverGarland} alt="" draggable={false}
+      width="30" height="188"
+      style={{ [side]: '4%', originX: 0.5, originY: 0 }}
+      initial={reduced ? false : { opacity: 0, y: -24 }}
+      animate={reduced ? {} : {
+        opacity: 1, y: 0,
+        rotate: opening ? [null, -3 * direction, 1.6 * direction, 0] : [-1.4, 1.4, -1.4],
+      }}
+      transition={{
+        duration: 0.85, delay: left ? 0.12 : 0.2, ease: [0.22, 1, 0.36, 1],
+        rotate: opening
+          ? { duration: 1.4, ease: 'easeInOut' }
+          : { duration: 5.6, repeat: Infinity, ease: 'easeInOut', delay: left ? 0 : -2.4 },
+      }}
+    />
+  );
+}
+
 // Each leaf clips the same full sheet, keeping the weave and the gold rules
 // continuous when shut. Only the ornament at the fold separates.
 function CoverLeaf({ side, opening }) {
@@ -78,7 +109,7 @@ function CoverLeaf({ side, opening }) {
     <div className={'cover-leaf ' + side}>
       <div className="cover-paper grain damask">
         <MandalaCorner corner={left ? 'tl' : 'br'} size={170} opacity={0.3} />
-        <Bell cover side={side} delay={left ? 0.35 : 0.45} size={0.7} chain={2.5} opening={opening} />
+        <CoverHanging side={side} opening={opening} />
         <div className="cover-fold">
           <svg width="84" height="84" viewBox="-42 -42 84 84" fill="none" stroke="var(--gold)" strokeWidth=".85">
             <circle r="40" fill="var(--linen)" />

@@ -15,8 +15,8 @@ export function usePopup() {
   const [open, setOpen] = useState(false);
 
   const show = useCallback(() => {
-    if (window.history.state?.popup) return;
-    window.history.pushState({ popup: true }, '');
+    // A reload while viewing a photo can leave its history entry in place.
+    if (!window.history.state?.popup) window.history.pushState({ popup: true }, '');
     setOpen(true);
   }, []);
 

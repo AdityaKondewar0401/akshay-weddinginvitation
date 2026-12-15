@@ -1,5 +1,5 @@
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { wedding } from '../data.js';
 import { usePopup } from '../useBackToClose.js';
 import { downloadIcs } from '../ics.js';
@@ -194,12 +194,14 @@ const western = [
 ].map(name => `../assets/gallery/${name}`).filter(path => galleryFiles[path]);
 const traditional = galleryPaths.filter(path => !western.includes(path));
 
-// Cycle the shorter set so the last slide also alternates with the first.
-const galleryOrder = western.length && traditional.length
-  ? Array.from({ length: Math.max(western.length, traditional.length) }, (_, i) => [
-      western[i % western.length], traditional[i % traditional.length],
-    ]).flat()
-  : galleryPaths;
+// Space the Western photos evenly around the loop, using each photo once.
+const galleryOrder = western.length
+  ? western.flatMap((photo, i) => {
+      const start = Math.floor(i * traditional.length / western.length);
+      const end = Math.floor((i + 1) * traditional.length / western.length);
+      return [photo, ...traditional.slice(start, end)];
+    })
+  : traditional;
 const yourPhotos = galleryOrder
   .map((path, k) => ({ src: galleryFiles[path], alt: `Photo ${k + 1} of ${wedding.first} and ${wedding.second}` }));
 const samplePhotos = [
@@ -303,7 +305,8 @@ export function Gallery() {
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={hideLightbox}
             style={{ position: 'fixed', inset: 0, zIndex: 80, background: 'rgba(20,10,5,.92)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
             <motion.img initial={{ scale: 0.85, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} src={photos[i].src} alt={photos[i].alt} style={{ maxHeight: '86vh', maxWidth: '100%', borderRadius: 12 }} />
-            <button type="button" aria-label="Close photo" onClick={hideLightbox} style={{ position: 'absolute', top: 16, right: 16, width: 44, height: 44, borderRadius: '50%', border: 0, background: 'rgba(255,255,255,.15)', color: '#fff', fontSize: 22 }}>×</button>
+            {/* The click bubbles to the backdrop, which handles Back exactly once. */}
+            <button type="button" aria-label="Close photo" style={{ position: 'absolute', top: 16, right: 16, width: 44, height: 44, borderRadius: '50%', border: 0, background: 'rgba(255,255,255,.15)', color: '#fff', fontSize: 22 }}>×</button>
           </motion.div>
         )}
       </AnimatePresence>
@@ -588,23 +591,24 @@ function EventSummary({ days, light }) {
 }
 
 function Diya({ size = 1, big, wedding: isWedding, delay }) {
+  const id = useId();
   return (
     <svg viewBox="0 0 40 52" width={34 * size} height={44 * size} style={{ overflow: 'visible', display: 'block', maxWidth: big ? '90%' : '76%', height: 'auto' }} aria-hidden="true">
       <defs>
-        <linearGradient id="clay" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c86a36" /><stop offset="1" stopColor="#7a3315" /></linearGradient>
-        <radialGradient id="flameG" cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#fff4c2" /><stop offset=".45" stopColor="#ffc247" /><stop offset="1" stopColor="#e8731c" /></radialGradient>
-        <radialGradient id="glowG"><stop offset="0" stopColor={isWedding ? 'rgba(255,170,120,.75)' : 'rgba(255,200,90,.6)'} /><stop offset="1" stopColor="rgba(255,190,80,0)" /></radialGradient>
+        <linearGradient id={`${id}-clay`} x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#c86a36" /><stop offset="1" stopColor="#7a3315" /></linearGradient>
+        <radialGradient id={`${id}-flameG`} cx="50%" cy="70%" r="60%"><stop offset="0" stopColor="#fff4c2" /><stop offset=".45" stopColor="#ffc247" /><stop offset="1" stopColor="#e8731c" /></radialGradient>
+        <radialGradient id={`${id}-glowG`}><stop offset="0" stopColor={isWedding ? 'rgba(255,170,120,.75)' : 'rgba(255,200,90,.6)'} /><stop offset="1" stopColor="rgba(255,190,80,0)" /></radialGradient>
       </defs>
-      <motion.circle cx="20" cy="20" r={big ? 22 : 15} fill="url(#glowG)" initial={{ opacity: 0, scale: 0.3 }} whileInView={{ opacity: [0, 1, 0.75, 1], scale: 1 }} viewport={{ once: true }}
+      <motion.circle cx="20" cy="20" r={big ? 22 : 15} fill={`url(#${id}-glowG)`} initial={{ opacity: 0, scale: 0.3 }} whileInView={{ opacity: [0, 1, 0.75, 1], scale: 1 }} viewport={{ once: true }}
         transition={{ delay, duration: 1.6 }} style={{ transformBox: 'fill-box', transformOrigin: 'center' }} />
-      <motion.path d="M20 6 C26 14 26 22 20 28 C14 22 14 14 20 6Z" fill="url(#flameG)"
+      <motion.path d="M20 6 C26 14 26 22 20 28 C14 22 14 14 20 6Z" fill={`url(#${id}-flameG)`}
         initial={{ scaleY: 0, opacity: 0 }} whileInView={{ scaleY: [0, 1.1, 0.92, 1], opacity: 1 }} viewport={{ once: true }} transition={{ delay, duration: 1.2 }}
         style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }}>
       </motion.path>
-      <motion.path d="M20 6 C26 14 26 22 20 28 C14 22 14 14 20 6Z" fill="url(#flameG)" opacity="0"
+      <motion.path d="M20 6 C26 14 26 22 20 28 C14 22 14 14 20 6Z" fill={`url(#${id}-flameG)`} opacity="0"
         animate={{ opacity: [0, 0.35, 0], scaleY: [1, 1.12, 1] }} transition={{ delay: delay + 1.2, duration: 1.6, repeat: Infinity, ease: 'easeInOut' }}
         style={{ transformBox: 'fill-box', transformOrigin: '50% 100%' }} />
-      <path d="M2 30 Q20 52 38 30 Q30 34 20 34 Q10 34 2 30Z" fill="url(#clay)" />
+      <path d="M2 30 Q20 52 38 30 Q30 34 20 34 Q10 34 2 30Z" fill={`url(#${id}-clay)`} />
       <path d="M2 30 Q20 36 38 30" fill="none" stroke="#e9a36a" strokeWidth="1" opacity=".7" />
       <path d="M37 30 Q44 27 42 22" fill="none" stroke="#a24a1f" strokeWidth="2" strokeLinecap="round" />
     </svg>
@@ -803,7 +807,9 @@ function WeekArt({ variant }) {
 }
 
 function CalendarCard() {
-  const style = wedding.calendarStyle || 1;
+  const style = wedding.calendarStyle ?? 1;
+  if (style === 0) return null;
+
   const { y, m, d: day, wd } = istParts(new Date(wedding.start));
 
   // 9–12: the final week, as illustrated art

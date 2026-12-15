@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-15 -12 30 188" width="30" height="188">
+  <defs>
+    <linearGradient id="gold">
+      <stop stop-color="#78451e"/><stop offset=".22" stop-color="#b9893f"/>
+      <stop offset=".38" stop-color="#ffecae"/><stop offset=".64" stop-color="#d4a445"/>
+      <stop offset="1" stop-color="#6c3817"/>
+    </linearGradient>
+    <radialGradient id="ivory" cx=".34" cy=".62" r=".64">
+      <stop stop-color="#fffefb"/><stop offset=".5" stop-color="#fffaf3"/>
+      <stop offset=".8" stop-color="#dfc49f"/><stop offset="1" stop-color="#b89362"/>
+    </radialGradient>
+    <!-- Peach tips and burnt-orange folds echo the marigolds in the photograph. -->
+    <linearGradient id="saffron" x2="0" y2="1">
+      <stop stop-color="#ffd288"/><stop offset=".12" stop-color="#f29e63"/>
+      <stop offset=".42" stop-color="#be470e"/><stop offset="1" stop-color="#862908"/>
+    </linearGradient>
+    <radialGradient id="sunlight" cx=".33" cy=".25" r=".78">
+      <stop stop-color="#ffd48e" stop-opacity=".19"/>
+      <stop offset=".47" stop-color="#fa8c30" stop-opacity=".05"/>
+      <stop offset=".84" stop-color="#ad4c1a" stop-opacity=".36"/>
+      <stop offset="1" stop-color="#782004" stop-opacity=".53"/>
+    </radialGradient>
+    <linearGradient id="leaf" x2=".7" y2="1">
+      <stop stop-color="#49401e"/><stop offset=".54" stop-color="#717032"/><stop offset="1" stop-color="#a2a04a"/>
+    </linearGradient>
+
+    <!-- Buds are tied in overlapping pairs, their tapered ends towards the thread. -->
+    <path id="bud" d="M0 0C-1.2 2.3-3.3 5-2.4 7.6Q-1.9 9.5-.9 9Q.2 10.2 1.2 9C3.4 8.1 2.4 4.2 0 0Z"
+      fill="url(#ivory)" stroke="#b3986e" stroke-width=".21"/>
+    <g id="jasmine">
+      <ellipse cy="4" rx="3.8" ry="4" fill="#c7a879"/>
+      <use xlink:href="#bud" transform="rotate(45)"/>
+      <use xlink:href="#bud" transform="rotate(-46)"/>
+      <use xlink:href="#bud" transform="translate(0 1) rotate(18) scale(.91 1.1)"/>
+      <use xlink:href="#bud" transform="translate(.4 1.5) rotate(-17) scale(.9 1)"/>
+    </g>
+    <g id="strand">
+      <use xlink:href="#jasmine"/>
+      <use xlink:href="#jasmine" transform="translate(-.25 6) rotate(-8) scale(1.08 1)"/>
+      <use xlink:href="#jasmine" transform="translate(.2 12) rotate(6) scale(.94 1)"/>
+      <use xlink:href="#jasmine" transform="translate(-.2 18) rotate(-5) scale(1.09 1)"/>
+      <use xlink:href="#jasmine" transform="translate(0 24) rotate(6)"/>
+    </g>
+    <g id="bead" fill="url(#gold)">
+      <circle r="2.85"/><rect x="-3.6" y="-.64" width="7.2" height="1.28" rx=".62"/>
+    </g>
+    <g id="spacer">
+      <use xlink:href="#bead"/>
+      <circle r="1.9" fill="#8a1c24" stroke="#ffd58c" stroke-width=".38"/>
+      <circle cx="-.42" cy="-.54" r=".55" fill="#ffb17b"/>
+    </g>
+    <g id="sepals" fill="url(#leaf)">
+      <path d="M0 0Q-8 .5-10 9Q-2 7 0 0M0 0Q7 .5 10 9Q2 7 0 0M0 1Q-4 5 0 12Q4 5 0 1"/>
+    </g>
+
+    <!-- Scalloped petals overlap in three offset whorls. -->
+    <path id="petal" d="M0 0C-1-2-4.4-6.6-2.9-8.3Q-2.6-9.6-1.5-8.9Q-1.2-10.9 .3-9.6Q1.5-10.4 1.9-8.9C4.8-9 2.7-4 0 0Z"
+      fill="url(#saffron)" stroke="#9d3712" stroke-width=".15"/>
+    <g id="fan">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(23) scale(.96 .85)"/>
+      <use xlink:href="#petal" transform="rotate(46) scale(1.07 1.04)"/>
+      <use xlink:href="#petal" transform="rotate(69) scale(.9 .88)"/>
+    </g>
+    <g id="ring">
+      <use xlink:href="#fan"/><use xlink:href="#fan" transform="rotate(90)"/>
+      <use xlink:href="#fan" transform="rotate(180)"/><use xlink:href="#fan" transform="rotate(270)"/>
+    </g>
+    <g id="bloom">
+      <circle r="8.6" fill="#91320b"/>
+      <use xlink:href="#ring"/>
+      <use xlink:href="#ring" transform="translate(-.3 -.6) rotate(15) scale(.79)"/>
+      <use xlink:href="#ring" transform="translate(-.4 -.9) rotate(4) scale(.53)"/>
+      <use xlink:href="#ring" transform="translate(-.4 -1) rotate(26) scale(.29)"/>
+      <circle cx="-.4" cy="-1" r="1.12" fill="url(#saffron)"/>
+      <circle r="8.8" fill="url(#sunlight)"/>
+    </g>
+  </defs>
+
+  <path d="M0 -12V170" stroke="#a47634" stroke-width="1.1"/>
+  <use xlink:href="#bead" y="-7.5"/>
+  <use xlink:href="#strand" y="13"/>
+  <use xlink:href="#sepals" y="8"/>
+  <use xlink:href="#bloom" transform="translate(0 4) scale(.92)"/>
+  <use xlink:href="#spacer" y="49"/>
+  <use xlink:href="#sepals" transform="translate(0 60) rotate(180) scale(.78)"/>
+  <use xlink:href="#strand" y="74"/>
+  <use xlink:href="#sepals" transform="translate(0 69) scale(.88)"/>
+  <use xlink:href="#bloom" transform="translate(0 64) rotate(14) scale(.94)"/>
+  <use xlink:href="#spacer" y="110"/>
+  <use xlink:href="#jasmine" y="113"/>
+  <use xlink:href="#jasmine" y="119"/>
+  <use xlink:href="#sepals" transform="translate(0 132) rotate(180)"/>
+  <use xlink:href="#jasmine" y="145"/>
+  <use xlink:href="#sepals" y="140"/>
+  <use xlink:href="#bloom" transform="translate(0 135) rotate(-9) scale(1.19)"/>
+  <use xlink:href="#spacer" y="158"/>
+  <path d="M0 161C-1 164-4 167-4 169.5A4 4 0 0 0 4 169.5C4 167 1 164 0 161Z" fill="url(#gold)"/>
+  <path d="M-1.7 168L-2 169.6" stroke="#fff2bc" stroke-width=".85" stroke-linecap="round"/>
+</svg>

@@ -76,8 +76,8 @@ button { font: inherit; color: inherit; }
 #couple { padding-block: 36px 28px; }
 #gallery { padding: 32px 0 40px; overflow: hidden; }
 #venue { padding-block: 32px 44px; }
-#countdown { padding-bottom: 32px; }
-#schedule { padding-top: 40px; }
+#countdown { padding-bottom: 20px; }
+#schedule { padding-top: clamp(28px, 8vw, 36px); }
 .center { text-align: center; }
 .h-section {
   font: 400 clamp(21px, 6.6vw, 26px)/1.25 var(--head);
@@ -199,6 +199,13 @@ button { font: inherit; color: inherit; }
   border-radius: 0 6px 6px 0;
 }
 .cover-paper { position: absolute; inset-block: 0; width: calc(200% - 2px); }
+.cover-garland {
+  position: absolute;
+  top: -2px;
+  width: min(9%, 30px, 4.7vh);
+  height: auto;
+  filter: drop-shadow(0 2px 2px rgba(97, 58, 16, .22));
+}
 .left .cover-paper { left: 0; }
 .right .cover-paper { right: 0; }
 .cover-paper::before {

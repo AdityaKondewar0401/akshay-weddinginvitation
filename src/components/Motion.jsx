@@ -65,6 +65,7 @@ export function SplitText({ text, delay = 0, stagger = 0.06, style, className, i
 
 /* Marigold, jasmine and rose petals with real shading, drifting down. */
 export function Petals({ count = 18, height = 1000, seed = 7, zIndex = 3 }) {
+  const id = useId();
   const petals = useMemo(() => {
     let s = seed;
     const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
@@ -92,13 +93,13 @@ export function Petals({ count = 18, height = 1000, seed = 7, zIndex = 3 }) {
         >
           <svg viewBox="0 0 20 25" width="100%" height="100%" style={{ filter: 'drop-shadow(0 2px 2px rgba(60,20,0,.25))' }}>
             <defs>
-              <radialGradient id={`pm${p.i}`} cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#ffd27a" /><stop offset=".55" stopColor="#f39a1e" /><stop offset="1" stopColor="#c8620c" /></radialGradient>
-              <radialGradient id={`pj${p.i}`} cx="40%" cy="30%" r="75%"><stop offset="0" stopColor="#fffdf6" /><stop offset=".7" stopColor="#f6ecd6" /><stop offset="1" stopColor="#dccba3" /></radialGradient>
-              <radialGradient id={`pr${p.i}`} cx="40%" cy="30%" r="75%"><stop offset="0" stopColor="#e0485a" /><stop offset=".6" stopColor="#a8172b" /><stop offset="1" stopColor="#6d0a18" /></radialGradient>
+              <radialGradient id={`${id}-m${p.i}`} cx="40%" cy="35%" r="70%"><stop offset="0" stopColor="#ffd27a" /><stop offset=".55" stopColor="#f39a1e" /><stop offset="1" stopColor="#c8620c" /></radialGradient>
+              <radialGradient id={`${id}-j${p.i}`} cx="40%" cy="30%" r="75%"><stop offset="0" stopColor="#fffdf6" /><stop offset=".7" stopColor="#f6ecd6" /><stop offset="1" stopColor="#dccba3" /></radialGradient>
+              <radialGradient id={`${id}-r${p.i}`} cx="40%" cy="30%" r="75%"><stop offset="0" stopColor="#e0485a" /><stop offset=".6" stopColor="#a8172b" /><stop offset="1" stopColor="#6d0a18" /></radialGradient>
             </defs>
-            {p.kind === 'marigold' && <path d="M10 1 C16 4 19 11 17 18 C15 23 5 23 3 18 C1 11 4 4 10 1Z" fill={`url(#pm${p.i})`} />}
-            {p.kind === 'jasmine' && <path d="M10 0 C17 7 15 20 10 25 C5 20 3 7 10 0Z" fill={`url(#pj${p.i})`} />}
-            {p.kind === 'rose' && <path d="M10 2 C18 4 19 15 14 21 C11 24 7 24 5 21 C0 15 2 4 10 2Z" fill={`url(#pr${p.i})`} />}
+            {p.kind === 'marigold' && <path d="M10 1 C16 4 19 11 17 18 C15 23 5 23 3 18 C1 11 4 4 10 1Z" fill={`url(#${id}-m${p.i})`} />}
+            {p.kind === 'jasmine' && <path d="M10 0 C17 7 15 20 10 25 C5 20 3 7 10 0Z" fill={`url(#${id}-j${p.i})`} />}
+            {p.kind === 'rose' && <path d="M10 2 C18 4 19 15 14 21 C11 24 7 24 5 21 C0 15 2 4 10 2Z" fill={`url(#${id}-r${p.i})`} />}
             <path d="M10 4 C11 10 11 16 10 21" stroke="rgba(120,60,0,.2)" strokeWidth=".6" fill="none" />
           </svg>
         </motion.div>
