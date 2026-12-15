@@ -1,5 +1,6 @@
 import { motion, useReducedMotion, useScroll, useSpring } from 'framer-motion';
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { startInvitationScroll } from './invitationScroll.js';
 import Intro from './components/Intro.jsx';
 import Music from './components/Music.jsx';
 import { Ceremony, Countdown, Footer, Gallery, SaveTheDate, Schedule, TwoOfUs, WeddingVenue } from './components/Story.jsx';
@@ -20,7 +21,7 @@ export default function App() {
   useLayoutEffect(() => {
     if (!locked) {
       page.current.focus({ preventScroll: true });
-      return;
+      return startInvitationScroll();
     }
     document.body.classList.add('locked');
     window.scrollTo(0, 0);

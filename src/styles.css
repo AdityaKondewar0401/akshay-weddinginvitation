@@ -28,6 +28,8 @@
    Samsung Internet's "force dark" from inverting the colours. */
 :root { color-scheme: light dark; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+/* The invitation supplies its own frame timing until the guest takes over. */
+html.invitation-scrolling { scroll-behavior: auto; }
 body {
   margin: 0;
   color: var(--ink);
