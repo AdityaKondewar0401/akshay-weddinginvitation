@@ -5,6 +5,7 @@ export function startInvitationScroll() {
 
   const root = document.documentElement;
   const inputs = ['pointerdown', 'touchstart', 'wheel', 'keydown', 'click', 'pagehide'];
+  const pauseSeconds = 3;
   let position = window.scrollY;
   let lastTime;
   let elapsed = 0;
@@ -28,14 +29,19 @@ export function startInvitationScroll() {
     // Keep fractional pixels across frames, but yield to scrollbar drags,
     // assistive navigation and any other change in the guest's position.
     if (Math.abs(window.scrollY - position) > 1) return stop();
-    const dt = Math.min(0.064, (now - (lastTime ?? now)) / 1000);
+    const dt = (now - (lastTime ?? now)) / 1000;
     lastTime = now;
     elapsed += dt;
+    // Keep listening for guest input while the opening view is still.
+    if (elapsed < pauseSeconds) {
+      frame = requestAnimationFrame(advance);
+      return;
+    }
 
     const bottom = root.scrollHeight - root.clientHeight;
     const speed = Math.min(56, Math.max(32, root.clientHeight / 15));
-    const easeIn = Math.min(1, elapsed / 1.2);
-    position = Math.min(bottom, position + speed * easeIn * dt);
+    const easeIn = Math.min(1, (elapsed - pauseSeconds) / 1.2);
+    position = Math.min(bottom, position + speed * easeIn * Math.min(0.064, dt));
     window.scrollTo(0, position);
     if (position >= bottom) return stop();
     frame = requestAnimationFrame(advance);
