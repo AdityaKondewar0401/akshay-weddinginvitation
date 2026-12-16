@@ -10,15 +10,11 @@ import FooterTemple from './FooterTemple.jsx';
 import { TempleSkyline, VaishnavaSymbols, Venkateswara } from './Tirumala.jsx';
 import { Reveal } from './Reveal.jsx';
 import garland from '../assets/garland.jpg';
-import fire from '../assets/fire.jpg';
-import thamboolam from '../assets/thamboolam.jpg';
 import diya from '../assets/diya.jpg';
-import temple from '../assets/g-temple.jpg';
-import g2 from '../assets/g-garland2.jpg';
-import petalsImg from '../assets/g-petals.jpg';
-import rangoli from '../assets/g-rangoli.jpg';
-import necklace from '../assets/g-necklace.jpg';
-import sari from '../assets/g-sari.jpg';
+import backToBack from '../assets/gallery/kamero-2k-RVP00266.webp';
+import flowerArch from '../assets/gallery/kamero-2k-RVP01404.webp';
+import holdingHands from '../assets/gallery/kamero-2k-RVP01373.webp';
+import namaste from '../assets/gallery/kamero-2k-RVP00571.webp';
 import lake from '../assets/g-lake.jpg'; // venue background: draped lawn reception
 import sCeremony from '../assets/s-ceremony.jpg';
 import sLunch from '../assets/s-lunch.jpg';
@@ -184,37 +180,12 @@ export function TwoOfUs() {
 }
 
 /* ───────── Photo gallery ───────── */
-// Only active photos live directly in gallery/. The archive stays out of the build.
-const galleryFiles = import.meta.glob('../assets/gallery/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true, import: 'default' });
-const galleryPaths = Object.keys(galleryFiles).sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-const western = [
-  'kamero-2k-RVP09490.webp',
-  'kamero-2k-RVP09568.webp',
-  'kamero-2k-DSC06903.webp',
-].map(name => `../assets/gallery/${name}`).filter(path => galleryFiles[path]);
-const traditional = galleryPaths.filter(path => !western.includes(path));
-
-// Space the Western photos evenly around the loop, using each photo once.
-const galleryOrder = western.length
-  ? western.flatMap((photo, i) => {
-      const start = Math.floor(i * traditional.length / western.length);
-      const end = Math.floor((i + 1) * traditional.length / western.length);
-      return [photo, ...traditional.slice(start, end)];
-    })
-  : traditional;
-const yourPhotos = galleryOrder
-  .map((path, k) => ({ src: galleryFiles[path], alt: `Photo ${k + 1} of ${wedding.first} and ${wedding.second}` }));
-const samplePhotos = [
-  { src: fire, alt: 'Hands joined before the sacred fire' },
-  { src: g2, alt: 'Marigold and jasmine strings' },
-  { src: thamboolam, alt: 'The ceremony plate' },
-  { src: necklace, alt: 'Gold jewellery' },
-  { src: rangoli, alt: 'A rangoli with a diya' },
-  { src: sari, alt: 'Silk and gold embroidery' },
-  { src: petalsImg, alt: 'Marigolds and rose petals' },
-  { src: temple, alt: 'A Kerala temple' },
+const photos = [
+  { src: backToBack, alt: `${wedding.first} and ${wedding.second} standing back to back` },
+  { src: flowerArch, alt: `${wedding.first} and ${wedding.second} beneath a floral arch` },
+  { src: holdingHands, alt: 'Close-up of the couple holding hands' },
+  { src: namaste, alt: 'The couple greeting each other with folded hands' },
 ];
-const photos = yourPhotos.length ? yourPhotos : samplePhotos;
 
 export function Gallery() {
   const [i, setI] = useState(0);
