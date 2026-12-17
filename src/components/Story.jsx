@@ -315,10 +315,10 @@ export function WeddingVenue() {
           </motion.div>
         )}
         <div style={{ marginTop: 22 }}><DateBlock date={wedding.start} light /></div>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 8, marginTop: 26 }}>
+        <div className="venue-events">
           {wedding.schedule.map((it, k) => (
             <motion.div key={it.title} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: k * 0.15, duration: 0.8 }}
-              style={{ flex: 1, minWidth: 0, padding: '14px 6px', border: '1px solid rgba(226,199,142,.35)', borderRadius: 14, background: 'rgba(61,33,22,.45)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }}>
+              style={{ padding: '12px 6px', border: '1px solid rgba(226,199,142,.35)', borderRadius: 14, background: 'rgba(61,33,22,.45)', backdropFilter: 'blur(4px)', WebkitBackdropFilter: 'blur(4px)' }}>
               <p style={{ font: '400 11px var(--head)', letterSpacing: '.14em', textTransform: 'uppercase', color: 'var(--gold-soft)', opacity: 0.85 }}>
                 {new Date(`${it.date}T12:00:00+05:30`).toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: 'numeric', month: 'short' })}
               </p>
@@ -964,7 +964,10 @@ function CompactCard({ ev }) {
       <div style={{ display: 'flex', gap: 'clamp(12px, 4vw, 18px)', alignItems: 'center' }}>
         <motion.div initial={{ opacity: 0, scale: 0.6, rotate: -20 }} whileInView={{ opacity: 1, scale: 1, rotate: 0 }} viewport={{ once: true }} transition={soft(0.2)}
           style={{ flex: 'none', width: 'clamp(60px, 20vw, 90px)', aspectRatio: '1', borderRadius: '50%', padding: 'clamp(4px, 1.3vw, 6px)', border: '1px solid rgba(201,162,79,.7)', background: 'radial-gradient(circle, #fffaf0, #f6e6c9)' }}>
-          <img src={assetFiles[`../assets/${ev.image}`] || sLunch} alt="" style={{ width: '100%', height: '100%', borderRadius: '50%', objectFit: 'cover' }} />
+          <div className="event-photo">
+            <img src={assetFiles[`../assets/${ev.image}`] || sLunch} alt=""
+              style={{ objectPosition: ev.imagePosition, transformOrigin: ev.imagePosition, transform: ev.imageZoom ? `scale(${ev.imageZoom})` : undefined }} />
+          </div>
         </motion.div>
         <div className="event-details">
           <Reveal><p className="event-label">{ev.label}</p></Reveal>

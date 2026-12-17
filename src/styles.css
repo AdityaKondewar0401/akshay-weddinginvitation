@@ -410,6 +410,15 @@ button { font: inherit; color: inherit; }
   font-size: clamp(38px, 16cqi, 54px);
 }
 
+.venue-events {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 26px;
+}
+
+.event-photo { height: 100%; border-radius: 50%; overflow: hidden; }
+.event-photo img { width: 100%; height: 100%; object-fit: cover; }
 .event-details { flex: 1; min-width: 0; container-type: inline-size; }
 .event-label {
   font: 400 12px/1.4 var(--head);
