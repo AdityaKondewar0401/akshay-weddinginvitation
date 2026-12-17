@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 120 84" width="120" height="84">
+  <defs>
+    <linearGradient id="green" x2="1" y2=".26">
+      <stop stop-color="#625828"/><stop offset=".46" stop-color="#88853e"/>
+      <stop offset=".51" stop-color="#575727"/><stop offset="1" stop-color="#a6a152"/>
+    </linearGradient>
+    <linearGradient id="silk" x2=".25" y2="1">
+      <stop stop-color="#fffef8"/><stop offset=".45" stop-color="#fff8e9"/>
+      <stop offset=".78" stop-color="#e0c8a0"/><stop offset="1" stop-color="#b48b52"/>
+    </linearGradient>
+    <linearGradient id="saffron" x2=".06" y2="1">
+      <stop stop-color="#ffcf8b"/><stop offset=".16" stop-color="#f4974a"/>
+      <stop offset=".5" stop-color="#cd510f"/><stop offset="1" stop-color="#92310c"/>
+    </linearGradient>
+    <linearGradient id="honey" x2="0" y2="1">
+      <stop stop-color="#ffdf86"/><stop offset=".21" stop-color="#faba37"/>
+      <stop offset=".85" stop-color="#ce5e0a"/>
+    </linearGradient>
+    <radialGradient id="shade" cx=".34" cy=".25" r=".77">
+      <stop stop-color="#ffe6ba" stop-opacity=".16"/>
+      <stop offset=".52" stop-color="#ee8022" stop-opacity=".03"/>
+      <stop offset="1" stop-color="#792406" stop-opacity=".48"/>
+    </radialGradient>
+    <g id="leaf">
+      <path d="M0 0C-5-6-7-13 0-24 0-18 10-11 0 0Z" fill="url(#green)"/>
+      <path d="M0 0Q1-11 0-21" fill="none" stroke="#d5bd69" stroke-width=".55"/>
+    </g>
+    <g id="sprig">
+      <path d="M0 0Q-2-15 5-33M0-7 9-20M0-13-5-25" fill="none" stroke="#b38135" stroke-width=".8"/>
+      <g fill="#d3a451" stroke="#9c692b" stroke-width=".4">
+        <circle cx="5" cy="-33" r="1.65"/><circle cx="9" cy="-20" r="1.45"/>
+        <circle cx="-5" cy="-25" r="1.8"/>
+      </g>
+    </g>
+    <path id="ivory" d="M0 0C-2-2-4.4-8-.7-8.6Q1.6-9.6 2.4-7C3-4 1.5-1 0 0Z" fill="url(#silk)" stroke="#bd9767" stroke-width=".25"/>
+    <g id="jasmine">
+      <use xlink:href="#ivory"/>
+      <use xlink:href="#ivory" transform="rotate(59) scale(.96 .94)"/>
+      <use xlink:href="#ivory" transform="rotate(116)"/>
+      <use xlink:href="#ivory" transform="rotate(179) scale(1 .92)"/>
+      <use xlink:href="#ivory" transform="rotate(242) scale(.9 1)"/>
+      <use xlink:href="#ivory" transform="rotate(307)"/>
+      <circle r="1.45" fill="#dfa343" stroke="#fff1ac" stroke-width=".58"/>
+    </g>
+    <g id="buds">
+      <use xlink:href="#ivory" transform="rotate(-32) scale(1.1 1.2)"/>
+      <use xlink:href="#ivory" transform="rotate(31) scale(1.1 1.15)"/>
+      <use xlink:href="#ivory" transform="scale(1.15 1.65)"/>
+      <path d="M-4-4 0-1 4-4Q0 6-4-4" fill="url(#green)"/>
+    </g>
+    <path id="ruffle" d="M0 0C-2-4-7-10-4.3-13.6Q-4-16-2.1-15Q-.8-18.5 1-16Q3.3-17.2 3.5-14.5C7-14 4-7 0 0Z" stroke="#a3460f" stroke-width=".24"/>
+    <g id="fan">
+      <use xlink:href="#ruffle"/>
+      <use xlink:href="#ruffle" transform="rotate(21) scale(.96 .91)"/>
+      <use xlink:href="#ruffle" transform="rotate(44) scale(1.07 1.06)"/>
+      <use xlink:href="#ruffle" transform="rotate(68) scale(1 .94)"/>
+    </g>
+    <g id="layer">
+      <use xlink:href="#fan"/><use xlink:href="#fan" transform="rotate(90)"/>
+      <use xlink:href="#fan" transform="rotate(180)"/><use xlink:href="#fan" transform="rotate(270)"/>
+    </g>
+    <g id="marigold">
+      <circle r="15" fill="#ae4815"/>
+      <use xlink:href="#layer"/>
+      <use xlink:href="#layer" transform="translate(-.5 -.7) rotate(12) scale(.81)"/>
+      <use xlink:href="#layer" transform="translate(-.6 -1) rotate(27) scale(.61)"/>
+      <use xlink:href="#layer" transform="translate(-.7 -1.2) rotate(15) scale(.41)"/>
+      <use xlink:href="#layer" transform="translate(-.7 -1.3) rotate(22) scale(.23)"/>
+      <circle r="15.5" fill="url(#shade)"/>
+    </g>
+  </defs>
+
+  <!-- The foliage follows the two edges of the invitation's gold rule. -->
+  <use xlink:href="#leaf" transform="translate(14 32) rotate(-11) scale(.85 1.22)"/>
+  <use xlink:href="#leaf" transform="translate(16 41) rotate(23) scale(.94 1.3)"/>
+  <use xlink:href="#leaf" transform="translate(17 65) rotate(-26) scale(1 1.16)"/>
+  <use xlink:href="#leaf" transform="translate(25 66) rotate(-118) scale(.98 .99)"/>
+  <use xlink:href="#leaf" transform="translate(35 60) rotate(37) scale(1.18 1.56)"/>
+  <use xlink:href="#leaf" transform="translate(37 68) rotate(157) scale(1 .65)"/>
+  <use xlink:href="#leaf" transform="translate(49 66) rotate(69) scale(1.15 1.36)"/>
+  <use xlink:href="#leaf" transform="translate(52 69) rotate(114) scale(.92 1.04)"/>
+  <use xlink:href="#leaf" transform="translate(69 69) rotate(64) scale(.92 1.12)"/>
+  <use xlink:href="#leaf" transform="translate(80 70) rotate(84) scale(.92 1.6)"/>
+  <use xlink:href="#leaf" transform="translate(76 71) rotate(106) scale(.82 1.15)"/>
+  <use xlink:href="#sprig" transform="translate(21 41) rotate(19)"/>
+  <use xlink:href="#sprig" transform="translate(48 59) rotate(40) scale(.89)"/>
+  <use xlink:href="#sprig" transform="translate(80 69) rotate(60) scale(.91)"/>
+  <use xlink:href="#buds" transform="translate(19 32) rotate(7)"/>
+  <use xlink:href="#buds" transform="translate(34 49) rotate(18) scale(1.13)"/>
+  <use xlink:href="#buds" transform="translate(76 64) rotate(59) scale(1.08)"/>
+  <use xlink:href="#buds" transform="translate(91 70) rotate(93) scale(.94)"/>
+  <use xlink:href="#jasmine" transform="translate(26 33) rotate(25) scale(.82)"/>
+  <use xlink:href="#jasmine" transform="translate(12 56) rotate(-13) scale(.89)"/>
+  <use xlink:href="#jasmine" transform="translate(50 53) rotate(18) scale(1.07)"/>
+  <use xlink:href="#jasmine" transform="translate(79 69) rotate(37) scale(.92)"/>
+  <use xlink:href="#marigold" fill="url(#honey)" transform="translate(17 43) rotate(-19) scale(.6)"/>
+  <use xlink:href="#marigold" fill="url(#saffron)" transform="translate(61 65) rotate(18) scale(.77)"/>
+  <use xlink:href="#marigold" fill="url(#saffron)" transform="translate(33 59) scale(1.08)"/>
+  <use xlink:href="#jasmine" transform="translate(16 68) rotate(18)"/>
+  <use xlink:href="#jasmine" transform="translate(47 72) rotate(-27) scale(.96)"/>
+</svg>

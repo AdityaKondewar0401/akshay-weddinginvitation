@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import coverGarland from '../assets/cover-garland.svg';
+import coverFlowers from '../assets/cover-flowers.svg';
 import { wedding } from '../data.js';
 import { Bell, GoldDust } from './Motion.jsx';
 import { Divider, MandalaCorner, TempleLine } from './Decor.jsx';
@@ -110,6 +111,7 @@ function CoverLeaf({ side, opening }) {
       <div className="cover-paper grain damask">
         <MandalaCorner corner={left ? 'tl' : 'br'} size={170} opacity={0.3} />
         <CoverHanging side={side} opening={opening} />
+        <img className="cover-flowers" src={coverFlowers} width="120" height="84" alt="" draggable={false} />
         <div className="cover-fold">
           <svg width="84" height="84" viewBox="-42 -42 84 84" fill="none" stroke="var(--gold)" strokeWidth=".85">
             <circle r="40" fill="var(--linen)" />

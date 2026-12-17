@@ -208,6 +208,15 @@ button { font: inherit; color: inherit; }
   height: auto;
   filter: drop-shadow(0 2px 2px rgba(97, 58, 16, .22));
 }
+.cover-flowers {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: min(110px, 50% - 60px);
+  height: auto;
+  filter: drop-shadow(0 1px 1px rgba(97, 58, 16, .25));
+}
+.right .cover-flowers { left: auto; right: 0; transform: scaleX(-1); }
 .left .cover-paper { left: 0; }
 .right .cover-paper { right: 0; }
 .cover-paper::before {
@@ -270,6 +279,7 @@ button { font: inherit; color: inherit; }
   .cover-family { margin-bottom: clamp(6px, 8vh - 24px, 18px); }
   .cover-blessing { margin-bottom: 2px; }
   .cover-blessing svg { height: clamp(20px, 5.2vh, 26px); }
+  .cover-flowers { max-width: 86px; }
   .cover-invite, .cover-greeting { margin-top: 3px; }
   .intro-card .btn { min-height: 44px; }
 }
