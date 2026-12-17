@@ -15,6 +15,7 @@ import backToBack from '../assets/gallery/kamero-2k-RVP00266.webp';
 import flowerArch from '../assets/gallery/kamero-2k-RVP01404.webp';
 import holdingHands from '../assets/gallery/kamero-2k-RVP01373.webp';
 import namaste from '../assets/gallery/kamero-2k-RVP00571.webp';
+import raisedHands from '../assets/gallery/kamero-2k-RVP00486.webp';
 import lake from '../assets/g-lake.jpg'; // venue background: draped lawn reception
 import sCeremony from '../assets/s-ceremony.jpg';
 import sLunch from '../assets/s-lunch.jpg';
@@ -185,6 +186,7 @@ const photos = [
   { src: flowerArch, alt: `${wedding.first} and ${wedding.second} beneath a floral arch` },
   { src: holdingHands, alt: 'Close-up of the couple holding hands' },
   { src: namaste, alt: 'The couple greeting each other with folded hands' },
+  { src: raisedHands, alt: `${wedding.first} and ${wedding.second} smiling at each other with their joined hands raised` },
 ];
 
 export function Gallery() {
