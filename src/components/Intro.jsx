@@ -1,9 +1,8 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import coverGarland from '../assets/cover-garland.svg';
-import coverFlowers from '../assets/cover-flowers.svg';
 import { wedding } from '../data.js';
 import { Bell, GoldDust } from './Motion.jsx';
-import { Divider, MandalaCorner, TempleLine } from './Decor.jsx';
+import { Divider, TempleLine } from './Decor.jsx';
 import { VaishnavaSymbols } from './Tirumala.jsx';
 
 const softIn = (delay) => ({ initial: { opacity: 0, y: 8 }, animate: { opacity: 1, y: 0 }, transition: { delay, duration: 1.2, ease: [0.16, 1, 0.3, 1] } });
@@ -137,9 +136,7 @@ function CoverLeaf({ side, opening }) {
   return (
     <div className={'cover-leaf ' + side}>
       <div className="cover-paper grain damask">
-        <MandalaCorner corner={left ? 'tl' : 'br'} size={170} opacity={0.3} />
         <CoverHanging side={side} opening={opening} />
-        <img className="cover-flowers" src={coverFlowers} width="120" height="84" alt="" draggable={false} />
         {opening && <div className="cover-fold"><LotusSeal /></div>}
       </div>
     </div>

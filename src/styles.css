@@ -217,15 +217,6 @@ button { font: inherit; color: inherit; }
   height: auto;
   filter: drop-shadow(0 2px 2px rgba(97, 58, 16, .22));
 }
-.cover-flowers {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  width: min(27%, 94px);
-  height: auto;
-  filter: drop-shadow(0 1px 1px rgba(97, 58, 16, .16));
-}
-.right .cover-flowers { left: auto; right: 0; transform: scaleX(-1); }
 .left .cover-paper { left: 0; }
 .right .cover-paper { right: 0; }
 .cover-paper::before {
