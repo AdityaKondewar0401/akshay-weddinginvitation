@@ -9,17 +9,12 @@
       <stop stop-color="#fffefb"/><stop offset=".5" stop-color="#fffaf3"/>
       <stop offset=".8" stop-color="#dfc49f"/><stop offset="1" stop-color="#b89362"/>
     </radialGradient>
-    <!-- Peach tips and burnt-orange folds echo the marigolds in the photograph. -->
-    <linearGradient id="saffron" x2="0" y2="1">
-      <stop stop-color="#ffd288"/><stop offset=".12" stop-color="#f29e63"/>
-      <stop offset=".42" stop-color="#be470e"/><stop offset="1" stop-color="#862908"/>
+    <linearGradient id="silk" x2=".18" y2="1">
+      <stop stop-color="#fffef9"/>
+      <stop offset=".52" stop-color="#fffaf1"/>
+      <stop offset=".8" stop-color="#f1e1bd"/>
+      <stop offset="1" stop-color="#c59553"/>
     </linearGradient>
-    <radialGradient id="sunlight" cx=".33" cy=".25" r=".78">
-      <stop stop-color="#ffd48e" stop-opacity=".19"/>
-      <stop offset=".47" stop-color="#fa8c30" stop-opacity=".05"/>
-      <stop offset=".84" stop-color="#ad4c1a" stop-opacity=".36"/>
-      <stop offset="1" stop-color="#782004" stop-opacity=".53"/>
-    </radialGradient>
     <linearGradient id="leaf" x2=".7" y2="1">
       <stop stop-color="#49401e"/><stop offset=".54" stop-color="#717032"/><stop offset="1" stop-color="#a2a04a"/>
     </linearGradient>
@@ -53,27 +48,26 @@
       <path d="M0 0Q-8 .5-10 9Q-2 7 0 0M0 0Q7 .5 10 9Q2 7 0 0M0 1Q-4 5 0 12Q4 5 0 1"/>
     </g>
 
-    <!-- Scalloped petals overlap in three offset whorls. -->
-    <path id="petal" d="M0 0C-1-2-4.4-6.6-2.9-8.3Q-2.6-9.6-1.5-8.9Q-1.2-10.9 .3-9.6Q1.5-10.4 1.9-8.9C4.8-9 2.7-4 0 0Z"
-      fill="url(#saffron)" stroke="#9d3712" stroke-width=".15"/>
-    <g id="fan">
-      <use xlink:href="#petal"/>
-      <use xlink:href="#petal" transform="rotate(23) scale(.96 .85)"/>
-      <use xlink:href="#petal" transform="rotate(46) scale(1.07 1.04)"/>
-      <use xlink:href="#petal" transform="rotate(69) scale(.9 .88)"/>
+    <!-- Open jasmine flowers threaded between the strings of buds. -->
+    <g id="petal">
+      <path d="M0 .5C-1.7-1-4.8-6.8-2.1-9Q.3-11.6 2.2-9C4.5-6.2 2.1-1.6 0 .5Z"
+        fill="url(#silk)" stroke="#b89a68" stroke-width=".32"/>
+      <path d="M0-1Q-1-4 .1-8" fill="none" stroke="#e2cba2" stroke-width=".28"/>
     </g>
-    <g id="ring">
-      <use xlink:href="#fan"/><use xlink:href="#fan" transform="rotate(90)"/>
-      <use xlink:href="#fan" transform="rotate(180)"/><use xlink:href="#fan" transform="rotate(270)"/>
+    <g id="flower">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(60)"/>
+      <use xlink:href="#petal" transform="rotate(120)"/>
+      <use xlink:href="#petal" transform="rotate(180)"/>
+      <use xlink:href="#petal" transform="rotate(240)"/>
+      <use xlink:href="#petal" transform="rotate(300)"/>
     </g>
     <g id="bloom">
-      <circle r="8.6" fill="#91320b"/>
-      <use xlink:href="#ring"/>
-      <use xlink:href="#ring" transform="translate(-.3 -.6) rotate(15) scale(.79)"/>
-      <use xlink:href="#ring" transform="translate(-.4 -.9) rotate(4) scale(.53)"/>
-      <use xlink:href="#ring" transform="translate(-.4 -1) rotate(26) scale(.29)"/>
-      <circle cx="-.4" cy="-1" r="1.12" fill="url(#saffron)"/>
-      <circle r="8.8" fill="url(#sunlight)"/>
+      <use xlink:href="#flower" transform="rotate(30)"/>
+      <use xlink:href="#flower" transform="scale(.76)"/>
+      <circle r="2.6" fill="#b18035" stroke="#fff2c2" stroke-width=".58"/>
+      <circle r="1.85" fill="url(#gold)"/>
+      <circle cx="-.5" cy="-.6" r=".66" fill="#fff7d7"/>
     </g>
   </defs>
 

@@ -121,7 +121,7 @@ button { font: inherit; color: inherit; }
   margin-block: auto;
   width: min(100%, 350px);
   text-align: center;
-  animation: paper-arrive .85s var(--ease) backwards;
+  animation: paper-arrive 1s var(--ease) backwards;
 }
 .cover-ink {
   position: relative;
@@ -129,6 +129,13 @@ button { font: inherit; color: inherit; }
   overflow-wrap: anywhere;
 }
 .family-cover { padding-top: 22px; }
+.family-cover > .names, .family-cover > .cover-date, .family-cover > .cover-greeting {
+  animation: ink-arrive .84s var(--ease) backwards;
+}
+.family-cover > .names { animation-delay: .16s; }
+.family-cover > .intro-amp { animation-delay: .26s; }
+.family-cover > .intro-amp + .names { animation-delay: .36s; }
+.family-cover > .cover-date, .family-cover > .cover-greeting { animation-delay: .46s; }
 .cover-family { margin-bottom: 24px; }
 .cover-blessing {
   position: relative;
@@ -150,15 +157,15 @@ button { font: inherit; color: inherit; }
 .intro-card .intro-amp { font-size: var(--amp-size); margin-block: var(--amp-gap); color: var(--gold); }
 .cover-date { font: 400 17px var(--serif); color: var(--brown); }
 .cover-greeting { margin-top: 8px; font-size: 15px; line-height: 1.6; }
-.intro-card .btn { position: relative; margin-top: var(--open-gap); }
+.intro-card .btn { position: relative; margin-top: var(--open-gap); animation: button-arrive .7s .38s backwards; }
 .intro-card .btn::after {
   content: '';
   position: absolute;
   inset: -3px;
-  border: 1px solid var(--brown);
+  border: 1px solid var(--gold);
   border-radius: inherit;
   opacity: 0;
-  animation: open-ring 2.8s ease-out infinite;
+  animation: open-ring 3.6s 1s ease-in-out infinite;
 }
 
 .cover-panels { perspective: 1200px; pointer-events: none; }
@@ -176,7 +183,7 @@ button { font: inherit; color: inherit; }
   background: radial-gradient(ellipse, #fff8dd 6%, #ffe4a7b5 34%, #f6bd522b 59%, transparent 71%);
   opacity: 0;
   pointer-events: none;
-  animation: fold-light 1.12s .48s ease-in-out both;
+  animation: fold-light 1.42s .53s ease-in-out both;
 }
 .cover-leaf {
   position: absolute;
@@ -187,14 +194,16 @@ button { font: inherit; color: inherit; }
   backface-visibility: hidden;
 }
 .cover-leaf.left {
-  --turn: -81deg;
+  --turn: -88deg;
+  --drift: -20%;
   --light: to right;
   left: 0;
   transform-origin: left center;
   border-radius: 6px 0 0 6px;
 }
 .cover-leaf.right {
-  --turn: 81deg;
+  --turn: 88deg;
+  --drift: 20%;
   --light: to left;
   right: 0;
   transform-origin: right center;
@@ -212,9 +221,9 @@ button { font: inherit; color: inherit; }
   position: absolute;
   left: 0;
   bottom: 0;
-  width: min(110px, 50% - 60px);
+  width: min(27%, 94px);
   height: auto;
-  filter: drop-shadow(0 1px 1px rgba(97, 58, 16, .25));
+  filter: drop-shadow(0 1px 1px rgba(97, 58, 16, .16));
 }
 .right .cover-flowers { left: auto; right: 0; transform: scaleX(-1); }
 .left .cover-paper { left: 0; }
@@ -231,37 +240,58 @@ button { font: inherit; color: inherit; }
   inset: 8px 0;
   display: grid;
   place-items: center;
-  background: linear-gradient(var(--gold-soft), var(--gold), var(--gold-soft)) center / 1px 100% no-repeat;
+  background: radial-gradient(circle, #fff9dc 4%, #ffe5a54f 28%, transparent 51%);
   opacity: 0;
 }
+.cover-fold::before {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  width: 2px;
+  background: linear-gradient(#c89142, #e8cb8a, #ad7627, #e8cb8a, #c89142);
+  box-shadow: 0 0 9px 1px #fff8d4;
+  animation: trace-fold .5s .28s var(--ease) both;
+}
+.cover-seal {
+  position: relative;
+  width: 35%;
+  filter: drop-shadow(0 3px 3px #88421430);
+  animation: bloom-seal .64s .27s var(--ease) both;
+}
+.seal-rim { transform-origin: center; animation: gild-rim .94s .32s var(--ease) both; }
 .cover-leaf::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(var(--light), #49200e61, #8a501425 28%, #fff3c44d 90%, #fff4ca 99%, #bc8b45);
+  background: linear-gradient(var(--light), #491e0c77, #82451430 25%, #fff5cf00 60%, #ffe5a450 90%, #fff8d8 99%, #c08935);
   opacity: 0;
 }
 
-/* Lift the ink before the fold parts. The hero is already entering behind it. */
+/* Reveal the seal, then swing the two leaves away from the illuminated fold. */
 .intro-scene[data-opening="true"] .intro-overlay { overflow: hidden; touch-action: none; }
-.intro-scene[data-opening="true"] .btn::after { border-color: var(--gold); animation: press-ring .44s ease-out both; }
+.intro-scene[data-opening="true"] .btn::after { animation: press-ring .4s ease-out both; }
 .intro-scene[data-opening="true"] .cover-blessing::before { animation: blessing-light .48s ease-in-out both; }
-.intro-scene[data-opening="true"] .cover-ink { animation: lift-ink .4s .13s ease-in-out both; }
-.intro-scene[data-opening="true"] .cover-fold { animation: fold-appear .32s .34s ease-in-out both; }
-.intro-scene[data-opening="true"] .cover-panels::before { animation: cover-fade .6s .45s ease-in-out both; }
+.intro-scene[data-opening="true"] .cover-ink { animation: lift-ink .34s .06s ease-in-out both; }
+.intro-scene[data-opening="true"] .cover-fold { animation: fold-appear .3s .25s ease-out both; }
+.intro-scene[data-opening="true"] .cover-panels::before { animation: cover-fade .6s .7s ease-in-out both; }
 .intro-scene[data-opening="true"] .cover-leaf {
-  animation: turn-page 1.35s .48s cubic-bezier(.37,.18,.19,1) forwards, cover-fade .45s 1.27s ease-in-out forwards;
+  animation: turn-page 1.47s .74s cubic-bezier(.46,.03,.17,1) forwards, cover-fade .48s 1.65s ease-in-out forwards;
 }
-.intro-scene[data-opening="true"] .cover-leaf::after { animation: fold-appear .77s .52s ease-in-out both; }
-.intro-scene[data-opening="true"] .intro-veil { animation: cover-fade .97s .56s ease-in-out both; }
-@keyframes paper-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } }
-@keyframes open-ring { from { opacity: .42; } to { opacity: 0; transform: scale(1.22, 1.4); } }
+.intro-scene[data-opening="true"] .cover-leaf::after { animation: fold-appear .8s .74s ease-in-out both; }
+.intro-scene[data-opening="true"] .intro-veil { animation: cover-fade .98s .86s ease-in-out both; }
+@keyframes paper-arrive { from { opacity: 0; transform: translateY(15px) scale(.968); } }
+@keyframes ink-arrive { from { opacity: 0; transform: translateY(9px); } }
+@keyframes button-arrive { from { opacity: 0; } }
+@keyframes open-ring { 0%, 100% { opacity: .26; } 50% { opacity: .8; transform: scale(1.055, 1.11); } }
 @keyframes press-ring { from { opacity: 1; } to { opacity: 0; transform: scale(1.32, 1.58); } }
 @keyframes blessing-light { 45%, 65% { opacity: 1; } }
-@keyframes fold-light { 35% { opacity: .94; } }
-@keyframes lift-ink { to { opacity: 0; transform: translateY(-5px); } }
+@keyframes fold-light { 41% { opacity: .8; } }
+@keyframes lift-ink { to { opacity: 0; transform: translateY(-8px); } }
+@keyframes trace-fold { from { transform: scaleY(0); } }
+@keyframes bloom-seal { from { transform: scale(.6) rotate(-18deg); } }
+@keyframes gild-rim { from { opacity: 0; transform: rotate(28deg) scale(.84); } }
 @keyframes fold-appear { to { opacity: 1; } }
-@keyframes turn-page { from { transform: rotateY(0); } to { transform: rotateY(var(--turn)); } }
+@keyframes turn-page { to { transform: translateX(var(--drift)) rotateY(var(--turn)); } }
 @keyframes cover-fade { to { opacity: 0; } }
 
 /* Keep the opening action in reach in landscape. Longer greetings can still scroll. */
@@ -279,7 +309,6 @@ button { font: inherit; color: inherit; }
   .cover-family { margin-bottom: clamp(6px, 8vh - 24px, 18px); }
   .cover-blessing { margin-bottom: 2px; }
   .cover-blessing svg { height: clamp(20px, 5.2vh, 26px); }
-  .cover-flowers { max-width: 86px; }
   .cover-invite, .cover-greeting { margin-top: 3px; }
   .intro-card .btn { min-height: 44px; }
 }

@@ -102,8 +102,36 @@ function CoverHanging({ side, opening }) {
   );
 }
 
-// Each leaf clips the same full sheet, keeping the weave and the gold rules
-// continuous when shut. Only the ornament at the fold separates.
+// Both halves clip the same rosette so the goldwork meets at the fold.
+function LotusSeal() {
+  return (
+    <svg className="cover-seal" viewBox="-64 -64 128 128" fill="none" stroke="#a7722d" strokeWidth=".85">
+      <g className="seal-rim">
+        <circle r="53" strokeDasharray="1 3.16" strokeWidth="1.8" />
+        {Array.from({ length: 16 }, (_, i) => (
+          <g key={i} transform={`rotate(${i * 22.5})`}>
+            <path d="M-5-50Q-2-53 0-59Q2-53 5-50" fill="#f1d595" />
+            <circle cy="-61" r="1.2" fill="#bc8739" stroke="none" />
+          </g>
+        ))}
+      </g>
+      <circle r="50" fill="#fff3d8" strokeWidth="1.6" />
+      <circle r="46.8" stroke="#d9b566" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <g key={i} transform={`rotate(${i * 30 + 15})`}>
+          <path d="M0-7Q-16-23 0-43Q16-23 0-7Z" fill="#f6deac" />
+          <path d="M0-10Q-8-20 0-34Q8-20 0-10Z" fill="#c79545" stroke="none" />
+          <path d="M0-10V-30" stroke="#fff3d6" />
+          <circle cx="10.6" cy="-39.6" r="1.65" fill="#af7931" stroke="none" />
+        </g>
+      ))}
+      <circle r="13" fill="#ffefc5" />
+      <circle r="10.5" fill="#903327" strokeWidth="1.6" />
+      <path d="M0-8Q1-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8" stroke="none" fill="#ffe5a8" />
+    </svg>
+  );
+}
+
 function CoverLeaf({ side, opening }) {
   const left = side === 'left';
   return (
@@ -112,20 +140,7 @@ function CoverLeaf({ side, opening }) {
         <MandalaCorner corner={left ? 'tl' : 'br'} size={170} opacity={0.3} />
         <CoverHanging side={side} opening={opening} />
         <img className="cover-flowers" src={coverFlowers} width="120" height="84" alt="" draggable={false} />
-        <div className="cover-fold">
-          <svg width="84" height="84" viewBox="-42 -42 84 84" fill="none" stroke="var(--gold)" strokeWidth=".85">
-            <circle r="40" fill="var(--linen)" />
-            <circle r="37" strokeDasharray="1 3" />
-            {Array.from({ length: 12 }, (_, i) => (
-              <g key={i} transform={`rotate(${i * 30 + 15})`}>
-                <path d="M0-8 Q-11-18 0-33 Q11-18 0-8Z" />
-                <path d="M0-8 Q-5-15 0-23 Q5-15 0-8" fill="var(--gold-soft)" />
-              </g>
-            ))}
-            <circle r="7" />
-            <circle r="3" fill="var(--gold-soft)" />
-          </svg>
-        </div>
+        {opening && <div className="cover-fold"><LotusSeal /></div>}
       </div>
     </div>
   );
@@ -143,7 +158,7 @@ export default function Intro({ guest, opening, reduced, onOpen, onComplete }) {
       data-opening={opening}
       initial={false}
       animate={{ opacity: opening ? 0 : 1 }}
-      transition={reduced ? { duration: 0.18 } : { delay: 1.65, duration: 0.28 }}
+      transition={reduced ? { duration: 0.18 } : { delay: 1.92, duration: 0.32 }}
       onAnimationComplete={({ opacity }) => { if (opacity === 0) onComplete(); }}
     >
       <div className="intro-veil">{!reduced && <GoldDust count={34} />}</div>
