@@ -101,5 +101,5 @@ export const wedding = {
   // Background music. Put your song file in public/music/ and write its name
   // here. start and end are in seconds, so it can play just the chorus on a loop.
   // If the file is missing, a soft tanpura drone plays instead.
-  music: { file: 'music/aaj-sajeya.mp3', start: 0, end: null },
+  music: { file: 'music/mangal-rang-invitation.mp3', start: 0, end: null },
 };
