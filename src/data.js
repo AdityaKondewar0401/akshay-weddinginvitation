@@ -68,7 +68,7 @@ export const wedding = {
     {
       date: '2027-01-01',
       label: 'The celebrations begin',
-      title: 'Groom’s Welcome',
+      title: 'Welcome',
       time: '3:00',
       ampm: 'PM',
       text: 'Join us as we welcome Akshaya and his family.',
